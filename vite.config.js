@@ -59,6 +59,9 @@ export default defineConfig({
         kz_kak_poschitat_pribyl_s_zakaza_kaspi: resolve(__dirname, 'kz/kak-poschitat-pribyl-s-zakaza-kaspi.html'),
         proverka_pokazatelej_magazina_kaspi: resolve(__dirname, 'proverka-pokazatelej-magazina-kaspi.html'),
         kz_proverka_pokazatelej_magazina_kaspi: resolve(__dirname, 'kz/proverka-pokazatelej-magazina-kaspi.html'),
+        ai: resolve(__dirname, 'ai.html'),
+        en_ai: resolve(__dirname, 'en/ai.html'),
+        en_privacy: resolve(__dirname, 'en/privacy.html'),
         notfound: resolve(__dirname, '404.html')
       }
     }

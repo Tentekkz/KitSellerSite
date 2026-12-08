@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Подключить Claude или ChatGPT к KitSeller</title>
+  <meta name="description" content="Как подключить свой ИИ к магазину на Kaspi через KitSeller: шаги, примеры вопросов, разрешения.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kitseller.kz/ai.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('kitseller-theme') || localStorage.getItem('ks_portal_theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --card-border: #e2e8f0;
+      --card-shadow: 0 10px 30px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.04);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --rule: #e2e8f0;
+      --chip-bg: rgba(79, 70, 229, 0.08);
+      --btn-bg: #f1f5f9;
+      --btn-hover: #e2e8f0;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0b0f19;
+      --bg-card: #111827;
+      --card-border: rgba(255, 255, 255, 0.1);
+      --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --rule: rgba(255, 255, 255, 0.08);
+      --chip-bg: rgba(99, 102, 241, 0.15);
+      --btn-bg: rgba(255, 255, 255, 0.06);
+      --btn-hover: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 800px; margin: 0 auto; }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      height: 28px;
+      width: auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--btn-bg);
+      transition: all 0.2s;
+    }
+    .back-link:hover {
+      color: var(--text-main);
+      background: var(--btn-hover);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 14px;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .action-btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--text-muted);
+    }
+
+    .theme-toggle-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--card-border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+    .theme-toggle-btn:hover {
+      color: var(--text-main);
+      background: var(--btn-hover);
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      width: fit-content;
+      max-width: max-content;
+      background: var(--btn-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 6px;
+      color: var(--text-muted);
+      text-decoration: none !important;
+      transition: all 0.15s ease;
+      line-height: 1;
+    }
+    .lang-btn:hover {
+      color: var(--text-main);
+    }
+    .lang-btn.active {
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      box-shadow: var(--card-shadow);
+      padding: 40px 36px 48px;
+    }
+
+    .doc-header {
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-family: 'Onest', 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .header-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    h2 {
+      margin: 32px 0 12px;
+      font-family: 'Onest', 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+    }
+    h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+
+    p { margin: 0 0 14px; }
+
+    ul { margin: 0 0 16px; padding-left: 0; list-style: none; }
+
+    li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 8px;
+    }
+
+    li::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    strong { font-weight: 600; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: var(--btn-bg); border-radius: 6px; padding: 2px 6px; word-break: break-all; }
+
+    .foot {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .foot a { font-weight: 600; }
+
+    @media (max-width: 640px) {
+      body { padding: 16px 12px 48px; font-size: 14.5px; }
+      .card { padding: 24px 18px 32px; border-radius: 16px; }
+      h1 { font-size: 22px; }
+      .top-nav { flex-direction: column; align-items: stretch; }
+      .nav-left, .nav-actions { justify-content: space-between; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .top-nav, .theme-toggle-btn, .foot { display: none !important; }
+      .card { border: none; box-shadow: none; padding: 0; }
+    }
+    html[data-theme="dark"] .brand-logo { content: url(/logo-dark.png); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-nav">
+      <div class="nav-left">
+        <a class="brand" href="/"><img src="/logo-light.png" alt="KitSeller" class="brand-logo"></a>
+        <a href="/" class="back-link">&larr; На главную</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switcher"><a href="/ai.html" class="lang-btn active">RU</a><a href="/en/ai.html" class="lang-btn">EN</a></div>
+        <button class="theme-toggle-btn" id="theme-toggle" type="button" title="Theme">🌙</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="doc-header">
+        <h1>Подключить Claude или ChatGPT к KitSeller</h1>
+        <div class="header-meta-row"><div class="meta-tag">Инструкция</div></div>
+      </div>
+
+      <h2>Что это</h2>
+      <p>KitSeller — сервис для продавцов на Kaspi.kz. Вы можете подключить к нему свой ИИ (Claude, ChatGPT и другие программы с поддержкой MCP) и спрашивать про свой магазин обычными словами. KitSeller не является продуктом Kaspi и не связан с ним.</p>
+
+      <h2>Что нужно</h2>
+      <ul>
+        <li>аккаунт KitSeller с тарифом Про+ или действующим пробным периодом</li>
+        <li>подключённый в KitSeller магазин Kaspi</li>
+        <li>свой аккаунт в программе ИИ</li>
+      </ul>
+
+      <h2>Как подключить в Claude</h2>
+      <ul>
+        <li>Откройте claude.ai в браузере на компьютере.</li>
+        <li>Нажмите на своё имя → Customize → Connectors → «+» → Add custom connector.</li>
+        <li>Имя — KitSeller, адрес — <code>https://app.kitseller.kz/mcp</code>.</li>
+        <li>Нажмите Connect, войдите так же, как в портал KitSeller, и нажмите «Разрешить».</li>
+        <li>В новом чате нажмите «+» → Connectors и включите KitSeller.</li>
+      </ul>
+      <p>Шаги для ChatGPT, Antigravity, Claude Code и Cursor — в портале KitSeller, раздел «Подключить ИИ».</p>
+
+      <h2>Что спросить</h2>
+      <ul>
+        <li>«Что мне сделать в магазине сегодня?»</li>
+        <li>«Какие товары кончатся в ближайшие две недели?»</li>
+        <li>«Почему упали продажи за неделю?»</li>
+        <li>«Где лежит эта шапка на складе?»</li>
+        <li>«Подними минимальную цену этого товара до 4 990» (нужно разрешение «Цены и остаток»)</li>
+      </ul>
+
+      <h2>Что ИИ может менять</h2>
+      <p>Сразу после подключения — ничего, только читать. Каждый вид правок вы включаете отдельно: портал → «Подключить ИИ» → «Разрешения». Перед правкой ИИ показывает «было → станет» и ждёт вашего согласия, о каждой приходит сообщение в Telegram, всё видно в журнале. Не больше 100 правок в сутки.</p>
+      <p>Деньгами и рекламой ИИ управлять не может. Остаток может только уменьшить; единственное исключение — возврат из отпуска, который восстанавливает прежние остатки. Часть правок отменить нельзя (принятые заказы, накладные, отправленные в Kaspi карточки и коды).</p>
+
+      <h2>Если не работает</h2>
+      <ul>
+        <li>«Нужен Про+» при подключении — продлите тариф в боте и подключите заново.</li>
+        <li>ИИ отвечает, что кабинет не подключён, — подключите магазин Kaspi в боте или портале.</li>
+        <li>ИИ пишет, что правки выключены, — включите нужное разрешение в портале.</li>
+        <li>«Слишком часто» — подождите минуту: не больше 30 обращений в минуту.</li>
+        <li>Перестало работать после смены пароля портала — подключите заново.</li>
+      </ul>
+
+      <h2>Отключить и поддержка</h2>
+      <p>Отключить программу — портал → «Подключить ИИ». Как обрабатываются данные — <a href="/privacy.html">политика конфиденциальности</a>.</p>
+      <p>Поддержка: <a href="mailto:ergazin013@gmail.com">ergazin013@gmail.com</a> · Telegram <a href="https://t.me/peaks_kz" target="_blank" rel="noopener">@peaks_kz</a></p>
+
+      <div class="foot"><div><a href="/privacy.html">Конфиденциальность</a> · <a href="/offer.html">Оферта</a></div><div>Поддержка: <a href="mailto:ergazin013@gmail.com">ergazin013@gmail.com</a></div></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      function paint() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) btn.textContent = dark ? '☀️' : '🌙';
+      }
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('kitseller-theme', next);
+          localStorage.setItem('ks_portal_theme', next);
+          paint();
+        });
+      }
+      paint();
+    })();
+  </script>
+</body>
+</html>

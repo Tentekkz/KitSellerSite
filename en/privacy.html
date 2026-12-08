@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>KitSeller Privacy Policy</title>
+  <meta name="description" content="Privacy policy of the KitSeller service. Version of 9 December 2026. IE Path of Peaks.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kitseller.kz/en/privacy.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('kitseller-theme') || localStorage.getItem('ks_portal_theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --card-border: #e2e8f0;
+      --card-shadow: 0 10px 30px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.04);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --rule: #e2e8f0;
+      --chip-bg: rgba(79, 70, 229, 0.08);
+      --btn-bg: #f1f5f9;
+      --btn-hover: #e2e8f0;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0b0f19;
+      --bg-card: #111827;
+      --card-border: rgba(255, 255, 255, 0.1);
+      --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --rule: rgba(255, 255, 255, 0.08);
+      --chip-bg: rgba(99, 102, 241, 0.15);
+      --btn-bg: rgba(255, 255, 255, 0.06);
+      --btn-hover: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 800px; margin: 0 auto; }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      height: 28px;
+      width: auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--btn-bg);
+      transition: all 0.2s;
+    }
+    .back-link:hover {
+      color: var(--text-main);
+      background: var(--btn-hover);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 14px;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .action-btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--text-muted);
+    }
+
+    .theme-toggle-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--card-border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+    .theme-toggle-btn:hover {
+      color: var(--text-main);
+      background: var(--btn-hover);
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      width: fit-content;
+      max-width: max-content;
+      background: var(--btn-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 6px;
+      color: var(--text-muted);
+      text-decoration: none !important;
+      transition: all 0.15s ease;
+      line-height: 1;
+    }
+    .lang-btn:hover {
+      color: var(--text-main);
+    }
+    .lang-btn.active {
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      box-shadow: var(--card-shadow);
+      padding: 40px 36px 48px;
+    }
+
+    .doc-header {
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-family: 'Onest', 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .header-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    h2 {
+      margin: 32px 0 12px;
+      font-family: 'Onest', 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+    }
+    h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+
+    p { margin: 0 0 14px; }
+
+    ul { margin: 0 0 16px; padding-left: 0; list-style: none; }
+
+    li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 8px;
+    }
+
+    li::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    strong { font-weight: 600; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: var(--btn-bg); border-radius: 6px; padding: 2px 6px; word-break: break-all; }
+
+    .foot {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .foot a { font-weight: 600; }
+
+    @media (max-width: 640px) {
+      body { padding: 16px 12px 48px; font-size: 14.5px; }
+      .card { padding: 24px 18px 32px; border-radius: 16px; }
+      h1 { font-size: 22px; }
+      .top-nav { flex-direction: column; align-items: stretch; }
+      .nav-left, .nav-actions { justify-content: space-between; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .top-nav, .theme-toggle-btn, .foot { display: none !important; }
+      .card { border: none; box-shadow: none; padding: 0; }
+    }
+    html[data-theme="dark"] .brand-logo { content: url(/logo-dark.png); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-nav">
+      <div class="nav-left">
+        <a class="brand" href="/"><img src="/logo-light.png" alt="KitSeller" class="brand-logo"></a>
+        <a href="/" class="back-link">&larr; Home</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switcher"><a href="/privacy.html" class="lang-btn">RU</a><a href="/en/privacy.html" class="lang-btn active">EN</a></div>
+        <button class="theme-toggle-btn" id="theme-toggle" type="button" title="Theme">🌙</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="doc-header">
+        <h1>KitSeller Privacy Policy</h1>
+        <div class="header-meta-row"><div class="meta-tag">Version of 9 December 2026</div></div>
+      </div>
+
+      <h2>1. About this document</h2>
+      <p>KitSeller is a service for Kaspi marketplace merchants: a Telegram bot and a web portal. The operator is <strong>IE Path of Peaks</strong> (individual entrepreneur), Republic of Kazakhstan. This is an English translation; if it differs from the <a href="/privacy.html">Russian text</a>, the Russian text prevails.</p>
+
+      <h2>2. Merchant data and buyer data are different things</h2>
+      <ul>
+        <li><strong>Merchant data</strong> — about the person using the service. IE Path of Peaks is the operator; the basis is the consent given at first sign-in.</li>
+        <li><strong>The merchant’s buyers’ data</strong> — names, phones and delivery addresses from their Kaspi shop. The merchant remains the operator; the service processes it on the merchant’s instruction, only to show them their own orders.</li>
+      </ul>
+
+      <h2>3. Merchant data we process</h2>
+      <ul>
+        <li>Telegram ID, name and username</li>
+        <li>interface language and settings</li>
+        <li>plan, subscription dates, trial status</li>
+        <li>payments: amount, date, invoice number, status</li>
+        <li>portal password, stored as a hash</li>
+        <li>log of actions in the service</li>
+      </ul>
+
+      <h2>4. Access to the Kaspi cabinet</h2>
+      <p>If the merchant connects the cabinet, the service stores the Kaspi Shop API token, the cabinet login and password (if password sign-in is chosen) and session cookies, all encrypted and used only for requests to Kaspi on that merchant’s behalf. They are deleted with the “disconnect cabinet” button.</p>
+
+      <h2>5. Buyer data</h2>
+      <p>Orders received from Kaspi include the buyer’s name, order number, items, amount and delivery address or pickup point. They are used only to show the merchant their orders, remind about deadlines and build sales statistics. They are not shared with other merchants, used for advertising or sold. The service does not keep buyer chats. The merchant is responsible for lawful collection of their buyers’ data.</p>
+
+      <h2>6. Uploaded files</h2>
+      <p>Kaspi reports and waybills (ZIP, XLSX, PDF) are parsed in memory and not saved as files; only the results (amounts, order counts, cost prices) are stored.</p>
+
+      <h2>7. Purposes</h2>
+      <ul>
+        <li>provide the paid features</li>
+        <li>manage access and renewals</li>
+        <li>send notifications about orders, reviews and subscription expiry</li>
+        <li>answer support requests</li>
+        <li>measure load and find errors</li>
+      </ul>
+
+      <h2>8. Who receives the data</h2>
+      <p>The service does not sell data or share it with third parties for commercial purposes. Data passes through the infrastructure the service cannot work without: Telegram (messages), Kaspi (source of shop data), the hosting provider (server and database). Data may be disclosed to state authorities where the law of Kazakhstan requires.</p>
+      <p>If a merchant connects their own AI app (Claude, ChatGPT or another program) and clicks Allow, that app receives what the merchant asks it about: products, prices, stock, sales and orders (number, items, amount, deadline), payouts, warehouse, shop and advertising metrics. Buyers’ names, phones and addresses, and Kaspi passwords and keys, are not sent to it.</p>
+      <p>Such an app can change the shop only within permissions the merchant turns on in the portal and after the merchant’s approval in the chat. The service does not receive the conversation with the AI, only the app’s requests for shop data. How the app stores and uses what it receives is governed by its owner’s terms.</p>
+
+      <h2>9. Retention and deletion</h2>
+      <p>Data is kept while the merchant uses the service. It can be deleted in the portal (“danger zone”): settings, Kaspi keys, products, orders, report history and subscription are erased. Payment records and the record of accepting these documents are kept, as accounting law and proof of the contract require, as well as the mark that a free trial was already given (Telegram account number and Kaspi shop number only).</p>
+      <p>An AI app can be disconnected in the portal; changing the portal password disconnects all of them. Changes made through AI are logged (what, when, before and after). The log and the call counter are deleted together with the rest of the data.</p>
+      <p>Deletion can also be requested by email: <a href="mailto:ergazin013@gmail.com">ergazin013@gmail.com</a>.</p>
+
+      <h2>10. Security</h2>
+      <ul>
+        <li>Kaspi passwords and keys are stored encrypted</li>
+        <li>the portal password is stored as a hash</li>
+        <li>HTTPS</li>
+        <li>sign-in by one-time QR code or password, time-limited sessions</li>
+      </ul>
+
+      <h2>11. Your rights</h2>
+      <p>A merchant may ask what data is processed, require correction or deletion and withdraw consent. Withdrawing consent ends the use of the service.</p>
+
+      <h2>12. Changes</h2>
+      <p>A new version is published on this page and in the bot. If the changes are material, the service asks for consent again.</p>
+
+      <h2>13. Contacts</h2>
+      <p>IE Path of Peaks, Republic of Kazakhstan</p>
+      <p>Email: <a href="mailto:ergazin013@gmail.com">ergazin013@gmail.com</a> · Telegram: <a href="https://t.me/peaks_kz" target="_blank" rel="noopener">@peaks_kz</a></p>
+
+      <div class="foot"><div><a href="/en/ai.html">AI connector documentation</a></div><div><a href="mailto:ergazin013@gmail.com">ergazin013@gmail.com</a></div></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      function paint() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) btn.textContent = dark ? '☀️' : '🌙';
+      }
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('kitseller-theme', next);
+          localStorage.setItem('ks_portal_theme', next);
+          paint();
+        });
+      }
+      paint();
+    })();
+  </script>
+</body>
+</html>
