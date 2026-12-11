@@ -20,11 +20,11 @@
 <meta property="og:locale" content="kk_KZ">
 <meta property="og:url" content="https://kitseller.kz/kz/">
 <meta property="og:title" content="KitSeller — Kaspi сатушысының операциялық жүйесі және Unit-экономикасы">
-<meta property="og:description" content="Kaspi Pay бойынша нақты таза пайда, жеткізудің артық төлемдері аудиті, турбо-репрайсер, ұяшықты қойма және жүкқұжаттарды 1 басумен басып шығару. Барлығы 9 990 ₸.">
+<meta property="og:description" content="Kaspi Pay бойынша нақты таза пайда, жеткізудің артық төлемдері аудиті, үш жылдамдықты репрайсер, ұяшықты қойма және жүкқұжаттарды 1 басумен басып шығару. Барлығы 9 990 ₸.">
 <meta property="og:image" content="https://kitseller.kz/og-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="KitSeller — Kaspi сатушысының операциялық жүйесі">
-<meta name="twitter:description" content="Kaspi Pay бойынша нақты пайда, турбо-репрайсер, қойма және жүкқұжаттарды басып шығару. Барлығы 9 990 ₸.">
+<meta name="twitter:description" content="Kaspi Pay бойынша нақты пайда, үш жылдамдықты репрайсер, қойма және жүкқұжаттарды басып шығару. Барлығы 9 990 ₸.">
 <meta name="twitter:image" content="https://kitseller.kz/og-preview.png">
 
 <script type="application/ld+json">
@@ -76,7 +76,7 @@
           "name": "Про+",
           "price": "9990",
           "priceCurrency": "KZT",
-          "description": "Барлығы ішінде: Kaspi Pay P&L және аудиті, турбо-репрайсер, қалдықтарды салыстыратын қойма, алдын ала тапсырысы бар витрина, тауар карточкаларын импорттау. 31.12.2026 дейін тегін, шектеулі.",
+          "description": "Барлығы ішінде: Kaspi Pay P&L және аудиті, үш жылдамдықты репрайсер, қалдықтарды салыстыратын қойма, алдын ала тапсырысы бар витрина, тауар карточкаларын импорттау. 31.12.2026 дейін тегін, шектеулі.",
           "url": "https://kitseller.kz/kz/#pricing",
           "availability": "https://schema.org/InStock"
         }
@@ -1648,6 +1648,31 @@ a {
   .final-cta-h2 { font-size: 24px; }
   .header-nav { display: none; }
 }
+
+/* Три скорости репрайсера — отдельный блок на главной, 11.12.2026 */
+.speeds-sec { padding: 20px 0 80px; }
+.speeds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.speed-card { position: relative; border-radius: 20px; padding: 26px 24px; border: 1px solid var(--border);
+  background: var(--surface); box-shadow: 0 10px 30px -18px rgba(15, 23, 42, .25); overflow: hidden; }
+.speed-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--sp); }
+.speed-card .sp-name { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--sp); }
+.speed-card .sp-every { font-size: 40px; font-weight: 800; line-height: 1.05; color: var(--text-main); margin: 12px 0 4px; }
+.speed-card .sp-every small { font-size: 15px; font-weight: 600; color: var(--text-muted); margin-left: 6px; }
+.speed-card .sp-count { display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  background: var(--sp-soft); color: var(--sp); margin: 6px 0 12px; }
+.speed-card p { font-size: 14px; color: var(--text-body); line-height: 1.55; margin: 0; }
+.speed-card.turbo { --sp: #e11d48; --sp-soft: #fff1f2; border-color: #fecdd3; }
+.speed-card.fast { --sp: #d97706; --sp-soft: #fffbeb; border-color: #fde68a; }
+.speed-card.normal { --sp: #2563eb; --sp-soft: #eff6ff; }
+.speeds-split { margin: 26px auto 0; max-width: 760px; }
+.speeds-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+.speeds-bar i { display: block; height: 100%; }
+.speeds-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; font-size: 13px;
+  color: var(--text-muted); margin-top: 10px; }
+.speeds-legend b { color: var(--text-main); }
+.speeds-note { text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 14px; }
+@media (max-width: 860px) { .speeds-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -2068,6 +2093,46 @@ a {
 </section>
 
 <!-- ==========================================================================
+   ТРИ СКОРОСТИ РЕПРАЙСЕРА
+   ========================================================================== -->
+<section class="speeds-sec" id="speeds">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">Про+ репрайсері</div>
+      <h2 class="sec-h2">Үш жылдамдық — әр тауардың өзінікі</h2>
+      <p class="sec-desc">Өтімді тауарларды бот әр 10 секунд сайын тексереді, қалғанын — сабырлырақ. Жылдамдық тауар карточкасында бір басумен таңдалады.</p>
+    </div>
+    <div class="speeds-grid">
+      <div class="speed-card turbo">
+        <div class="sp-name"><i data-lucide="zap" style="width:16px;height:16px;"></i> Турбо</div>
+        <div class="sp-every">10<small>сек</small></div>
+        <span class="sp-count">10 тауарға дейін</span>
+        <p>Ең көп сатылатын тауарларға. Бот Kaspi кабинетіндегі карточканың ең төменгі бағасынан озуды көріп, бағаны бірден түсіреді — бүкіл жол бір минуттан аз.</p>
+      </div>
+      <div class="speed-card fast">
+        <div class="sp-name"><i data-lucide="gauge" style="width:16px;height:16px;"></i> Жылдам</div>
+        <div class="sp-every">5<small>мин</small></div>
+        <span class="sp-count">50 тауарға дейін</span>
+        <p>Бірінші орын үшін күрес жүріп жатқан тауарларға. Бәсекелес бағасын өзгертсе, бот бес минут ішінде жауап береді — төмен де, жоғары да.</p>
+      </div>
+      <div class="speed-card normal">
+        <div class="sp-name"><i data-lucide="clock" style="width:16px;height:16px;"></i> Кәдімгі</div>
+        <div class="sp-every">17<small>мин</small></div>
+        <span class="sp-count">қалған 90</span>
+        <p>Қалған каталогты тыныш бақылау: бот бәсекелестің артынан бағаны түсіреді де, қарсыластар кеткенде көтереді де.</p>
+      </div>
+    </div>
+    <div class="speeds-split">
+      <div class="speeds-bar" aria-hidden="true">
+        <i style="width:6.67%;background:#e11d48"></i><i style="width:33.33%;background:#d97706"></i><i style="width:60%;background:#2563eb"></i>
+      </div>
+      <div class="speeds-legend"><span><b>10</b> Турбо</span><span>+ <b>50</b> Жылдам</span><span>+ <b>90</b> Кәдімгі</span><span>= Про+ тарифінде <b>150</b> тауар</span></div>
+      <p class="speeds-note">Ешбір жылдамдықта бот сіздің ең төменгі бағаңыздан түспейді. Көбірек тауар керек болса — айына 3 990 ₸-ға +100 пакеті.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
    TELEGRAM BOT SHOWCASE SECTION («Весь магазин Kaspi в вашем Telegram»)
    ========================================================================== -->
 <section class="telegram-sec" id="telegram">
@@ -2235,7 +2300,7 @@ a {
       <div class="auto-item">
         <span class="auto-pulse"></span>
         <div>
-          <div class="auto-name">Бағалардың турбо-репрайсері</div>
+          <div class="auto-name">Үш жылдамдықты репрайсер</div>
           <div class="auto-cadence">Турбо — әр 10 секунд • Жылдам — 5 минутта бір рет • ең төменгі бағадан төмен — ешқашан</div>
         </div>
       </div>
@@ -2607,7 +2672,7 @@ a {
         <div class="faq-a">
           <b>«Стандарт» тарифі (айына 990 ₸, 7 күн тегін)</b> — жүкқұжаттарды топтамамен жылдам басып шығару (термоэтикеткаларға және кәдімгі А4 қағазына), түсімдерді талдау және Telegram-бот арқылы негізгі тапсырыстарды басқару шешімі.<br><br>
           <b>Тегін кезең 31.12.2026 дейін</b> — төлемсіз: репрайсерде 10 тауар, 10 ИИ кредиті, Excel-аналитика мен жүкқұжаттар мұрағаты тәулігіне бір рет, компьютердегі кабинет және чаттар. Толық мәліметі — төмендегі сұрақта.<br><br>
-          <b>«Про+» тарифі (айына 9 990 ₸)</b> — Kaspi сатушысының толыққанды операциялық жүйесі: Kaspi Pay үзінді-көшірмесі бойынша нақты P&L және Unit-экономика, жеткізу үшін артық төлемдер аудиті, бағаның турбо-репрайсері, үйдегі ұяшықты қойма, предзаказдарды басқару, карточкаларды 1 басумен импорттау және бөлек Excel Pro-аналитикасы.
+          <b>«Про+» тарифі (айына 9 990 ₸)</b> — Kaspi сатушысының толыққанды операциялық жүйесі: Kaspi Pay үзінді-көшірмесі бойынша нақты P&L және Unit-экономика, жеткізу үшін артық төлемдер аудиті, үш жылдамдықты репрайсер (Турбо, Жылдам, Кәдімгі), үйдегі ұяшықты қойма, предзаказдарды басқару, карточкаларды 1 басумен импорттау және бөлек Excel Pro-аналитикасы.
         </div>
       </details>
 
@@ -2701,7 +2766,7 @@ a {
     <div class="final-cta-box">
       <div class="final-cta-glow"></div>
       <h2 class="final-cta-h2">Kaspi-де қанша табатыныңызды болжауды тоқтатыңыз</h2>
-      <p class="final-cta-desc">KitSeller-ді 2 минутта қосыңыз. Нақты таза пайда аудитін, айыппұлдардан қорғанысты және турбо-репрайсерді бүгін алыңыз.</p>
+      <p class="final-cta-desc">KitSeller-ді 2 минутта қосыңыз. Нақты таза пайда аудитін, айыппұлдардан қорғанысты және әр 10 секунд сайын тексеретін репрайсерді бүгін алыңыз.</p>
       
       <div class="final-cta-btns">
         <a href="https://t.me/KitSeller_bot?start=cta_bottom" class="btn-cta-white" target="_blank" rel="noopener">
@@ -2735,7 +2800,7 @@ a {
         <a href="/kz/kalkulyator-kaspi.html">Kaspi пайда калькуляторы</a>
         <a href="/kz/vozmozhnosti.html">Экожүйе мүмкіндіктері</a>
         <a href="/kz/nakladnye-kaspi.html">Жүкқұжаттарды басу (термо және А4)</a>
-        <a href="/kz/repraiser-kaspi.html">Kaspi турбо-репрайсері</a>
+        <a href="/kz/repraiser-kaspi.html">Kaspi репрайсері: үш жылдамдық</a>
         <a href="/kz/pribyl-kaspi-pay.html">Kaspi Pay бойынша нақты пайда</a>
         <a href="/kz/nkt-ntin-kaspi.html">НКТ және NTIN штрих-коды</a>
       </div>

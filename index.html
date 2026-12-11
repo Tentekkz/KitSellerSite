@@ -24,7 +24,7 @@
 <meta property="og:image" content="https://kitseller.kz/og-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="KitSeller — операционная система продавца Kaspi">
-<meta name="twitter:description" content="P&L по Kaspi Pay, аудит доставки, турбо-репрайсер, склад и витрина с предзаказами. Всё включено за 9 990 ₸.">
+<meta name="twitter:description" content="P&L по Kaspi Pay, аудит доставки, репрайсер на трёх скоростях, склад и витрина с предзаказами. Всё включено за 9 990 ₸.">
 <meta name="twitter:image" content="https://kitseller.kz/og-preview.png">
 
 <script type="application/ld+json">
@@ -1648,6 +1648,31 @@ a {
   .final-cta-h2 { font-size: 24px; }
   .header-nav { display: none; }
 }
+
+/* Три скорости репрайсера — отдельный блок на главной, 11.12.2026 */
+.speeds-sec { padding: 20px 0 80px; }
+.speeds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.speed-card { position: relative; border-radius: 20px; padding: 26px 24px; border: 1px solid var(--border);
+  background: var(--surface); box-shadow: 0 10px 30px -18px rgba(15, 23, 42, .25); overflow: hidden; }
+.speed-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--sp); }
+.speed-card .sp-name { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--sp); }
+.speed-card .sp-every { font-size: 40px; font-weight: 800; line-height: 1.05; color: var(--text-main); margin: 12px 0 4px; }
+.speed-card .sp-every small { font-size: 15px; font-weight: 600; color: var(--text-muted); margin-left: 6px; }
+.speed-card .sp-count { display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  background: var(--sp-soft); color: var(--sp); margin: 6px 0 12px; }
+.speed-card p { font-size: 14px; color: var(--text-body); line-height: 1.55; margin: 0; }
+.speed-card.turbo { --sp: #e11d48; --sp-soft: #fff1f2; border-color: #fecdd3; }
+.speed-card.fast { --sp: #d97706; --sp-soft: #fffbeb; border-color: #fde68a; }
+.speed-card.normal { --sp: #2563eb; --sp-soft: #eff6ff; }
+.speeds-split { margin: 26px auto 0; max-width: 760px; }
+.speeds-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+.speeds-bar i { display: block; height: 100%; }
+.speeds-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; font-size: 13px;
+  color: var(--text-muted); margin-top: 10px; }
+.speeds-legend b { color: var(--text-main); }
+.speeds-note { text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 14px; }
+@media (max-width: 860px) { .speeds-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -2068,6 +2093,46 @@ a {
 </section>
 
 <!-- ==========================================================================
+   ТРИ СКОРОСТИ РЕПРАЙСЕРА
+   ========================================================================== -->
+<section class="speeds-sec" id="speeds">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">Репрайсер Про+</div>
+      <h2 class="sec-h2">Три скорости — у каждого товара своя</h2>
+      <p class="sec-desc">Ходовые товары бот проверяет каждые 10 секунд, остальные — спокойнее. Скорость выбирается в карточке товара в один клик.</p>
+    </div>
+    <div class="speeds-grid">
+      <div class="speed-card turbo">
+        <div class="sp-name"><i data-lucide="zap" style="width:16px;height:16px;"></i> Турбо</div>
+        <div class="sp-every">10<small>сек</small></div>
+        <span class="sp-count">до 10 товаров</span>
+        <p>Для товаров-паровозов. Бот видит подрез по минимуму карточки в кабинете Kaspi и сразу опускает цену — весь путь меньше минуты.</p>
+      </div>
+      <div class="speed-card fast">
+        <div class="sp-name"><i data-lucide="gauge" style="width:16px;height:16px;"></i> Быстрый</div>
+        <div class="sp-every">5<small>мин</small></div>
+        <span class="sp-count">до 50 товаров</span>
+        <p>Для товаров, где идёт борьба за первое место. Конкурент сдвинул цену — бот ответит в пределах пяти минут, вниз и вверх.</p>
+      </div>
+      <div class="speed-card normal">
+        <div class="sp-name"><i data-lucide="clock" style="width:16px;height:16px;"></i> Обычный</div>
+        <div class="sp-every">17<small>мин</small></div>
+        <span class="sp-count">остальные 90</span>
+        <p>Спокойный контроль остального каталога: бот и опускает цену за конкурентом, и поднимает её, когда соперники ушли.</p>
+      </div>
+    </div>
+    <div class="speeds-split">
+      <div class="speeds-bar" aria-hidden="true">
+        <i style="width:6.67%;background:#e11d48"></i><i style="width:33.33%;background:#d97706"></i><i style="width:60%;background:#2563eb"></i>
+      </div>
+      <div class="speeds-legend"><span><b>10</b> Турбо</span><span>+ <b>50</b> Быстрый</span><span>+ <b>90</b> Обычный</span><span>= <b>150</b> товаров на Про+</span></div>
+      <p class="speeds-note">Ниже вашей минимальной цены бот не опускается ни на одной скорости. Нужно больше товаров — пакет +100 за 3 990 ₸ в месяц.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
    TELEGRAM BOT SHOWCASE SECTION («Весь магазин Kaspi в вашем Telegram»)
    ========================================================================== -->
 <section class="telegram-sec" id="telegram">
@@ -2235,7 +2300,7 @@ a {
       <div class="auto-item">
         <span class="auto-pulse"></span>
         <div>
-          <div class="auto-name">Турбо-репрайсер цен</div>
+          <div class="auto-name">Репрайсер на трёх скоростях</div>
           <div class="auto-cadence">Турбо — каждые 10 секунд • Быстрый — раз в 5 минут • ниже минимума — никогда</div>
         </div>
       </div>
@@ -2607,7 +2672,7 @@ a {
         <div class="faq-a">
           <b>Тариф «Стандарт» (990 ₸/мес, 7 дней теста)</b> — решение для быстрой пакетной печати накладных (на термоэтикетках и обычной бумаге формата А4), разбора выписок и базовых заказов через Telegram-бота.<br><br>
           <b>Бесплатный период до 31.12.2026</b> — без оплаты: Про+ с лимитами, репрайсер на 10 товаров, 10 кредитов ИИ, Excel и архив накладных по одному разу в сутки. После 31 декабря доступ закрывается; чтобы продолжить, выберите тариф. Подробнее — в вопросе ниже.<br><br>
-          <b>Тариф «Про+» (9 990 ₸/мес)</b> — полноценная операционная система селлера: турбо-репрайсер цен, домашний ячеистый склад с автосверкой остатков Kaspi, контроль предзаказов, отдельная Excel Pro-аналитика отчетов денег и выписок, реальный P&L и Unit-экономика по Kaspi Pay, аудит переплат за доставку и импорт карточек в 1 клик.
+          <b>Тариф «Про+» (9 990 ₸/мес)</b> — полноценная операционная система селлера: репрайсер на трёх скоростях (Турбо, Быстрый, Обычный), домашний ячеистый склад с автосверкой остатков Kaspi, контроль предзаказов, отдельная Excel Pro-аналитика отчетов денег и выписок, реальный P&L и Unit-экономика по Kaspi Pay, аудит переплат за доставку и импорт карточек в 1 клик.
         </div>
       </details>
 
@@ -2638,7 +2703,7 @@ a {
       <!-- Q4b: Докупить товары -->
       <details class="faq-item">
         <summary class="faq-q">
-          <span>Что делать, если ста товаров в репрайсере мало?</span>
+          <span>Что делать, если 150 товаров в репрайсере мало?</span>
           <i data-lucide="chevron-down" class="faq-chevron"></i>
         </summary>
         <div class="faq-a">
@@ -2701,7 +2766,7 @@ a {
     <div class="final-cta-box">
       <div class="final-cta-glow"></div>
       <h2 class="final-cta-h2">Перестаньте гадать, сколько вы зарабатываете на Kaspi</h2>
-      <p class="final-cta-desc">Подключите KitSeller за 2 минуты. Получите прозрачный аудит чистой прибыли, защиту от штрафов и турбо-репрайсер уже сегодня.</p>
+      <p class="final-cta-desc">Подключите KitSeller за 2 минуты. Получите прозрачный аудит чистой прибыли, защиту от штрафов и репрайсер с проверкой каждые 10 секунд уже сегодня.</p>
       
       <div class="final-cta-btns">
         <a href="https://t.me/KitSeller_bot?start=cta_bottom" class="btn-cta-white" target="_blank" rel="noopener">
@@ -2735,7 +2800,7 @@ a {
         <a href="/kalkulyator-kaspi.html">Калькулятор прибыли Kaspi</a>
         <a href="/vozmozhnosti.html">Возможности экосистемы</a>
         <a href="/nakladnye-kaspi.html">Накладные пачкой (термо и А4)</a>
-        <a href="/repraiser-kaspi.html">Турбо-репрайсер Kaspi</a>
+        <a href="/repraiser-kaspi.html">Репрайсер Kaspi: три скорости</a>
         <a href="/pribyl-kaspi-pay.html">Настоящая прибыль по Kaspi Pay</a>
         <a href="/nkt-ntin-kaspi.html">НКТ и штрихкод NTIN</a>
       </div>
