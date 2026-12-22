@@ -712,6 +712,7 @@ a {
   color: var(--text-main);
   font-weight: 500;
 }
+.c-table td:not(:first-child) { white-space: nowrap; }
 
 .c-table tr:hover td {
   background: var(--surface);
@@ -1672,6 +1673,28 @@ a {
 .speeds-legend b { color: var(--text-main); }
 .speeds-note { text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 14px; }
 @media (max-width: 860px) { .speeds-grid { grid-template-columns: 1fr; } }
+/* Телефон: кнопка бота уезжала за край, а периоды в примере кабинета обрезались */
+@media (max-width: 640px) {
+  .container { padding: 0 16px; }
+  .header-row { gap: 8px; }
+  .header-actions { gap: 6px; }
+  .header-brand img { height: 24px; }
+  .header-actions .lang-link { padding: 6px 9px; }
+  .btn-qr-login { width: 36px; padding: 0; justify-content: center; }
+  .btn-qr-login .hdr-txt, .btn-header-tg .hdr-txt, .btn-header-tg svg, .btn-header-tg i { display: none; }
+  .btn-header-tg { padding: 0 12px; }
+  .cockpit-top-bar { flex-wrap: wrap; gap: 10px; padding: 12px 14px; }
+  .cockpit-url { padding: 4px 10px; }
+  .cockpit-tabs { width: 100%; }
+  .c-tab { flex: 1; padding: 9px 2px; white-space: nowrap; }
+  .cockpit-content { padding: 14px; }
+  .kpi-row { gap: 10px; }
+  .kpi-row > *, .cockpit-charts > * { min-width: 0; }
+  .kpi-card { padding: 12px; }
+  .kpi-num { font-size: 18px; white-space: nowrap; }
+  .c-table { min-width: 780px; }
+}
+@media (max-width: 350px) { .btn-qr-login { display: none; } }
 </style>
 </head>
 <body>
@@ -1700,8 +1723,8 @@ a {
         <a href="/" class="lang-link">RU</a>
         <a href="/kz/" class="lang-link active">KZ</a>
       </div>
-      <a href="https://app.kitseller.kz/web" class="btn-qr-login">
-        <i data-lucide="qr-code" style="width:14px;height:14px;"></i>QR арқылы кіру
+      <a href="https://app.kitseller.kz/web" class="btn-qr-login" aria-label="QR арқылы кіру">
+        <i data-lucide="qr-code" style="width:14px;height:14px;"></i><span class="hdr-txt">QR арқылы кіру</span>
       </a>
       <a href="https://t.me/KitSeller_bot" class="btn-header-tg" target="_blank" rel="noopener">
         <i data-lucide="send" style="width:14px;height:14px;"></i>Ботты қосу
@@ -1858,7 +1881,7 @@ a {
                   <div><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#10b981;margin-right:4px;"></span>Таза пайда (30.2%)</div>
                   <div><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#2563eb;margin-right:4px;"></span>Комиссия (10.5%)</div>
                   <div><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#f59e0b;margin-right:4px;"></span>Жеткізу (2.3%)</div>
-                  <div><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#94a3b8;margin-right:4px;"></span>Өзіндік құн (57.0%)</div>
+                  <div><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#94a3b8;margin-right:4px;"></span>Өзіндік құн және салық (57.0%)</div>
                 </div>
               </div>
             </div>
@@ -1879,6 +1902,7 @@ a {
                   <th>Түсім</th>
                   <th>Өзіндік құн</th>
                   <th>Kaspi комиссиясы</th>
+                  <th>Жеткізу және салық</th>
                   <th>Таза пайда</th>
                   <th>Маржа</th>
                   <th>ABC</th>
@@ -1889,30 +1913,33 @@ a {
                   <td><b>Автосканер ELM327 OBD2 Bluetooth</b></td>
                   <td>85 дана</td>
                   <td>424 000 ₸</td>
-                  <td>144 500 ₸</td>
+                  <td>212 500 ₸</td>
                   <td>44 520 ₸</td>
-                  <td style="color:var(--profit);font-weight:700;font-family:var(--font-mono);">+114 250 ₸</td>
-                  <td><span class="kpi-tag green">26.9%</span></td>
+                  <td>32 355 ₸</td>
+                  <td style="color:var(--profit);font-weight:700;font-family:var(--font-mono);">+134 625 ₸</td>
+                  <td><span class="kpi-tag green">31.8%</span></td>
                   <td><span class="abc-pill">A</span></td>
                 </tr>
                 <tr>
                   <td><b>Көлікке арналған MagSafe смартфон ұстағышы</b></td>
                   <td>42 дана</td>
                   <td>247 800 ₸</td>
-                  <td>88 200 ₸</td>
+                  <td>96 600 ₸</td>
                   <td>26 019 ₸</td>
-                  <td style="color:var(--profit);font-weight:700;font-family:var(--font-mono);">+84 620 ₸</td>
-                  <td><span class="kpi-tag green">34.1%</span></td>
+                  <td>41 496 ₸</td>
+                  <td style="color:var(--profit);font-weight:700;font-family:var(--font-mono);">+83 685 ₸</td>
+                  <td><span class="kpi-tag green">33.8%</span></td>
                   <td><span class="abc-pill">A</span></td>
                 </tr>
                 <tr>
                   <td><b>Wi-Fi 360° бейнебақылау камерасы</b></td>
                   <td>19 дана</td>
                   <td>189 810 ₸</td>
-                  <td>81 700 ₸</td>
+                  <td>91 200 ₸</td>
                   <td>19 930 ₸</td>
-                  <td style="color:var(--profit);font-weight:700;font-family:var(--font-mono);">+64 120 ₸</td>
-                  <td><span class="kpi-tag green">33.8%</span></td>
+                  <td>21 103 ₸</td>
+                  <td style="color:var(--profit);font-weight:700;font-family:var(--font-mono);">+57 577 ₸</td>
+                  <td><span class="kpi-tag green">30.3%</span></td>
                   <td><span class="abc-pill">A</span></td>
                 </tr>
               </tbody>
@@ -2218,6 +2245,19 @@ a {
 
           <!-- Telegram Chat Messages Body -->
           <div class="tg-chat-body">
+            <!-- Warehouse alert -->
+            <div class="tg-msg">
+              <div class="tg-msg-head">
+                <span class="tg-msg-tag red">⚠️ ҚОЙМА ЖӘНЕ ҚАЛДЫҚТАР</span>
+                <span class="tg-time">08:30</span>
+              </div>
+              <div class="tg-msg-title">Тауар жоқ, ал Kaspi-де сатылып тұр</div>
+              <div class="tg-msg-text">
+                <i>«Wi-Fi камера 360°»</i> тауары Б-2 полкасында бітті.<br>
+                Kaspi-де 2 дана тұр — тапсырыс түсіп, бас тартуға тура келмеуі үшін <b>қалдықты нөлге түсіріңіз</b>.
+              </div>
+            </div>
+
             <!-- Message 1: New Order -->
             <div class="tg-msg">
               <div class="tg-msg-head">
@@ -2245,19 +2285,6 @@ a {
                 Бәсекелес бағаны 5 990 ₸ дейін түсірді.<br>
                 KitSeller бағаны <b>5 980 ₸</b> етіп қойды (сіздің минимум: 5 200 ₸).<br>
                 Берілімдегі позиция: <b>Топ-1</b>
-              </div>
-            </div>
-
-            <!-- Message 3: Warehouse alert -->
-            <div class="tg-msg">
-              <div class="tg-msg-head">
-                <span class="tg-msg-tag red">⚠️ ҚОЙМА ЖӘНЕ ҚАЛДЫҚТАР</span>
-                <span class="tg-time">16:40</span>
-              </div>
-              <div class="tg-msg-title">Kaspi айыппұлының алдын алды!</div>
-              <div class="tg-msg-text">
-                <i>«Wi-Fi камера 360°»</i> тауары Б-2 полкасында бітті.<br>
-                Kaspi-де 2 дана тұрған — <b>қалдық автоматты түрде нөлденді</b>. Бас тарту қаупі жойылды.
               </div>
             </div>
 
@@ -2451,7 +2478,7 @@ a {
         </div>
         <h3 class="sec-card-title">Соңғы сөз сізде</h3>
         <p class="sec-card-desc">
-          Түзету алдында ЖИ «болды → болады» көрсетіп, келісіміңізді күтеді. Әр түзету туралы Telegram-ға хабар келеді. Ақша мен жарнама оған жабық, қалдықты тек азайта алады.
+          Түзету алдында ЖИ «болды → болады» көрсетіп, келісіміңізді күтеді. Әр түзету туралы Telegram-ға хабар келеді. Ақша мен жарнама оған жабық, ал қалдықты сіз бөлек рұқсат берсеңіз ғана көбейте алады.
         </p>
       </div>
     </div>
