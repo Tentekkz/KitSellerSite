@@ -1,6 +1,6 @@
 # KitSeller
 
-> KitSeller — независимый сервис для продавцов Kaspi.kz: Telegram-бот и веб-кабинет. Накладные пачкой, прибыль по отчётам Kaspi Pay, авто-репрайсер, оценка магазина, НКТ/NTIN. Русский и казахский языки. Не является продуктом Kaspi.
+> KitSeller — независимый сервис для продавцов Kaspi.kz: Telegram-бот и веб-кабинет. Накладные пачкой, прибыль по отчётам Kaspi Pay, авто-репрайсер, оценка магазина, НКТ/NTIN. Русский, казахский и английский языки. Не является продуктом Kaspi.
 
 Тарифы: Стандарт 490 ₸/мес, Про+ 4 990 ₸/мес, пакеты товаров к Про+: +50 — 1 990 ₸/мес, +100 — 2 990 ₸/мес, +300 — 5 990 ₸/мес, +500 — 9 990 ₸/мес, вместе с тарифом до 650 товаров. Новым продавцам 10 дней бесплатно: Про+ с лимитами.
 
@@ -34,6 +34,12 @@
 ## Қазақша / На казахском
 - [KitSeller туралы](https://kitseller.kz/kz/o-kitseller.html)
 - [Мақалалар](https://kitseller.kz/kz/stati.html)
+
+## English
+- [Home](https://kitseller.kz/en/)
+- [About KitSeller](https://kitseller.kz/en/o-kitseller.html)
+- [All features](https://kitseller.kz/en/vozmozhnosti.html)
+- [Articles](https://kitseller.kz/en/stati.html)
 
 ## Контакты
 - Telegram-бот: https://t.me/KitSeller_bot

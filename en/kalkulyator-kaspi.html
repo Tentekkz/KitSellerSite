@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Profit calculator for Kaspi sellers | KitSeller</title>
+<link rel="canonical" href="https://kitseller.kz/en/kalkulyator-kaspi.html">
+<link rel="alternate" hreflang="ru" href="https://kitseller.kz/kalkulyator-kaspi.html">
+<link rel="alternate" hreflang="kk" href="https://kitseller.kz/kz/kalkulyator-kaspi.html">
+<link rel="alternate" hreflang="en" href="https://kitseller.kz/en/kalkulyator-kaspi.html">
+<link rel="alternate" hreflang="x-default" href="https://kitseller.kz/kalkulyator-kaspi.html">
+<meta name="description" content="A free calculation with no sign-up: how much you keep from a Kaspi sale after commission, delivery and tax, and what price to set to get the profit you want.">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KitSeller">
+<meta property="og:locale" content="en_KZ">
+<meta property="og:url" content="https://kitseller.kz/en/kalkulyator-kaspi.html">
+<meta property="og:title" content="Profit calculator for Kaspi sellers">
+<meta property="og:description" content="How much you keep from a sale after commission, delivery and tax. No sign-up.">
+<meta property="og:image" content="https://kitseller.kz/og-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Profit calculator for Kaspi sellers">
+<meta name="twitter:description" content="How much you keep from a sale after commission, delivery and tax. No sign-up.">
+<meta name="twitter:image" content="https://kitseller.kz/og-preview.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/article.css">
+<style>
+  .calc{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;
+    border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--card);
+  }
+  .calc-in{padding:24px;display:flex;flex-direction:column;gap:18px;border-right:1px solid var(--border)}
+  .calc-out{padding:24px;display:flex;flex-direction:column;gap:16px;background:var(--soft)}
+
+  .modes{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:10px}
+  .modes button{
+    flex:1;border:0;background:transparent;cursor:pointer;
+    font:600 13.5px/1 'Onest','Inter',sans-serif;color:var(--muted);
+    padding:10px 8px;border-radius:7px;
+  }
+  .modes button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(22,32,46,0.08)}
+
+  .fields{display:flex;flex-direction:column;gap:12px}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field label{font-size:13.5px;color:var(--muted);font-weight:500}
+  .field .row{position:relative;display:flex;align-items:center}
+  .field input{
+    width:100%;height:44px;padding:0 40px 0 13px;
+    border:1px solid var(--border-strong);border-radius:10px;background:var(--card);
+    font:600 16px/1 'Onest','Inter',sans-serif;color:var(--text);
+    font-variant-numeric:tabular-nums;
+  }
+  .field input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .field .unit{position:absolute;right:13px;font-size:14px;color:var(--text-light);pointer-events:none}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  .calc [hidden]{display:none!important}
+  .field select{
+    width:100%;height:44px;padding:0 13px;
+    border:1px solid var(--border-strong);border-radius:10px;background:var(--card);
+    font:600 15px/1 'Onest','Inter',sans-serif;color:var(--text);
+  }
+  .field select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .field .hint{font-size:12.5px;color:var(--text-light);line-height:1.4}
+  .more{border:1px solid var(--border);border-radius:10px;padding:10px 13px}
+  .more summary{cursor:pointer;font-size:13.5px;color:var(--muted);font-weight:600}
+  .more .fields{margin-top:12px}
+  .verdict{font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center}
+  .verdict i{flex:none;width:9px;height:9px;border-radius:50%;display:inline-block}
+  .verdict.good{color:var(--green)} .verdict.good i{background:var(--green)}
+  .verdict.thin{color:#8a5a06} .verdict.thin i{background:#d99a1e}
+  .verdict.loss{color:#b3261e} .verdict.loss i{background:#b3261e}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .nums div{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:8px 10px}
+  .nums dt{font-size:12px;color:var(--muted)}
+  .nums dd{margin:2px 0 0;font:700 15px/1.2 'Onest','Inter',sans-serif;font-variant-numeric:tabular-nums}
+  @media (max-width:480px){.nums{grid-template-columns:1fr 1fr}}
+
+  .out-main{display:flex;flex-direction:column;gap:4px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+  .out-main .cap{font-size:13.5px;color:var(--muted)}
+  .out-main .val{
+    font:800 34px/1.1 'Onest','Inter',sans-serif;letter-spacing:-0.03em;
+    font-variant-numeric:tabular-nums;
+  }
+  .val.minus{color:#b3261e}
+  .val.plus{color:var(--green)}
+  .out-main .sub{font-size:13.5px;color:var(--muted)}
+
+  .breakdown{display:flex;flex-direction:column;gap:9px;font-size:14.5px}
+  .breakdown div{display:flex;justify-content:space-between;gap:12px}
+  .breakdown dt{color:var(--muted)}
+  .breakdown dd{margin:0;font-variant-numeric:tabular-nums;font-weight:600}
+  .breakdown .total{border-top:1px solid var(--border);padding-top:9px;margin-top:2px}
+
+  .warn{
+    font-size:14px;color:#8a5a06;background:#fbf0dc;
+    border-radius:9px;padding:11px 13px;line-height:1.45;
+  }
+
+  .calc-cta{
+    margin-top:auto;
+    padding:16px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .calc-cta-head{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--text);
+  }
+  .calc-cta-text{
+    font-size:12.5px;
+    line-height:1.45;
+    color:var(--muted);
+    margin:0;
+  }
+  .calc-cta-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    height:38px;
+    padding:0 14px;
+    background:var(--accent);
+    color:#fff;
+    font:600 13px/1 'Onest','Inter',sans-serif;
+    border-radius:8px;
+    text-decoration:none;
+    transition:all 0.2s ease;
+  }
+  .calc-cta-btn:hover{
+    opacity:0.92;
+    transform:translateY(-1px);
+  }
+
+  @media (max-width:760px){
+    .calc{grid-template-columns:1fr}
+    .calc-in{border-right:0;border-bottom:1px solid var(--border)}
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "KitSeller", "item": "https://kitseller.kz/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Kaspi profit calculator", "item": "https://kitseller.kz/en/kalkulyator-kaspi.html" }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Profit calculator for Kaspi sellers",
+      "url": "https://kitseller.kz/en/kalkulyator-kaspi.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "en",
+      "description": "Profit from a sale on Kaspi: commission, delivery, packaging and tax are subtracted from the price. The second mode finds the price for the profit you want.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KZT" },
+      "publisher": { "@type": "Organization", "name": "KitSeller", "url": "https://kitseller.kz/en/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What commission does Kaspi charge sellers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It differs by product category, so in the calculator it is a field, not a constant. A seller sees their own rate in the contract and in the Kaspi Pay sales report. The default is 13.45%: 12.5% including VAT plus 0.95% processing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the commission taken from the price or from the profit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From the selling price. That is how Kaspi calculates it, so here too commission and tax are a percentage of the price, not of what is left."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can't I just add the profit I want to the cost of goods?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because commission and tax are taken from the final price: raise the price and they grow too. The price for a given profit is the sum of expenses divided by the share the seller keeps after the percentages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Kaspi Delivery included in the calculation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, as a separate field in tenge. The calculator uses Kaspi's official rates including VAT: up to 10,000 ₸ by order amount, above that by weight and destination."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the calculation free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, there is no sign-up and no data is sent anywhere: everything is calculated right in the browser."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap">
+  <a href="/en/"><img src="/logo-light.png" alt="KitSeller" style="height:32px;width:auto;display:block"></a>
+  <nav style="display:flex;align-items:center;gap:28px;font-size:14px;color:var(--muted)">
+    <a href="/en/vozmozhnosti.html" style="color:var(--muted)">Features</a> <a href="/en/#pricing" style="color:var(--muted)">Pricing</a> <a href="/en/#start" style="color:var(--muted)">Getting started</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:10px;flex:none">
+    <div class="lang-switcher" aria-label="Choose a language">
+      <a href="/kalkulyator-kaspi.html" class="lang-btn">RU</a>
+      <a href="/kz/kalkulyator-kaspi.html" class="lang-btn">KZ</a>
+      <a href="/en/kalkulyator-kaspi.html" class="lang-btn active">EN</a>
+    </div>
+    <a href="https://app.kitseller.kz/web" class="btn btn-ghost" style="height:40px">Sign in to the portal</a> <a href="https://t.me/KitSeller_bot?start=seo_kalkulyator_kaspi" class="btn btn-primary" style="height:40px">Telegram</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="article-head reading">
+    <p class="crumbs"><a href="/en/">KitSeller</a> <span>/</span> <span>Calculator</span></p>
+    <h1>Profit calculator for Kaspi sellers</h1>
+    <p class="lede">
+      How much you keep from a sale after commission, delivery and tax, and what price to set to get the profit you want. No sign-up, calculated right in the browser.
+    </p>
+  </div>
+
+  <div style="padding:28px 0 0">
+    <div class="calc">
+      <div class="calc-in">
+        <div class="modes" role="group" aria-label="What we calculate">
+          <button type="button" id="mode-profit" aria-pressed="true">What you keep</button>
+          <button type="button" id="mode-price" aria-pressed="false">What price to set</button>
+        </div>
+
+        <div class="fields">
+          <div class="field" id="wrap-price">
+            <label for="in-price">Selling price</label>
+            <div class="row"><input id="in-price" type="number" inputmode="decimal" min="0" step="100" value="12000"><span class="unit">₸</span></div>
+          </div>
+          <div class="field" id="wrap-want" hidden>
+            <label for="in-want">Desired profit per sale</label>
+            <div class="row"><input id="in-want" type="number" inputmode="decimal" min="0" step="100" value="2000"><span class="unit">₸</span></div>
+          </div>
+          <div class="field" id="wrap-cost">
+            <label for="in-cost">Cost of goods</label>
+            <div class="row"><input id="in-cost" type="number" inputmode="decimal" min="0" step="100" value="6000"><span class="unit">₸</span></div>
+          </div>
+          <div class="pair">
+          <div class="field">
+            <label for="in-cat">Kaspi category</label>
+            <select id="in-cat"><option value="13.45">Most categories: 12.5%</option><option value="8.25">Food, medicines: 7.3%</option><option value="16.45">Jewelry, some electronics: 15.5%</option><option value="">Custom rate</option></select>
+          </div>
+          <div class="field" id="wrap-comm">
+            <label for="in-comm">Kaspi commission</label>
+            <div class="row"><input id="in-comm" type="number" inputmode="decimal" min="0" step="0.05" value="13.45"><span class="unit">%</span></div>
+          </div>
+          </div>
+          <span class="hint" style="margin-top:-6px">The rate including VAT plus 0.95% processing, which is charged as a separate line of the statement. <a href="/en/komissiya-kaspi-po-kategoriyam.html">Rates by category</a></span>
+          <div class="pair">
+          <div class="field">
+            <label for="in-zone">Kaspi Delivery</label>
+            <select id="in-zone"><option value="local">Within the city</option><option value="regional">Across Kazakhstan</option><option value="express">Express</option><option value="">Custom amount</option></select>
+          </div>
+          <div class="field" id="wrap-weight">
+            <label for="in-weight">Order weight</label>
+            <div class="row"><input id="in-weight" type="number" inputmode="decimal" min="0" step="0.1" value=""><span class="unit">kg</span></div>
+          </div>
+          <div class="field" id="wrap-delivery" hidden>
+            <label for="in-delivery">Delivery</label>
+            <div class="row"><input id="in-delivery" type="number" inputmode="decimal" min="0" step="50" value="1000"><span class="unit">₸</span></div>
+          </div>
+          </div>
+          <span class="hint" style="margin-top:-6px">Kaspi's official rates including VAT: up to 10,000 ₸ by order amount, above that by weight. No weight means “up to 5 kg”.</span>
+          <div class="pair">
+          <div class="field" id="wrap-tax">
+            <label for="in-tax">Tax</label>
+            <div class="row"><input id="in-tax" type="number" inputmode="decimal" min="0" step="0.5" value="3"><span class="unit">%</span></div>
+          </div>
+          <div class="field" id="wrap-pack">
+            <label for="in-pack">Packaging</label>
+            <div class="row"><input id="in-pack" type="number" inputmode="decimal" min="0" step="50" value="0"><span class="unit">₸</span></div>
+          </div>
+          </div>
+          <details class="more"><summary>Advertising, returns and other expenses</summary><div class="fields">
+          <div class="pair">
+          <div class="field" id="wrap-ads">
+            <label for="in-ads">Advertising (share of revenue)</label>
+            <div class="row"><input id="in-ads" type="number" inputmode="decimal" min="0" step="0.5" value="0"><span class="unit">%</span></div>
+          </div>
+          <div class="field" id="wrap-reserve">
+            <label for="in-reserve">Reserve for returns</label>
+            <div class="row"><input id="in-reserve" type="number" inputmode="decimal" min="0" step="0.5" value="0"><span class="unit">%</span></div>
+          </div>
+          </div>
+          <span class="hint" style="margin-top:-6px">Advertising spend as a share of revenue. Not advertising? Enter 0. Returns, defects and surprises are a share of the price.</span>
+          <div class="field" id="wrap-extra">
+            <label for="in-extra">Other expenses</label>
+            <div class="row"><input id="in-extra" type="number" inputmode="decimal" min="0" step="50" value="0"><span class="unit">₸</span></div>
+            <span class="hint">Storage, fulfillment, the trip to the warehouse, per unit</span>
+          </div>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="calc-out">
+        <div class="out-main">
+          <p class="cap" id="out-cap">You keep per sale</p>
+          <p class="val" id="out-val">—</p>
+          <p class="sub" id="out-sub"></p>
+          <p class="verdict" id="out-verdict"><i></i><span></span></p>
+        </div>
+
+        <dl class="breakdown" id="out-rows">
+          <div id="row-price"><dt id="r-price-label">Selling price</dt><dd id="r-price">—</dd></div>
+          <div id="row-cost"><dt id="r-cost-label">Cost of goods</dt><dd id="r-cost">—</dd></div>
+          <div id="row-delivery"><dt id="r-delivery-label">Kaspi Delivery</dt><dd id="r-delivery">—</dd></div>
+          <div id="row-pack"><dt id="r-pack-label">Packaging</dt><dd id="r-pack">—</dd></div>
+          <div id="row-extra"><dt id="r-extra-label">Other expenses</dt><dd id="r-extra">—</dd></div>
+          <div id="row-comm"><dt id="r-comm-label">Kaspi commission</dt><dd id="r-comm">—</dd></div>
+          <div id="row-tax"><dt id="r-tax-label">Tax</dt><dd id="r-tax">—</dd></div>
+          <div id="row-ads"><dt id="r-ads-label">Advertising</dt><dd id="r-ads">—</dd></div>
+          <div id="row-reserve"><dt id="r-reserve-label">Reserve</dt><dd id="r-reserve">—</dd></div>
+          <div class="total"><dt>Profit</dt><dd id="r-profit">—</dd></div>
+        </dl>
+
+        <dl class="nums">
+          <div><dt>Margin</dt><dd id="n-margin">—</dd></div>
+          <div><dt>Markup</dt><dd id="n-markup">—</dd></div>
+          <div><dt>Break-even price</dt><dd id="n-zero">—</dd></div>
+        </dl>
+
+        <p class="warn" id="out-warn" hidden></p>
+
+        <div class="calc-cta">
+          <div class="calc-cta-head">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span>Calculate automatically from Kaspi Pay</span>
+          </div>
+          <p class="calc-cta-text">KitSeller reads the bank statements itself, subtracts commissions, finds delivery overcharges and calculates the net profit of every order.</p>
+          <a href="https://t.me/KitSeller_bot?start=seo_kalkulyator_kaspi" class="calc-cta-btn" target="_blank" rel="noopener">
+            <span>Connect the bot (10 days free)</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <article class="reading">
+<nav class="toc" aria-label="Contents"><strong>Contents</strong><ul><li><a href="#kak-eto-schitaetsya">How it is calculated</a></li><li><a href="#chego-etot-raschet-ne-pokryvaet">What this calculation does not cover</a></li><li><a href="#chastye-voprosy">Frequently asked questions</a></li><li><a href="#schitat-ne-po-odnomu-tovaru-a-po-vsemu-magazinu">Calculate for the whole store, not one product</a></li><li><a href="#chitat-dalshe">Read next</a></li></ul></nav>
+
+
+    <section>
+      <h2 id="kak-eto-schitaetsya">How it is calculated</h2>
+      <p>
+        Commission and tax are a percentage <strong>of the selling price</strong>, not of what is left: that is how Kaspi calculates them. Cost of goods, delivery and packaging are subtracted as amounts. The rest is your profit.
+      </p>
+      <p>
+        The reverse calculation is harder than it looks. You can't just add the desired profit to the cost of goods: raise the price and commission and tax grow too, because they are taken from it. So expenses are divided by the share the seller keeps after the percentages. If commission and tax together reach one hundred percent, you can't sell at any price, and the calculator says so instead of showing a number that doesn't exist.
+      </p>
+      <div class="note">
+        <strong>About the commission rate</strong>
+        <p style="margin:0">
+          On Kaspi it differs by category: 12.5% including VAT for most, 7.3% for food, 15.5% for jewelry and some electronics. On top comes 0.95% processing, a separate line of the Kaspi Pay statement, so the field shows 13.45% and not 12.5%. We checked this against the statements of a real store: without processing the deduction is understated by a point.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="chego-etot-raschet-ne-pokryvaet">What this calculation does not cover</h2>
+      <p>
+        It shows one sale at given rates. Advertising and returns here are your own estimate in percent, while the real figures, like the subscription fee, are visible only in Kaspi Pay reports for a period. For delivery Kaspi takes the larger of the actual and volumetric weight and measures it at its own warehouse, so if the parcel is big, enter the weight with a margin.
+      </p>
+      <p>
+        If you need the fact and not an estimate, <a href="/en/pribyl-kaspi-pay.html">analyzing the sales report and statement</a> turns them into a P&amp;L for every product.
+      </p>
+    </section>
+
+    <section>
+      <h2 id="chastye-voprosy">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What is Kaspi's commission?</summary>
+          <p>It differs by category, so in the calculator it is a field. See your own rate in the contract and in the Kaspi Pay sales report.</p>
+        </details>
+        <details>
+          <summary>Is the commission taken from the price or the profit?</summary>
+          <p>From the selling price: that is how Kaspi calculates it. Tax here is also taken from the price.</p>
+        </details>
+        <details>
+          <summary>Why can't I add the profit I want to the cost of goods?</summary>
+          <p>Because commission and tax depend on the final price: raise the price and they grow too. You need a price that covers the expenses after the percentages.</p>
+        </details>
+        <details>
+          <summary>Is delivery included?</summary>
+          <p>Yes, at Kaspi Delivery's official rates including VAT: up to 10,000 ₸ the rate depends only on the order amount, above that on weight and destination (city, Kazakhstan, Express). We checked the rates against 855 charges of a real store. If you use your own logistics, choose “Custom amount”.</p>
+        </details>
+        <details>
+          <summary>Is my data sent anywhere?</summary>
+          <p>No. The calculation runs right in the browser; nothing is saved or sent.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2 id="schitat-ne-po-odnomu-tovaru-a-po-vsemu-magazinu">Calculate for the whole store, not one product</h2>
+      <p>
+        The same calculation lives in the bot together with your purchase prices, and the sales report becomes profit for every item. Ten days free, no card needed.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://t.me/KitSeller_bot?start=calc">Open in Telegram</a> <a class="btn btn-ghost" href="/en/vozmozhnosti.html">What else it can do</a>
+      </div>
+    </section>
+
+    <div class="next">
+      <h2 id="chitat-dalshe">Read next</h2>
+      <ul>
+        <li><a href="/en/pribyl-kaspi-pay.html">There is turnover but no money: how to calculate profit</a></li>
+        <li><a href="/en/repraiser-kaspi.html">Repricer for Kaspi: how often to check the price</a></li>
+        <li><a href="/en/nakladnye-kaspi.html">How to print Kaspi waybills in bulk</a></li>
+      </ul>
+    </div>
+
+  </article>
+</div>
+
+<footer class="wrap" style="border-top:1px solid var(--border);padding-top:48px;padding-bottom:44px;margin-top:48px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:28px">
+    <div>
+      <img src="/logo-light.png" alt="KitSeller" style="height:30px;width:auto;display:block;margin-bottom:12px">
+      <p style="font-size:13.5px;color:var(--muted);max-width:280px;margin:0">A Kaspi seller's workplace: waybills, real profit and an auto repricer.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-end">
+      <div class="lang-switcher" aria-label="Choose a language">
+        <a href="/kalkulyator-kaspi.html" class="lang-btn">RU</a>
+        <a href="/kz/kalkulyator-kaspi.html" class="lang-btn">KZ</a>
+        <a href="/en/kalkulyator-kaspi.html" class="lang-btn active">EN</a>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13.5px">
+        <a href="https://t.me/KitSeller_bot?start=seo_kalkulyator_kaspi">Support</a>· <a href="/offer.html">Public offer</a>· <a href="/en/privacy.html">Privacy</a>· <a href="https://app.kitseller.kz/web">Sign in</a>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid var(--border);padding-top:20px;font-size:12.5px;color:var(--text-light)">KitSeller, for Kaspi.kz sellers · IP Path of Peaks</div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Арифметика — та же, что в кабинете KitSeller (domain/unit_economics.py,
+  // full_at_price / full_price_for), включая защиту от деления на пылинку:
+  // при процентах под сто (100 - 70 - 30) / 100 в двоичных дробях даёт не
+  // ноль, а 5.6e-17, и цена выходила в девятнадцать знаков.
+  var EPS = 1e-9;
+  var T = {"cap_profit": "You keep per sale", "cap_price": "Set the price at", "never": "At no price", "never_sub": "The percentages together eat up the whole price.", "never_warn": "At these rates you can't sell at any price: whatever you set, the percentages take all of it.", "sub_profit": "Margin {m}% of the price", "sub_price": "Profit {p} · margin {m}%", "v_good": "Good economics", "v_thin": "Thin margin: one return eats the profit of several sales", "v_loss": "At a loss", "share": "Expenses take {s}% of the price", "loss_warn": "At this price the product sells at a loss: {x} on every sale.", "jump_warn": "The price is just above 5,000 ₸: delivery jumped from 231 to 811 ₸. At {b} you keep {x} more.", "r_comm": "Kaspi commission", "r_tax": "Tax", "r_ads": "Advertising", "r_reserve": "Reserve"};
+
+  // Сетка Kaspi Доставки с НДС, с 01.01.2026 — из domain/kaspi_delivery.py,
+  // сверена с 855 списаниями настоящего магазина. Зоны: город, Казахстан, Express.
+  var BY_SUM = [[1000, [57, 57, 57]], [3000, [173, 173, 173]], [5000, [231, 231, 231]], [10000, [811, 927, 927]]];
+  var BY_WEIGHT = [[5, [1275, 1507, 1971]], [15, [1565, 1971, 2145]], [30, [2667, 4175, 3653]],
+                   [60, [3363, 6553, 4175]], [100, [4813, 9917, 6495]], [Infinity, [7481, 13919, 9801]]];
+  var ZONE = { local: 0, regional: 1, express: 2 };
+
+  function grid(price, zone, weight) {
+    var z = ZONE[zone], w = weight > 0 ? weight : 0.5, i;
+    for (i = 0; i < BY_SUM.length; i++) if (price < BY_SUM[i][0]) return BY_SUM[i][1][z];
+    for (i = 0; i < BY_WEIGHT.length; i++) if (w <= BY_WEIGHT[i][0]) return BY_WEIGHT[i][1][z];
+    return BY_WEIGHT[BY_WEIGHT.length - 1][1][z];
+  }
+
+  function at(price, p) {
+    var delivery = p.zone ? (price > 0 ? grid(price, p.zone, p.weight) : 0) : p.delivery;
+    var r = {
+      price: price, cost: p.cost, delivery: delivery, pack: p.pack, extra: p.extra,
+      comm: price * p.comm / 100, tax: price * p.tax / 100,
+      ads: price * p.ads / 100, reserve: price * p.reserve / 100
+    };
+    var spent = r.cost + r.delivery + r.pack + r.extra + r.comm + r.tax + r.ads + r.reserve;
+    r.profit = price - spent;
+    r.margin = price ? r.profit / price * 100 : 0;
+    r.markup = r.cost ? r.profit / r.cost * 100 : 0;
+    r.share = price ? spent / price * 100 : 0;
+    return r;
+  }
+
+  // Наименьшая цена ради прибыли `want`. Доставка по сетке сама зависит от
+  // цены, но растёт ступенями — прибыль на ступени прыгает вниз, а не вверх.
+  // Значит, ответ точно попадает в цель на какой-то одной ступени: перебираем.
+  function priceFor(want, p) {
+    var share = (100 - p.comm - p.tax - p.ads - p.reserve) / 100;
+    if (share <= EPS) return null;
+    var fixed = p.cost + p.pack + p.extra + want;
+    if (!p.zone) return at((fixed + p.delivery) / share, p);
+    var steps = BY_SUM.map(function (b) { return grid(b[0] - 1, p.zone, p.weight); });
+    steps.push(grid(1e9, p.zone, p.weight));
+    var best = null;
+    steps.forEach(function (d) {
+      var price = (fixed + d) / share;
+      if (grid(price, p.zone, p.weight) <= d + 1e-6 && (best === null || price < best)) best = price;
+    });
+    return at(best, p);
+  }
+
+  var money = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+  // Intl отдаёт обычный дефис, а в строках разбора стоит типографский минус.
+  function fmt(v) { return money.format(Math.round(v)).replace(/^-/, "−") + " ₸"; }
+  function pct(v) { return (Math.round(v * 100) / 100).toString() + "%"; }
+  function $(id) { return document.getElementById(id); }
+  function num(id) {
+    var v = parseFloat($(id).value);
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+
+  var mode = "profit";
+
+  function setMode(next) {
+    mode = next;
+    var isProfit = mode === "profit";
+    $("mode-profit").setAttribute("aria-pressed", String(isProfit));
+    $("mode-price").setAttribute("aria-pressed", String(!isProfit));
+    $("wrap-price").hidden = !isProfit;
+    $("wrap-want").hidden = isProfit;
+    $("out-cap").textContent = isProfit ? T.cap_profit : T.cap_price;
+    calc();
+  }
+
+  function params() {
+    var zone = $("in-zone").value;
+    $("wrap-weight").hidden = !zone;
+    $("wrap-delivery").hidden = !!zone;
+    return {
+      cost: num("in-cost"), pack: num("in-pack"), extra: num("in-extra"),
+      comm: num("in-comm"), tax: num("in-tax"), ads: num("in-ads"), reserve: num("in-reserve"),
+      zone: zone, weight: num("in-weight"), delivery: num("in-delivery")
+    };
+  }
+
+  function show(id, v, minus) {
+    $("row-" + id).hidden = !v && ["pack", "extra", "ads", "reserve"].indexOf(id) >= 0;
+    $("r-" + id).textContent = minus ? "−" + fmt(v) : fmt(v);
+  }
+
+  function calc() {
+    var p = params();
+    var u = mode === "profit" ? at(num("in-price"), p) : priceFor(num("in-want"), p);
+    var warn = $("out-warn"), verdict = $("out-verdict");
+
+    if (!u) {
+      $("out-val").textContent = T.never;
+      $("out-val").className = "val minus";
+      $("out-sub").textContent = T.never_sub;
+      verdict.hidden = true;
+      warn.hidden = false;
+      warn.textContent = T.never_warn;
+      ["price", "cost", "delivery", "pack", "extra", "comm", "tax", "ads", "reserve"].forEach(function (k) {
+        $("r-" + k).textContent = "—";
+      });
+      $("r-profit").textContent = "—";
+      $("n-margin").textContent = $("n-markup").textContent = $("n-zero").textContent = "—";
+      return;
+    }
+
+    $("out-val").textContent = fmt(mode === "profit" ? u.profit : u.price);
+    $("out-val").className = "val " + (mode === "profit" ? (u.profit < 0 ? "minus" : "plus") : "");
+    $("out-sub").textContent = mode === "profit"
+      ? T.sub_profit.replace("{m}", u.margin.toFixed(1))
+      : T.sub_price.replace("{p}", fmt(u.profit)).replace("{m}", u.margin.toFixed(1));
+
+    // Порог тот же, что в боте и кабинете: маржа ниже 10% — тонко
+    var v = u.profit < 0 ? "loss" : (u.margin < 10 ? "thin" : "good");
+    verdict.hidden = !u.price;
+    verdict.className = "verdict " + v;
+    verdict.lastChild.textContent = T["v_" + v] + " · " + T.share.replace("{s}", u.share.toFixed(0));
+
+    show("price", u.price);
+    ["cost", "delivery", "pack", "extra", "comm", "tax", "ads", "reserve"].forEach(function (k) { show(k, u[k], true); });
+    $("r-comm-label").textContent = T.r_comm + ", " + pct(p.comm);
+    $("r-tax-label").textContent = T.r_tax + ", " + pct(p.tax);
+    $("r-ads-label").textContent = T.r_ads + ", " + pct(p.ads);
+    $("r-reserve-label").textContent = T.r_reserve + ", " + pct(p.reserve);
+    $("r-profit").textContent = fmt(u.profit);
+
+    var zero = priceFor(0, p);
+    $("n-margin").textContent = pct(u.margin);
+    $("n-markup").textContent = u.cost ? pct(u.markup) : "—";
+    $("n-zero").textContent = zero ? fmt(Math.ceil(zero.price)) : "—";
+
+    // Убыток — обычный ответ, а не поломка: ради него калькулятор и открывают.
+    // Отдельно — коридор сразу за 5,000 ₸, где цена выше, а денег меньше.
+    var text = "";
+    if (u.profit < 0) {
+      text = T.loss_warn.replace("{x}", fmt(Math.abs(u.profit)));
+    } else if (p.zone && u.price >= 5000 && u.price < 10000) {
+      var under = at(4990, p);
+      if (under.profit > u.profit) {
+        text = T.jump_warn.replace("{b}", fmt(4990)).replace("{x}", fmt(under.profit - u.profit));
+      }
+    }
+    warn.hidden = !text;
+    warn.textContent = text;
+  }
+
+  $("in-cat").addEventListener("change", function () {
+    if (this.value) $("in-comm").value = this.value;
+    calc();
+  });
+  $("in-comm").addEventListener("input", function () {
+    var v = this.value, cat = $("in-cat");
+    cat.value = Array.prototype.some.call(cat.options, function (o) { return o.value && o.value === v; }) ? v : "";
+  });
+  $("mode-profit").addEventListener("click", function () { setMode("profit"); });
+  $("mode-price").addEventListener("click", function () { setMode("price"); });
+  Array.prototype.forEach.call(document.querySelectorAll(".calc-in input, .calc-in select"), function (i) {
+    i.addEventListener("input", calc);
+    i.addEventListener("change", calc);
+  });
+
+  calc();
+})();
+</script>
+
+</body>
+</html>

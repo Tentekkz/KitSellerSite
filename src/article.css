@@ -196,6 +196,8 @@ article li strong{font-weight:600}
 @media (max-width:640px){
   article{gap:28px}
   .article-head{padding:28px 0 24px}
+  /* Языки и две кнопки шире узкого телефона: переносятся, а не уезжают за край */
+  header.wrap>div:last-child{flex:0 1 auto !important;flex-wrap:wrap}
 }
 
 .tbl{overflow-x:auto;margin:16px 0 8px;border:1px solid var(--border);border-radius:12px}

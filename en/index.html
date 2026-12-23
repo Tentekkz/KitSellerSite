@@ -1,0 +1,2859 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>KitSeller: analytics and a repricer for Kaspi sellers</title>
+<meta name="yandex-verification" content="350d76afe8706e55" />
+<link rel="canonical" href="https://kitseller.kz/en/">
+<link rel="alternate" hreflang="ru" href="https://kitseller.kz/">
+<link rel="alternate" hreflang="kk" href="https://kitseller.kz/kz/">
+<link rel="alternate" hreflang="en" href="https://kitseller.kz/en/">
+<link rel="alternate" hreflang="x-default" href="https://kitseller.kz/">
+<meta name="description" content="KitSeller is a service for Kaspi sellers: analytics and net profit from Kaspi Pay, a repricer, orders, warehouse, pre-orders and waybill printing. From 490 ₸ a month.">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KitSeller">
+<meta property="og:locale" content="en_KZ">
+<meta property="og:url" content="https://kitseller.kz/en/">
+<meta property="og:title" content="KitSeller: the operating system and unit economics of a Kaspi seller">
+<meta property="og:description" content="Accurate P&L from Kaspi Pay, a check for delivery overcharges, a repricer with three speeds (down to 10 seconds), a warehouse with bins and automatic stock checks, waybills in one click. Everything included for 4,990 ₸.">
+<meta property="og:image" content="https://kitseller.kz/og-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KitSeller: the operating system for Kaspi sellers">
+<meta name="twitter:description" content="P&L from Kaspi Pay, delivery audit, a repricer with three speeds, warehouse and a storefront with pre-orders. Everything included for 4,990 ₸.">
+<meta name="twitter:image" content="https://kitseller.kz/og-preview.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kitseller.kz/#org",
+      "name": "KitSeller",
+      "url": "https://kitseller.kz/en/",
+      "logo": "https://kitseller.kz/logo.png",
+      "areaServed": { "@type": "Country", "name": "Kazakhstan" },
+      "sameAs": ["https://t.me/KitSeller_bot"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kitseller.kz/#app",
+      "name": "KitSeller",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Operating system and automation for Kaspi.kz sellers",
+      "operatingSystem": "Web, Telegram, Desktop",
+      "url": "https://app.kitseller.kz/web",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://kitseller.kz/#org" },
+      "description": "The operating system for Kaspi sellers: P&L from Kaspi Pay, a check for delivery overcharges, a repricer with three speeds (regular, fast and turbo), a warehouse with bins and Kaspi stock checks, a storefront with pre-orders, waybill printing (thermal labels and A4 paper) and card import.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Standard",
+          "price": "490",
+          "priceCurrency": "KZT",
+          "description": "Waybills for a thermal printer and basic order analytics. First 10 days free.",
+          "url": "https://kitseller.kz/en/#pricing",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Free trial",
+          "price": "0",
+          "priceCurrency": "KZT",
+                    "description": "A free 10-day trial: Pro+ with limits (repricer for 10 products, 10 AI credits). After that access closes and your products are kept.",
+          "url": "https://kitseller.kz/en/#pricing",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro+",
+          "price": "4990",
+          "priceCurrency": "KZT",
+          "description": "Everything included: P&L and Kaspi Pay audit, a repricer with three speeds, a home warehouse with stock checks, a storefront with pre-orders, card import. 10 days free with limits.",
+          "url": "https://kitseller.kz/en/#pricing",
+          "availability": "https://schema.org/InStock"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+/* ==========================================================================
+   KITSELLER — LUXURY LIGHT DESIGN SYSTEM (Attio / Stripe / Mercury aesthetic)
+   ========================================================================== */
+:root {
+  --bg: #f8fafc;
+  --bg-subtle: #f1f5f9;
+  --surface: #ffffff;
+  --surface-hover: #ffffff;
+  --surface-inner: #f8fafc;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  
+  --text-main: #0f172a;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  
+  --brand: #0f172a;
+  --accent: #2563eb;
+  --accent-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  --accent-soft: #eff6ff;
+  --accent-border: #dbeafe;
+  
+  --profit: #059669;
+  --profit-soft: #ecfdf5;
+  --profit-border: #a7f3d0;
+  
+  --loss: #dc2626;
+  --loss-soft: #fef2f2;
+  --loss-border: #fecaca;
+  
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --warning-border: #fde68a;
+  
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-highlight: rgba(37, 99, 235, 0.3);
+  
+  --font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.09);
+  --shadow-mockup: 0 25px 60px -15px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  
+  --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-body);
+  font-family: var(--font-family);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Ambient glow & subtle grid */
+.ambient-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1400px;
+  height: 800px;
+  background: radial-gradient(circle at 50% 10%, rgba(37, 99, 235, 0.08) 0%, rgba(5, 150, 105, 0.04) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 850px;
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 65% 60% at 50% 25%, #000 70%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 65% 60% at 50% 25%, #000 70%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-main);
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.site-header .container {
+  max-width: 1240px;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 64px;
+}
+
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header-brand img {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.header-nav a {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  transition: var(--transition);
+}
+
+.header-nav a:hover {
+  color: var(--text-main);
+  background: var(--bg-subtle);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  height: 36px;
+  box-sizing: border-box;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.lang-link {
+  position: relative;
+  z-index: 2;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lang-link:hover {
+  color: var(--text-main);
+}
+
+.lang-link.active {
+  background: #ffffff;
+  color: var(--accent);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.btn-qr-login {
+  font-size: 13px;
+  font-weight: 600;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.btn-qr-login:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.btn-header-tg {
+  font-size: 13px;
+  font-weight: 600;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-gradient);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.btn-header-tg:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero {
+  padding: 50px 0 30px;
+  text-align: center;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--text-body);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+
+.hero-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--profit);
+  box-shadow: 0 0 8px var(--profit);
+}
+
+.hero-h1 {
+  font-size: clamp(28px, 3.6vw, 48px);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  max-width: 1120px;
+  margin: 0 auto 20px;
+}
+
+.hero-line {
+  display: block;
+}
+
+.hero-h1 .highlight {
+  background: linear-gradient(135deg, #0f172a 30%, #2563eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: clamp(16px, 1.8vw, 18px);
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 760px;
+  margin: 0 auto 34px;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.btn-hero-primary {
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  background: var(--accent-gradient);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.35);
+  cursor: pointer;
+}
+
+.btn-hero-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -4px rgba(37, 99, 235, 0.45);
+}
+
+.btn-hero-secondary {
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-hero-secondary:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.hero-trust-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 45px;
+  flex-wrap: wrap;
+}
+
+.hero-trust-bar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   INTERACTIVE KASPI COCKPIT MOCKUP (Real Screenshot Data)
+   ========================================================================== */
+.cockpit-wrap {
+  max-width: 1140px;
+  margin: 0 auto 70px;
+  text-align: left;
+}
+
+.cockpit-frame {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-mockup);
+  overflow: hidden;
+}
+
+.cockpit-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--surface-inner);
+  border-bottom: 1px solid var(--border);
+}
+
+.cockpit-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.c-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.c-dot.red { background: #ef4444; }
+.c-dot.yellow { background: #f59e0b; }
+.c-dot.green { background: #10b981; }
+
+.cockpit-url {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--surface);
+  padding: 4px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cockpit-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--surface);
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.c-tab {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-family);
+  transition: var(--transition);
+}
+
+.c-tab.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.cockpit-content {
+  padding: 24px;
+  background: var(--surface);
+}
+
+/* KPI 4 Cards */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.kpi-card {
+  background: var(--surface-inner);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  transition: var(--transition);
+}
+
+.kpi-card:hover {
+  border-color: var(--border-highlight);
+  transform: translateY(-2px);
+}
+
+.kpi-label-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kpi-num {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+
+.kpi-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.kpi-tag.green {
+  background: var(--profit-soft);
+  color: var(--profit);
+  border: 1px solid var(--profit-border);
+}
+
+.kpi-tag.red {
+  background: var(--loss-soft);
+  color: var(--loss);
+  border: 1px solid var(--loss-border);
+}
+
+.kpi-tag.blue {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+/* Charts 2-col */
+.cockpit-charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.chart-box {
+  background: var(--surface-inner);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.chart-title-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.chart-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Unit Economics Table */
+.cockpit-table-box {
+  background: var(--surface-inner);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  overflow-x: auto;
+}
+
+.c-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.c-table th {
+  text-align: left;
+  padding: 8px 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.c-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-main);
+  font-weight: 500;
+}
+.c-table td:not(:first-child) { white-space: nowrap; }
+
+.c-table tr:hover td {
+  background: var(--surface);
+}
+
+.abc-pill {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  background: var(--profit-soft);
+  color: var(--profit);
+  border: 1px solid var(--profit-border);
+}
+
+/* ==========================================================================
+   MISSION / COMPARISON SECTION («Всё включено» vs «Рыночный грабёж»)
+   ========================================================================== */
+.vs-section {
+  padding: 60px 0;
+}
+
+.vs-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.vs-col-old {
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  padding-right: 20px;
+}
+
+.vs-badge-old {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  margin-bottom: 12px;
+}
+
+.vs-badge-new {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.2);
+  color: #86efac;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  margin-bottom: 12px;
+}
+
+.vs-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.vs-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.vs-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vs-price-old {
+  font-size: 26px;
+  font-weight: 800;
+  color: #f87171;
+  margin-top: 16px;
+  text-decoration: line-through;
+}
+
+.vs-price-new {
+  font-size: 34px;
+  font-weight: 900;
+  color: #34d399;
+  margin-top: 14px;
+}
+
+/* ==========================================================================
+   BENTO GRID FEATURES (6 Superpowers)
+   ========================================================================== */
+.features-bento {
+  padding: 60px 0 80px;
+}
+
+.sec-head {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 45px;
+}
+
+.sec-tag {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.sec-h2 {
+  font-size: clamp(26px, 3.2vw, 38px);
+  margin-bottom: 12px;
+}
+
+.sec-desc {
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.b-span-8 { grid-column: span 8; }
+.b-span-4 { grid-column: span 4; }
+.b-span-6 { grid-column: span 6; }
+.b-span-12 { grid-column: span 12; }
+
+.b-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 30px;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.b-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-highlight);
+}
+
+.b-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.b-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.b-text {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.b-widget {
+  background: var(--surface-inner);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+/* ==========================================================================
+   33 BACKGROUND AUTOPILOTS
+   ========================================================================== */
+.autopilot-sec {
+  padding: 60px 0;
+  background: var(--surface-inner);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.autopilot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.auto-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.auto-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--profit);
+  box-shadow: 0 0 8px var(--profit);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.auto-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 3px;
+}
+
+.auto-cadence {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   PRICING SECTION (Real 490 ₸ and 9,490 ₸)
+   ========================================================================== */
+.pricing-sec {
+  padding: 80px 0;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.p-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 30px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.p-card.featured {
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px -5px rgba(37, 99, 235, 0.15);
+}
+
+/* Акционный тариф «Старт»: зелёная рамка и лента, чтобы отличался от «Про+» */
+.p-card.promo {
+  border-color: var(--profit);
+  box-shadow: 0 10px 30px -5px rgba(5, 150, 105, 0.14);
+}
+
+.p-ribbon.promo {
+  background: var(--profit);
+}
+
+.p-note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: -14px 0 22px;
+}
+
+.p-ribbon {
+  position: absolute;
+  top: -12px;
+  right: 24px;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.p-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.p-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  min-height: 42px;
+  margin-bottom: 20px;
+}
+
+.p-price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.p-price {
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--text-main);
+  letter-spacing: -0.04em;
+}
+
+.p-period {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.p-trial-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--profit);
+  background: var(--profit-soft);
+  border: 1px solid var(--profit-border);
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+
+.p-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 30px;
+  font-size: 14px;
+  flex: 1;
+}
+
+.p-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-body);
+  line-height: 1.45;
+}
+
+.p-features li i,
+.p-features li svg {
+  color: var(--profit);
+  flex-shrink: 0;
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+}
+
+.p-features li span {
+  flex: 1;
+}
+
+.btn-plan {
+  width: 100%;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  text-align: center;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.btn-plan.primary {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+
+.btn-plan.free {
+  background: var(--profit);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);
+}
+
+.btn-plan.secondary {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+}
+
+/* Три карточки в ряд на средних экранах: чуть теснее, чтобы не ломались цены */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .p-card { padding: 24px; }
+  .p-price { font-size: 34px; }
+  .p-name { font-size: 20px; }
+}
+
+/* ==========================================================================
+   TELEGRAM SECTION STYLES
+   ========================================================================== */
+.telegram-sec {
+  padding: 80px 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.telegram-grid-wrap {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.tg-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tg-feat-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.tg-feat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tg-feat-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.tg-feat-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.tg-phone-frame {
+  background: #f1f5f9;
+  border: 2px solid #cbd5e1;
+  border-radius: 28px;
+  padding: 10px;
+  box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.15);
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.tg-chat-header {
+  background: #ffffff;
+  border-radius: 20px 20px 0 0;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tg-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tg-chat-body {
+  background: #e2e8f0;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size: 14px 14px;
+  border-radius: 0 0 20px 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tg-msg {
+  background: #ffffff;
+  border-radius: 14px 14px 14px 4px;
+  padding: 12px 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.tg-msg.highlight {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.tg-msg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.tg-msg-tag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+}
+
+.tg-msg-tag.green { background: #dcfce7; color: #15803d; }
+.tg-msg-tag.blue { background: #e0f2fe; color: #0369a1; }
+.tg-msg-tag.red { background: #fee2e2; color: #b91c1c; }
+.tg-msg-tag.purple { background: #f3e8ff; color: #7e22ce; }
+
+.tg-time {
+  font-size: 10px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.tg-msg-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.tg-msg-text {
+  font-size: 12px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.tg-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tg-btn-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  display: inline-block;
+}
+
+.tg-btn-chip.primary {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+/* ==========================================================================
+   SECURITY & TRUST SECTION
+   ========================================================================== */
+.security-sec {
+  padding: 60px 0;
+}
+
+.security-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.sec-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 30px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.sec-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.sec-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.sec-icon.green { background: var(--profit-soft); color: var(--profit); }
+.sec-icon.blue { background: var(--accent-soft); color: var(--accent); }
+.sec-icon.purple { background: #f3e8ff; color: #7e22ce; }
+
+.sec-card-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.sec-card-desc {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   FAQ SECTION
+   ========================================================================== */
+.faq-sec {
+  padding: 60px 0 80px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  transition: var(--transition);
+}
+
+.faq-item[open] {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-q {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+  user-select: none;
+}
+
+.faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.faq-a {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--text-body);
+  line-height: 1.65;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+/* ==========================================================================
+   FINAL CTA BANNER
+   ========================================================================== */
+.final-cta-sec {
+  padding: 20px 0 80px;
+}
+
+.final-cta-box {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-radius: var(--radius-xl);
+  padding: 56px 40px;
+  text-align: center;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.final-cta-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.final-cta-h2 {
+  font-size: 32px;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 14px;
+  letter-spacing: -0.03em;
+  position: relative;
+  z-index: 1;
+}
+
+.final-cta-desc {
+  font-size: 16px;
+  color: #94a3b8;
+  max-width: 620px;
+  margin: 0 auto 32px;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+.final-cta-btns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+}
+
+.btn-cta-white {
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transition: var(--transition);
+}
+
+.btn-cta-white:hover {
+  background: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-cta-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.btn-cta-ghost:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.final-cta-trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  font-size: 12px;
+  color: #94a3b8;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+}
+
+.final-cta-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.final-cta-trust i {
+  color: #10b981;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: #ffffff;
+  padding: 56px 0 36px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.footer-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.footer-desc {
+  max-width: 320px;
+}
+
+.footer-desc img {
+  height: 26px;
+  width: auto;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.footer-desc p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.footer-links-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col-head {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.footer-links-col a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-links-col a:hover {
+  color: var(--accent);
+}
+
+.footer-bottom-row {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .b-span-8, .b-span-4, .b-span-6 { grid-column: span 12; }
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .cockpit-charts { grid-template-columns: 1fr; }
+  .vs-banner { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
+  .vs-col-old { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 20px; padding-right: 0; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .autopilot-grid { grid-template-columns: 1fr; }
+  .telegram-grid-wrap { grid-template-columns: 1fr; gap: 32px; }
+  .security-grid { grid-template-columns: 1fr; }
+  .final-cta-box { padding: 40px 20px; }
+  .final-cta-h2 { font-size: 24px; }
+  .header-nav { display: none; }
+}
+
+/* Три скорости репрайсера — отдельный блок на главной, 11.12.2026 */
+.speeds-sec { padding: 20px 0 80px; }
+.speeds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.speed-card { position: relative; border-radius: 20px; padding: 26px 24px; border: 1px solid var(--border);
+  background: var(--surface); box-shadow: 0 10px 30px -18px rgba(15, 23, 42, .25); overflow: hidden; }
+.speed-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--sp); }
+.speed-card .sp-name { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--sp); }
+.speed-card .sp-every { font-size: 40px; font-weight: 800; line-height: 1.05; color: var(--text-main); margin: 12px 0 4px; }
+.speed-card .sp-every small { font-size: 15px; font-weight: 600; color: var(--text-muted); margin-left: 6px; }
+.speed-card .sp-count { display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  background: var(--sp-soft); color: var(--sp); margin: 6px 0 12px; }
+.speed-card p { font-size: 14px; color: var(--text-body); line-height: 1.55; margin: 0; }
+.speed-card.turbo { --sp: #e11d48; --sp-soft: #fff1f2; border-color: #fecdd3; }
+.speed-card.fast { --sp: #d97706; --sp-soft: #fffbeb; border-color: #fde68a; }
+.speed-card.normal { --sp: #2563eb; --sp-soft: #eff6ff; }
+.speeds-split { margin: 26px auto 0; max-width: 760px; }
+.speeds-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+.speeds-bar i { display: block; height: 100%; }
+.speeds-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; font-size: 13px;
+  color: var(--text-muted); margin-top: 10px; }
+.speeds-legend b { color: var(--text-main); }
+.speeds-note { text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 14px; }
+@media (max-width: 860px) { .speeds-grid { grid-template-columns: 1fr; } }
+/* Телефон: кнопка бота уезжала за край, а периоды в примере кабинета обрезались */
+/* Меню и три языка не помещались в шапку на ноутбуке: сначала сжимаем, потом прячем меню */
+@media (min-width: 961px) and (max-width: 1320px) {
+  .header-row .header-nav a { padding: 7px 6px; font-size: 13px; }
+  .header-row .header-actions .lang-link { padding: 6px 9px; }
+  .header-row .btn-qr-login .hdr-txt { display: none; }
+}
+@media (min-width: 961px) and (max-width: 1140px) { .header-row .header-nav { display: none; } }
+/* Три языка в шапке не помещались на узком телефоне */
+@media (max-width: 400px) {
+  .header-row .header-actions { gap: 4px; }
+  .header-row .header-actions .lang-link { padding: 6px; }
+  .header-row .btn-header-tg { padding: 0 8px; }
+  .header-row .header-brand img { height: 20px; }
+}
+@media (max-width: 640px) {
+  .container { padding: 0 16px; }
+  .header-row { gap: 8px; }
+  .header-actions { gap: 6px; }
+  .header-brand img { height: 24px; }
+  .header-actions .lang-link { padding: 6px 9px; }
+  .btn-qr-login { width: 36px; padding: 0; justify-content: center; }
+  .btn-qr-login .hdr-txt, .btn-header-tg .hdr-txt, .btn-header-tg svg, .btn-header-tg i { display: none; }
+  .btn-header-tg { padding: 0 12px; }
+  .cockpit-top-bar { flex-wrap: wrap; gap: 10px; padding: 12px 14px; }
+  .cockpit-url { padding: 4px 10px; }
+  .cockpit-tabs { width: 100%; }
+  .c-tab { flex: 1; padding: 9px 2px; white-space: nowrap; }
+  .cockpit-content { padding: 14px; }
+  .kpi-row { gap: 10px; }
+  .kpi-row > *, .cockpit-charts > * { min-width: 0; }
+  .kpi-card { padding: 12px; }
+  .kpi-num { font-size: 18px; white-space: nowrap; }
+  .c-table { min-width: 780px; }
+}
+@media (max-width: 350px) { .btn-qr-login { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="ambient-glow"></div>
+<div class="ambient-grid"></div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container header-row">
+    <a href="/en/" class="header-brand" aria-label="KitSeller Home">
+      <img src="/logo-light.png" alt="KitSeller">
+    </a>
+    
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#cockpit">Profit dashboard</a> <a href="#features">Features</a> <a href="#telegram">Telegram bot</a> <a href="#autopilot">Autopilot</a> <a href="#pricing">Pricing</a> <a href="/en/kalkulyator-kaspi.html">Calculator</a>
+    </nav>
+    
+    <div class="header-actions">
+      <div class="lang-switch" aria-label="Choose a language">
+        <a href="/" class="lang-link">RU</a>
+        <a href="/kz/" class="lang-link">KZ</a>
+        <a href="/en/" class="lang-link active">EN</a>
+      </div>
+      <a href="https://app.kitseller.kz/web" class="btn-qr-login" aria-label="QR sign-in">
+        <i data-lucide="qr-code" style="width:14px;height:14px;"></i><span class="hdr-txt">QR sign-in</span> </a> <a href="https://t.me/KitSeller_bot" class="btn-header-tg" target="_blank" rel="noopener"> <i data-lucide="send" style="width:14px;height:14px;"></i><span>Connect<span class="hdr-txt"> the bot</span></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <h1 class="hero-h1">
+      <span class="hero-line">A service for Kaspi sellers</span> <span class="hero-line highlight">that shows every tenge of profit</span>
+    </h1>
+
+    <p class="hero-sub">
+      Real net profit from your Kaspi Pay statement, a check for delivery overcharges, a repricer with three speeds (down to 10 seconds), a bin-based warehouse for your home or garage with stock checks, and a storefront with pre-orders.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="https://t.me/KitSeller_bot?start=web" class="btn-hero-primary" target="_blank" rel="noopener">
+        <i data-lucide="zap" style="width:16px;height:16px;"></i>Try it free </a> <a href="#pricing" class="btn-hero-secondary"> See pricing from 490 ₸
+      </a>
+    </div>
+
+    <div class="hero-trust-bar">
+      <span><i data-lucide="shield-check" style="width:15px;height:15px;color:var(--profit);"></i> Safe: all data is securely encrypted</span> <span><i data-lucide="clock" style="width:15px;height:15px;color:var(--profit);"></i> 10 days free, no card</span> <span><i data-lucide="check" style="width:15px;height:15px;color:var(--profit);"></i> Pro+: everything included for 4,990 ₸ a month</span>
+    </div>
+
+    <!-- ==========================================================================
+         REAL KASPI COCKPIT MOCKUP
+         ========================================================================== -->
+    <div class="cockpit-wrap" id="cockpit">
+      <div class="cockpit-frame" aria-label="A demo of the KitSeller interface; all numbers are examples">
+        <div class="cockpit-top-bar">
+          <div class="cockpit-dots">
+            <span class="c-dot red"></span>
+            <span class="c-dot yellow"></span>
+            <span class="c-dot green"></span>
+          </div>
+
+          <div class="cockpit-url">
+            <i data-lucide="lock" style="width:11px;height:11px;color:var(--profit);"></i>
+            app.kitseller.kz/dashboard
+          </div>
+
+          <div class="cockpit-tabs">
+            <button class="c-tab" id="tab-7d" onclick="switchCockpit('7d')">7 days</button>
+            <button class="c-tab" id="tab-14d" onclick="switchCockpit('14d')">14 days</button>
+            <button class="c-tab active" id="tab-30d" onclick="switchCockpit('30d')">30 days</button>
+            <button class="c-tab" id="tab-90d" onclick="switchCockpit('90d')">90 days</button>
+          </div>
+        </div>
+
+        <div class="cockpit-content">
+          <!-- Top KPI Row -->
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <div class="kpi-label-line">
+                <span class="kpi-label">Revenue / Turnover</span>
+                <i data-lucide="wallet" style="width:15px;height:15px;color:var(--accent);"></i>
+              </div>
+              <div class="kpi-num" id="kpi-rev">3,150,839 ₸</div>
+              <span class="kpi-tag green" id="kpi-rev-tag">
+                <i data-lucide="trending-up" style="width:12px;height:12px;"></i> +12.4% vs last month
+              </span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label-line">
+                <span class="kpi-label">Net profit</span>
+                <i data-lucide="check-circle" style="width:15px;height:15px;color:var(--profit);"></i>
+              </div>
+              <div class="kpi-num" id="kpi-profit" style="color:var(--profit);">951,328 ₸</div>
+              <span class="kpi-tag green" id="kpi-profit-tag">
+                <i data-lucide="percent" style="width:12px;height:12px;"></i> Margin 30.2%
+              </span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label-line">
+                <span class="kpi-label">Kaspi commission</span>
+                <i data-lucide="pie-chart" style="width:15px;height:15px;color:var(--loss);"></i>
+              </div>
+              <div class="kpi-num" id="kpi-comm">331,291 ₸</div>
+              <span class="kpi-tag red" id="kpi-comm-tag">
+                10.5% of turnover
+              </span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label-line">
+                <span class="kpi-label">Kaspi Delivery</span>
+                <i data-lucide="truck" style="width:15px;height:15px;color:var(--warning);"></i>
+              </div>
+              <div class="kpi-num" id="kpi-deliv">73,328 ₸</div>
+              <span class="kpi-tag blue" id="kpi-deliv-tag">
+                Kaspi audit: no overcharges
+              </span>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="cockpit-charts">
+            <div class="chart-box">
+              <div class="chart-title-line">
+                <div class="chart-title">
+                  <i data-lucide="activity" style="width:15px;height:15px;color:var(--accent);"></i>
+                  Turnover by day
+                </div>
+                <div style="font-size:11px;color:var(--text-muted);display:flex;gap:12px;">
+                  <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#2563eb;margin-right:4px;"></span>Turnover by day</span>
+                </div>
+              </div>
+
+              <!-- SVG Line Chart: Single Line Daily Turnover -->
+              <svg viewBox="0 0 600 150" style="width:100%;height:130px;overflow:visible;">
+                <defs>
+                  <linearGradient id="bGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#2563eb" stop-opacity="0.0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="30" x2="600" y2="30" stroke="var(--border)" stroke-dasharray="3 3"/>
+                <line x1="0" y1="70" x2="600" y2="70" stroke="var(--border)" stroke-dasharray="3 3"/>
+                <line x1="0" y1="110" x2="600" y2="110" stroke="var(--border)" stroke-dasharray="3 3"/>
+                
+                <path d="M0,120 Q50,60 100,75 T200,45 T300,85 T400,25 T500,55 T600,20 L600,140 L0,140 Z" fill="url(#bGrad)"/>
+                <path d="M0,120 Q50,60 100,75 T200,45 T300,85 T400,25 T500,55 T600,20" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+              </svg>
+            </div>
+
+            <div class="chart-box">
+              <div class="chart-title-line">
+                <div class="chart-title">
+                  <i data-lucide="pie-chart" style="width:15px;height:15px;color:var(--profit);"></i>
+                  Where the money goes
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:center;gap:14px;height:130px;">
+                <svg viewBox="0 0 100 100" style="width:105px;height:105px;transform:rotate(-90deg);">
+                  <circle cx="50" cy="50" r="38" fill="transparent" stroke="#10b981" stroke-width="15" stroke-dasharray="72 238" stroke-dashoffset="0"/>
+                  <circle cx="50" cy="50" r="38" fill="transparent" stroke="#2563eb" stroke-width="15" stroke-dasharray="25 238" stroke-dashoffset="-72"/>
+                  <circle cx="50" cy="50" r="38" fill="transparent" stroke="#f59e0b" stroke-width="15" stroke-dasharray="12 238" stroke-dashoffset="-97"/>
+                  <circle cx="50" cy="50" r="38" fill="transparent" stroke="#94a3b8" stroke-width="15" stroke-dasharray="129 238" stroke-dashoffset="-109"/>
+                </svg>
+                <div style="font-size:11px;display:flex;flex-direction:column;gap:5px;">
+                  <div><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#10b981;margin-right:4px;"></span>Profit (30.2%)</div>
+                  <div><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#2563eb;margin-right:4px;"></span>Commission (10.5%)</div>
+                  <div><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#f59e0b;margin-right:4px;"></span>Delivery (2.3%)</div>
+                  <div><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#94a3b8;margin-right:4px;"></span>Cost of goods and tax (57.0%)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unit Table -->
+          <div class="cockpit-table-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <span style="font-weight:700;font-size:13px;color:var(--text-main);">Profitability by product (SKU unit economics)</span> <span style="font-size:11px;color:var(--text-muted);">Kaspi's real deductions for every item</span>
+            </div>
+
+            <table class="c-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Sold</th>
+                  <th>Revenue</th>
+                  <th>Cost of goods</th>
+                  <th>Kaspi commission</th>
+                  <th>Delivery and tax</th>
+                  <th>Net profit</th>
+                  <th>Margin</th>
+                  <th>ABC</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>ELM327 OBD2 Bluetooth car scanner</b></td>
+                  <td>85 pcs</td>
+                  <td>424,000 ₸</td>
+                  <td>212,500 ₸</td>
+                  <td>44,520 ₸</td>
+                  <td>32,355 ₸</td>
+                  <td style="color:var(--profit);font-weight:700;font-family:var(--font-mono);">+134,625 ₸</td>
+                  <td><span class="kpi-tag green">31.8%</span></td>
+                  <td><span class="abc-pill">A</span></td>
+                </tr>
+                <tr>
+                  <td><b>MagSafe car phone holder</b></td>
+                  <td>42 pcs</td>
+                  <td>247,800 ₸</td>
+                  <td>96,600 ₸</td>
+                  <td>26,019 ₸</td>
+                  <td>41,496 ₸</td>
+                  <td style="color:var(--profit);font-weight:700;font-family:var(--font-mono);">+83,685 ₸</td>
+                  <td><span class="kpi-tag green">33.8%</span></td>
+                  <td><span class="abc-pill">A</span></td>
+                </tr>
+                <tr>
+                  <td><b>360° Wi-Fi security camera</b></td>
+                  <td>19 pcs</td>
+                  <td>189,810 ₸</td>
+                  <td>91,200 ₸</td>
+                  <td>19,930 ₸</td>
+                  <td>21,103 ₸</td>
+                  <td style="color:var(--profit);font-weight:700;font-family:var(--font-mono);">+57,577 ₸</td>
+                  <td><span class="kpi-tag green">30.3%</span></td>
+                  <td><span class="abc-pill">A</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vs-section" id="mission">
+  <div class="container">
+    <div class="vs-banner">
+      <div class="vs-col-old">
+        <span class="vs-badge-old">What the market offers</span>
+        <h2 class="vs-title">A pile of separate services</h2>
+        <ul class="vs-list">
+          <li><i data-lucide="x-circle" style="color:#f87171;width:18px;height:18px;"></i> A separate repricer service: ~12,000 ₸/mo</li>
+          <li><i data-lucide="x-circle" style="color:#f87171;width:18px;height:18px;"></i> A separate warehouse service: ~15,000 ₸/mo</li>
+          <li><i data-lucide="x-circle" style="color:#f87171;width:18px;height:18px;"></i> A service for Kaspi money reports and statements: ~18,000 ₸/mo</li>
+          <li><i data-lucide="x-circle" style="color:#f87171;width:18px;height:18px;"></i> A module for bulk label printing: ~5,000 ₸/mo</li>
+        </ul>
+        <div class="vs-price-old">50,000 ₸ a month</div>
+        <p style="font-size:12px;color:#94a3b8;margin-top:6px;">Too expensive for a small, growing store</p>
+      </div>
+
+      <div class="vs-col-new">
+        <span class="vs-badge-new">The KitSeller Pro+ way</span>
+        <h2 class="vs-title">Everything in one window</h2>
+        <ul class="vs-list">
+          <li><i data-lucide="check-circle" style="color:#34d399;width:18px;height:18px;"></i> Real P&L and unit economics from Kaspi Pay</li>
+          <li><i data-lucide="check-circle" style="color:#34d399;width:18px;height:18px;"></i> <b>Audit of Kaspi charges</b>: a check for delivery overcharges</li>
+          <li><i data-lucide="check-circle" style="color:#34d399;width:18px;height:18px;"></i> <b>A repricer with three speeds</b> (Turbo checks every 10 seconds)</li>
+          <li><i data-lucide="check-circle" style="color:#34d399;width:18px;height:18px;"></i> <b>Home warehouse</b> (bins, stock checked against Kaspi)</li>
+          <li><i data-lucide="check-circle" style="color:#34d399;width:18px;height:18px;"></i> <b>One-click printing</b>: thermal labels and A4 paper right from your phone</li>
+          <li><i data-lucide="check-circle" style="color:#34d399;width:18px;height:18px;"></i> <b>Kaspi pre-order</b> + quick card import</li>
+        </ul>
+        <div class="vs-price-new">4,990 ₸ / month</div>
+        <p style="font-size:12px;color:#86efac;margin-top:6px;">Save up to 480,000 ₸ a year with the tools of a big store</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     FLAGSHIP BENTO GRID (6 Core Superpowers)
+     ========================================================================== -->
+<section class="features-bento" id="features">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">KitSeller superpowers</div>
+      <h2 class="sec-h2">Every section solves a real seller's problem</h2>
+      <p class="sec-desc">Built for a seller's daily work, from order on the balcony shelves to checking the marketplace's charges. The numbers in the mockups below are for demonstration.</p>
+    </div>
+
+    <div class="bento-grid">
+      <div class="b-card b-span-8">
+        <div>
+          <div class="b-icon"><i data-lucide="calculator"></i></div>
+          <h3 class="b-title">Real P&L and an audit of Kaspi charges</h3>
+          <p class="b-text">
+            Kaspi shows turnover, not net profit. KitSeller reads your Kaspi Pay statements and calculates real income after commission, cost of goods and 3% tax. <b>Most importantly, it highlights when Kaspi charged more for delivery than it should have!</b>
+          </p>
+        </div>
+
+        <div class="b-widget">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <i data-lucide="shield-alert" style="color:var(--warning);width:18px;height:18px;"></i>
+              <span style="font-size:13px;font-weight:700;color:var(--text-main);">Kaspi logistics audit:</span>
+            </div>
+            <div style="display:flex;gap:8px;font-size:12px;font-family:var(--font-mono);">
+              <span style="padding:4px 8px;border-radius:6px;background:var(--loss-soft);color:var(--loss);border:1px solid var(--loss-border);">Size overcharge: +890 ₸</span> <span style="padding:4px 8px;border-radius:6px;background:var(--profit-soft);color:var(--profit);font-weight:700;border:1px solid var(--profit-border);">Refund request ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-card b-span-4">
+        <div>
+          <div class="b-icon"><i data-lucide="zap"></i></div>
+          <h3 class="b-title">Auto repricer: three speeds</h3>
+          <p class="b-text">
+            <b>Regular</b>: every 17 minutes, <b>Fast</b>: every 5 minutes, <b>Turbo</b>: every 10 seconds. Each product has its own speed, and the bot never goes below your minimum.
+          </p>
+        </div>
+
+        <div class="b-widget">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;">
+            <div>
+              <div style="font-size:11px;color:var(--text-muted);">Competitor: 6,500 ₸</div>
+              <div style="font-weight:800;color:var(--profit);">KitSeller: 6,490 ₸</div>
+            </div>
+            <span class="kpi-tag green">⚡ Turbo: 10 sec</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-card b-span-6">
+        <div>
+          <div class="b-icon"><i data-lucide="boxes"></i></div>
+          <h3 class="b-title">A warehouse for your home, garage or balcony</h3>
+          <p class="b-text">
+            No need to pay 20,000 ₸ for a complex WMS. Arrange products by shelves and bins right at home. <b>Automatic stock check:</b> if a product has run out on the shelf but is still on sale on Kaspi, the bot warns you right away so you avoid a cancellation penalty.
+          </p>
+        </div>
+
+        <div class="b-widget">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
+            <span>Check: Shelf B-3 (Stock: 0 pcs)</span> <span class="kpi-tag red">Kaspi stock: 2 pcs ⚠️ Set to zero</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-card b-span-6">
+        <div>
+          <div class="b-icon"><i data-lucide="store"></i></div>
+          <h3 class="b-title">Storefront and pre-orders</h3>
+          <p class="b-text">
+            A ready storefront link for Instagram and WhatsApp. And if a popular product is temporarily out of stock, buyers place a <b>pre-order</b> right on the storefront, so you don't lose hot sales.
+          </p>
+        </div>
+
+        <div class="b-widget">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
+            <span>Product: Pro wireless earbuds</span> <span class="kpi-tag blue">📦 Pre-orders: 14 requests</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-card b-span-6">
+        <div>
+          <div class="b-icon"><i data-lucide="printer"></i></div>
+          <h3 class="b-title">Waybill printing: thermal labels and A4 paper</h3>
+          <p class="b-text">
+            Print Kaspi waybills in bulk in one click. Works with compact labels for thermal printers (Xprinter and similar) and with ordinary A4 paper.
+          </p>
+        </div>
+
+        <div class="b-widget" style="display:flex;align-items:center;justify-content:space-between;">
+          <button class="btn-qr-login" style="background:var(--accent);color:#fff;border:none;">
+            <i data-lucide="printer" style="width:14px;height:14px;"></i> Printing 50 waybills
+          </button>
+          <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;">Thermal & A4 • In 3 seconds</span>
+        </div>
+      </div>
+
+      <div class="b-card b-span-6">
+        <div>
+          <div class="b-icon"><i data-lucide="download-cloud"></i></div>
+          <h3 class="b-title">Quick card import by link</h3>
+          <p class="b-text">
+            Paste a link to a product on <b>Wildberries, Uzum, Flip.kz, Technodom, Sulpak or Satu.kz</b>, and the system instantly collects the specifications, description and photos for a quick upload to Kaspi.
+          </p>
+        </div>
+
+        <div class="b-widget" style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
+          <span>Works with WB, Uzum, Flip, Technodom</span> <span class="kpi-tag green">1 click by link</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="speeds-sec" id="speeds">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">Pro+ repricer</div>
+      <h2 class="sec-h2">Three speeds: each product has its own</h2>
+      <p class="sec-desc">The bot checks your best sellers every 10 seconds and the rest at a calmer pace. You choose the speed in the product card in one click.</p>
+    </div>
+    <div class="speeds-grid">
+      <div class="speed-card turbo">
+        <div class="sp-name"><i data-lucide="zap" style="width:16px;height:16px;"></i> Turbo</div>
+        <div class="sp-every">10<small>sec</small></div>
+        <span class="sp-count">up to 10 products</span>
+        <p>For the products that drive your sales. The bot sees an undercut by the card's lowest price in the Kaspi cabinet and lowers your price at once: the whole path takes under a minute.</p>
+      </div>
+      <div class="speed-card fast">
+        <div class="sp-name"><i data-lucide="gauge" style="width:16px;height:16px;"></i> Fast</div>
+        <div class="sp-every">5<small>min</small></div>
+        <span class="sp-count">up to 50 products</span>
+        <p>For products fighting for first place. A competitor moves the price, and the bot answers within five minutes, down or up.</p>
+      </div>
+      <div class="speed-card normal">
+        <div class="sp-name"><i data-lucide="clock" style="width:16px;height:16px;"></i> Regular</div>
+        <div class="sp-every">17<small>min</small></div>
+        <span class="sp-count">the other 90</span>
+        <p>Calm control of the rest of the catalog: the bot lowers the price after a competitor and raises it when rivals leave.</p>
+      </div>
+    </div>
+    <div class="speeds-split">
+      <div class="speeds-bar" aria-hidden="true">
+        <i style="width:6.67%;background:#e11d48"></i><i style="width:33.33%;background:#d97706"></i><i style="width:60%;background:#2563eb"></i>
+      </div>
+      <div class="speeds-legend"><span><b>10</b> Turbo</span><span>+ <b>50</b> Fast</span><span>+ <b>90</b> Regular</span><span>= <b>150</b> products on Pro+</span></div>
+      <p class="speeds-note">The bot never goes below your minimum price at any speed. Need more products? Packs from +50 to +500, from 1,990 ₸ a month.</p>
+    </div>
+  </div>
+</section>
+
+<section class="telegram-sec" id="telegram">
+  <div class="container">
+    <div class="telegram-grid-wrap">
+      <!-- Left: Value Description -->
+      <div class="tg-info-col">
+        <div class="sec-tag" style="color:#0284c7;">Control in your pocket</div>
+        <h2 class="sec-h2" style="text-align:left;margin-bottom:16px;">
+          Your whole Kaspi store<br>in one Telegram bot
+        </h2>
+        <p class="sec-desc" style="text-align:left;margin-bottom:28px;">
+          You no longer need to keep 10 tabs open and sit at the computer. All events, notifications, alerts and daily financial reports come straight to your Telegram.
+        </p>
+
+        <div class="tg-feature-list">
+          <div class="tg-feat-item">
+            <div class="tg-feat-icon"><i data-lucide="bell-ring"></i></div>
+            <div>
+              <div class="tg-feat-title">Instant notifications about every order</div>
+              <div class="tg-feat-desc">What is in the order, the delivery address, the Kaspi timer and a ready waybill in one click.</div>
+            </div>
+          </div>
+
+          <div class="tg-feat-item">
+            <div class="tg-feat-icon"><i data-lucide="check-check"></i></div>
+            <div>
+              <div class="tg-feat-title">Auto-accepting orders 24/7</div>
+              <div class="tg-feat-desc">The bot confirms new orders automatically at night or while you are driving, so the assembly time does not run out.</div>
+            </div>
+          </div>
+
+          <div class="tg-feat-item">
+            <div class="tg-feat-icon"><i data-lucide="bar-chart-2"></i></div>
+            <div>
+              <div class="tg-feat-title">Morning and evening profit summary</div>
+              <div class="tg-feat-desc">Every day at 22:00 the bot sends an accurate report: how much you earned net, after all commissions.</div>
+            </div>
+          </div>
+
+          <div class="tg-feat-item">
+            <div class="tg-feat-icon"><i data-lucide="alert-triangle"></i></div>
+            <div>
+              <div class="tg-feat-title">Stock alerts and parcel locker control</div>
+              <div class="tg-feat-desc">It warns you when a product has run out at home (saving you from a penalty) and reminds you about stuck parcels.</div>
+            </div>
+          </div>
+
+          <div class="tg-feat-item">
+            <div class="tg-feat-icon"><i data-lucide="users"></i></div>
+            <div>
+              <div class="tg-feat-title">A separate bot for warehouse staff</div>
+              <div class="tg-feat-desc">Warehouse staff assemble orders from a phone by QR code without seeing your profit, cost of goods or revenue.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:30px;">
+          <a href="https://t.me/KitSeller_bot?start=tg_demo" class="btn-hero-primary" target="_blank" rel="noopener">
+            <i data-lucide="send" style="width:16px;height:16px;"></i> Connect the bot in Telegram
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Real Interactive Telegram Chat Mockup -->
+      <div class="tg-mockup-col">
+        <div class="tg-phone-frame">
+          <!-- Telegram Chat Header -->
+          <div class="tg-chat-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="tg-avatar">
+                <i data-lucide="bot" style="width:20px;height:20px;color:#fff;"></i>
+              </div>
+              <div>
+                <div style="font-weight:800;font-size:14px;color:#0f172a;display:flex;align-items:center;gap:4px;">
+                  KitSeller Kaspi Bot
+                  <span style="color:#0284c7;font-size:12px;">✔</span>
+                </div>
+                <div style="font-size:11px;color:#059669;font-weight:600;">bot • online</div>
+              </div>
+            </div>
+            <i data-lucide="more-vertical" style="color:#64748b;width:16px;height:16px;"></i>
+          </div>
+
+          <!-- Telegram Chat Messages Body -->
+          <div class="tg-chat-body">
+            <!-- Warehouse alert -->
+            <div class="tg-msg">
+              <div class="tg-msg-head">
+                <span class="tg-msg-tag red">⚠️ WAREHOUSE AND STOCK</span> <span class="tg-time">08:30</span>
+              </div>
+              <div class="tg-msg-title">Out of stock, but still on sale on Kaspi</div>
+              <div class="tg-msg-text">
+                <i>“360° Wi-Fi camera”</i> has run out on shelf B-2.<br> Kaspi still shows 2 pcs: <b>set the stock to zero</b> before someone orders and you have to cancel.
+              </div>
+            </div>
+
+            <!-- Message 1: New Order -->
+            <div class="tg-msg">
+              <div class="tg-msg-head">
+                <span class="tg-msg-tag green">📦 NEW KASPI ORDER</span> <span class="tg-time">14:22</span>
+              </div>
+              <div class="tg-msg-title">Order No. 394812 • 44,990 ₸</div>
+              <div class="tg-msg-text">
+                👤 <b>Buyer:</b> Arman K.<br> 📦 <b>Product:</b> ELM327 OBD2 car scanner (2 pcs)<br> 📍 <b>Warehouse bin:</b> Rack A, Shelf 2, Box 4<br> 🚚 <b>Destination:</b> Kaspi Postomat #318, Almaty<br> ⏱️ <b>Ship by:</b> 18:00 today
+              </div>
+            </div>
+
+            <!-- Message 2: Turbo Repricer Pulse -->
+            <div class="tg-msg">
+              <div class="tg-msg-head">
+                <span class="tg-msg-tag blue">⚡ TURBO REPRICER</span> <span class="tg-time">15:08</span>
+              </div>
+              <div class="tg-msg-title">🥇 1st place on the product card!</div>
+              <div class="tg-msg-text">
+                A competitor lowered the price to 5,990 ₸.<br> KitSeller set <b>5,980 ₸</b> (your minimum: 5,200 ₸).<br> Position in the list: <b>Top 1</b>
+              </div>
+            </div>
+
+            <!-- Message 4: Evening Profit Report -->
+            <div class="tg-msg highlight">
+              <div class="tg-msg-head">
+                <span class="tg-msg-tag purple">📊 EVENING PROFIT SUMMARY</span> <span class="tg-time">22:00</span>
+              </div>
+              <div class="tg-msg-title">Today's result: +94,650 ₸ net</div>
+              <div class="tg-msg-text">
+                • Orders today: <b>18</b><br> • Turnover: <b>314,200 ₸</b><br> • Kaspi commission: 32,990 ₸<br> • Delivery: 7,120 ₸ (audit: no overcharges)<br> • <b>Net profit: +94,650 ₸</b> (margin 30.1%)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+   33 BACKGROUND AUTOPILOTS SECTION
+   ========================================================================== -->
+<section class="autopilot-sec" id="autopilot">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">Automation 24/7</div>
+      <h2 class="sec-h2">Automation works while you run your store</h2>
+      <p class="sec-desc">You don't have to sit in the Kaspi cabinet around the clock: the system watches orders, prices and stock without a break.</p>
+    </div>
+
+    <div class="autopilot-grid">
+      <!-- 1 -->
+      <div class="auto-item">
+        <span class="auto-pulse"></span>
+        <div>
+          <div class="auto-name">Repricer with three speeds</div>
+          <div class="auto-cadence">Turbo every 10 seconds • Fast every 5 minutes • never below your minimum</div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="auto-item">
+        <span class="auto-pulse"></span>
+        <div>
+          <div class="auto-name">Audit of Kaspi Pay charges</div>
+          <div class="auto-cadence">Always on • Looks for delivery overcharges and hidden commissions</div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="auto-item">
+        <span class="auto-pulse"></span>
+        <div>
+          <div class="auto-name">Auto-accepting orders 24/7</div>
+          <div class="auto-cadence">Automatic • Confirms new orders according to your settings</div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="auto-item">
+        <span class="auto-pulse"></span>
+        <div>
+          <div class="auto-name">Low stock alerts</div>
+          <div class="auto-cadence">Every hour • A Telegram warning when a product is running low, so you can reorder from the supplier in time</div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="auto-item">
+        <span class="auto-pulse"></span>
+        <div>
+          <div class="auto-name">Order sync to Telegram</div>
+          <div class="auto-cadence">Every 3 minutes • Instant notifications with status, timer and address</div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="auto-item">
+        <span class="auto-pulse"></span>
+        <div>
+          <div class="auto-name">Kaspi Postomat control</div>
+          <div class="auto-cadence">Every hour • Finds stuck and uncollected parcels</div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="auto-item">
+        <span class="auto-pulse"></span>
+        <div>
+          <div class="auto-name">Morning warehouse check</div>
+          <div class="auto-cadence">Every day at 08:30 • Compares warehouse bins with the stock on Kaspi</div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="auto-item">
+        <span class="auto-pulse"></span>
+        <div>
+          <div class="auto-name">Evening net profit summary</div>
+          <div class="auto-cadence">Every day at 22:00 • The exact net result, margin and deductions for the day</div>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="auto-item">
+        <span class="auto-pulse"></span>
+        <div>
+          <div class="auto-name">Control of competitors' dumping</div>
+          <div class="auto-cadence">In real time • An alert in the bot when dumping threatens your margin</div>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="auto-item">
+        <span class="auto-pulse"></span>
+        <div>
+          <div class="auto-name">Printing right from the Telegram bot (thermal and A4)</div>
+          <div class="auto-cadence">In 1 click • Print from your phone: connect a mobile thermal printer and print waybills on the road or in the car</div>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="auto-item">
+        <span class="auto-pulse"></span>
+        <div>
+          <div class="auto-name">Pre-order control and reminders</div>
+          <div class="auto-cadence">Every 30 minutes • Tracks orders with the “Предзаказ” (Pre-order) status: a Telegram notification with the days left until supply and shipping to the customer</div>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="auto-item">
+        <span class="auto-pulse"></span>
+        <div>
+          <div class="auto-name">Reconciling Kaspi Pay statements and payouts</div>
+          <div class="auto-cadence">Daily • Automatically compares the payouts received with the orders actually shipped</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;text-align:center;">
+      <span style="display:inline-flex;align-items:center;gap:8px;padding:8px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-full);font-size:13px;font-weight:600;color:var(--text-muted);box-shadow:var(--shadow-sm);">
+        <i data-lucide="cpu" style="width:15px;height:15px;color:var(--accent);"></i>
+        <span>+ 21 more background algorithms: checking Kaspi Delivery weight and size, sorting zones, auditing hidden deductions</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<section class="security-sec" id="ai">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">Your AI + your store</div>
+      <h2 class="sec-h2">Ask Claude or ChatGPT about your store</h2>
+      <p class="sec-desc">Connect KitSeller to the AI app you already use, and it answers from your own products, orders and money instead of giving general advice.</p>
+    </div>
+
+    <div class="security-grid">
+      <div class="sec-card">
+        <div class="sec-icon blue">
+          <i data-lucide="message-circle" style="width:22px;height:22px;"></i>
+        </div>
+        <h3 class="sec-card-title">Ask in plain words</h3>
+        <p class="sec-card-desc">
+          “What should I do today?”, “Which products will run out soon?”, “Why did sales drop?”, “Where in the warehouse is this hat?”
+        </p>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-icon purple">
+          <i data-lucide="wand-sparkles" style="width:22px;height:22px;"></i>
+        </div>
+        <h3 class="sec-card-title">Hand over the edits</h3>
+        <p class="sec-card-desc">
+          Price limits and the repricer, warehouse, purchase prices, card descriptions. You choose in the portal exactly what is allowed.
+        </p>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-icon green">
+          <i data-lucide="shield-check" style="width:22px;height:22px;"></i>
+        </div>
+        <h3 class="sec-card-title">You have the last word</h3>
+        <p class="sec-card-desc">
+          Before an edit the AI shows “was → will be” and waits for your consent. You get a Telegram message about every one. Money and advertising are closed to it, and it can raise stock only if you allowed that separately.
+        </p>
+      </div>
+    </div>
+    <p class="sec-desc" style="margin-top:20px;text-align:center;font-size:13px;">Included in Pro+. Connect it in the portal, in the “Connect AI” section. You use your own account in the AI app. <a href="/en/ai.html">How to connect</a></p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+   PRICING SECTION (Real 490 ₸ and 9,490 ₸)
+   ========================================================================== -->
+<section class="pricing-sec" id="pricing">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">Honest pricing</div>
+      <h2 class="sec-h2">Clear prices with no hidden payments</h2>
+      <p class="sec-desc">Choose what your business needs today. No extra charge for each separate module.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="p-card">
+        <h3 class="p-name">Standard</h3>
+        <p class="p-desc">Ideal if you need quick waybill printing and basic order in your orders.</p>
+        
+        <div class="p-price-wrap">
+          <span class="p-price">490 ₸</span> <span class="p-period">/ month</span>
+        </div>
+
+        <div class="p-trial-tag">
+          <i data-lucide="check" style="width:14px;height:14px;"></i> First 10 days free
+        </div>
+
+        <ul class="p-features">
+          <li><i data-lucide="check"></i><span>Bulk waybill printing</span></li>
+          <li><i data-lucide="check"></i><span>Mobile printing from your phone in Telegram</span></li>
+          <li><i data-lucide="check"></i><span>Kaspi Pay statement analysis and basic statistics</span></li>
+          <li style="color:var(--text-light);"><i data-lucide="minus" style="color:var(--text-light);"></i><span>No repricer or dumping control</span></li>
+          <li style="color:var(--text-light);"><i data-lucide="minus" style="color:var(--text-light);"></i><span>No home warehouse or pre-orders</span></li>
+        </ul>
+
+        <a href="https://t.me/KitSeller_bot?start=std" class="btn-plan secondary" target="_blank" rel="noopener">
+          Start free (10 days)
+        </a>
+      </div>
+
+      <div class="p-card promo">
+        <div class="p-ribbon promo">10 DAYS FREE</div>
+        <h3 class="p-name">Free</h3>
+        <p class="p-desc">Try Pro+ on your own products without paying. After 10 days, regular pricing applies.</p>
+
+        <div class="p-price-wrap">
+          <span class="p-price">0 ₸</span> <span class="p-period">10 days</span>
+        </div>
+
+        <div class="p-trial-tag">
+          <i data-lucide="check" style="width:14px;height:14px;"></i> No payment, no card
+        </div>
+
+        <ul class="p-features">
+          <li><i data-lucide="check"></i><span><b>Everything in Pro+</b>: the same sections, features and reports</span></li>
+          <li><i data-lucide="check"></i><span><b>With limits:</b> repricer for 10 products, 10 AI credits a month</span></li>
+          <li><i data-lucide="check"></i><span><b>Excel analytics and waybill archive</b>: once a day each</span></li>
+          <li><i data-lucide="check"></i><span><b>Competitor research</b>: once a day, without copying the catalog</span></li>
+          <li style="color:var(--text-light);"><i data-lucide="minus" style="color:var(--text-light);"></i><span>The “Fast” and “Turbo” speeds and the full catalog scan are on Pro+ only</span></li>
+        </ul>
+
+        <p class="p-note">The free trial needs no card and no payment. What happens afterwards is explained in the questions below.</p>
+
+        <a href="https://t.me/KitSeller_bot?start=free" class="btn-plan free" target="_blank" rel="noopener">
+          Start free
+        </a>
+      </div>
+
+      <div class="p-card featured">
+        <div class="p-ribbon">FULL PLAN • EVERYTHING INCLUDED</div>
+        <h3 class="p-name">Pro+</h3>
+        <p class="p-desc">The complete operating system for Kaspi. Everything included instead of 50,000 ₸ for separate services.</p>
+        
+        <div class="p-price-wrap">
+          <span class="p-price" style="color:var(--accent);">4,990 ₸</span> <span class="p-period">/ month</span>
+        </div>
+
+        <div class="p-trial-tag">
+          <i data-lucide="check" style="width:14px;height:14px;"></i> Full plan
+        </div>
+
+        <ul class="p-features">
+          <li><i data-lucide="check"></i><span><b>Everything in Standard</b> (waybill printing, bot)</span></li>
+          <li><i data-lucide="check"></i><span><b>Portal on your computer:</b> orders and printing, notifications, chats with buyers</span></li>
+          <li><i data-lucide="check"></i><span><b>Three repricer speeds:</b> Turbo every 10 seconds, Fast every 5 minutes, Regular every 17 minutes</span></li>
+          <li><i data-lucide="check"></i><span><b>Repricer for up to 150 products:</b> 10 on Turbo, 50 on Fast, the other 90 on Regular. Not enough? <b>Packs from +50 to +500 products</b> from 1,990 ₸ a month, up to 650 products in total</span></li>
+          <li><i data-lucide="check"></i><span><b>Positions and new sellers on cards</b> across the whole catalog, not only repricer products</span></li>
+          <li><i data-lucide="check"></i><span><b>Smart warehouse:</b> bins and automatic checks against Kaspi stock</span></li>
+          <li><i data-lucide="check"></i><span><b>Kaspi pre-order:</b> deadline control and reminders</span></li>
+          <li><i data-lucide="check"></i><span><b>Excel Pro analytics:</b> cash flow and net profit</span></li>
+          <li><i data-lucide="check"></i><span><b>Real P&L and unit economics</b> for every SKU</span></li>
+          <li><i data-lucide="check"></i><span><b>Audit of Kaspi charges:</b> a check for logistics overcharges</span></li>
+          <li><i data-lucide="check"></i><span><b>Store quality, order geography</b> and the “Where to grow” radar</span></li>
+          <li><i data-lucide="check"></i><span><b>Kaspi advertising:</b> bids, bonuses, daily budget and alerts in Telegram</span></li>
+          <li><i data-lucide="check"></i><span><b>Dashboard:</b> comparison with the previous period, stock value, upcoming payouts</span></li>
+          <li><i data-lucide="check"></i><span><b>Competitor research</b> and copying their catalog without limits</span></li>
+          <li><i data-lucide="check"></i><span><b>Your own storefront</b> and smart QR labels for orders</span></li>
+          <li><i data-lucide="check"></i><span><b>Card by link:</b> from WB, 1688, Alibaba and other sites straight to Kaspi, with a choice of photos</span></li>
+          <li><i data-lucide="check"></i><span><b>Free cards</b> and NKT/NTIN</span></li>
+          <li><i data-lucide="check"></i><span><b>AI credits: 150 a month</b> for cards by link and NKT applications, extra packs from 790 ₸</span></li>
+        </ul>
+
+        <a href="https://t.me/KitSeller_bot?start=pro" class="btn-plan primary" target="_blank" rel="noopener">
+          Connect Pro+
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="security-sec" id="security">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">Security and privacy</div>
+      <h2 class="sec-h2">Your store and access are well protected</h2>
+      <p class="sec-desc">We know what a reputation on Kaspi is worth. Access and sales data are protected by technical and organizational measures.</p>
+    </div>
+
+    <div class="security-grid">
+      <div class="sec-card">
+        <div class="sec-icon green">
+          <i data-lucide="lock" style="width:22px;height:22px;"></i>
+        </div>
+        <h3 class="sec-card-title">Isolated encryption</h3>
+        <p class="sec-card-desc">
+          All your access details, passwords and sales figures are encrypted in a closed environment. No data is passed to third parties.
+        </p>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-icon blue">
+          <i data-lucide="shield-check" style="width:22px;height:22px;"></i>
+        </div>
+        <h3 class="sec-card-title">Official Kaspi API</h3>
+        <p class="sec-card-desc">
+          Orders, statuses and waybills are synced through Kaspi's official gateways using the marketplace's secure protocols.
+        </p>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-icon purple">
+          <i data-lucide="check-check" style="width:22px;height:22px;"></i>
+        </div>
+        <h3 class="sec-card-title">Working within Kaspi's rules</h3>
+        <p class="sec-card-desc">
+          Automation works within the limits set by the seller. The rules and final decisions about the store remain with Kaspi.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-sec" id="faq">
+  <div class="container" style="max-width:860px;">
+    <div class="sec-head">
+      <div class="sec-tag">Questions and answers</div>
+      <h2 class="sec-h2">Frequently asked questions</h2>
+      <p class="sec-desc">Everything worth knowing about connection, pricing and security before you start.</p>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary class="faq-q">
+          <span>Is it safe to connect my store to KitSeller?</span>
+          <i data-lucide="chevron-down" class="faq-chevron"></i>
+        </summary>
+        <div class="faq-a">
+          Access details and sales figures are stored encrypted. Orders, statuses and waybills are synced through the official Kaspi API; for some features the service uses a connection that the seller sets up. Automation respects the limits you set, but the final decisions and the marketplace rules remain with Kaspi.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>How long does it take to connect, and is it hard to set up?</span>
+          <i data-lucide="chevron-down" class="faq-chevron"></i>
+        </summary>
+        <div class="faq-a">
+          It takes 2 minutes: you sign in through the Telegram bot or with a QR code in the web portal, connect your store through Kaspi's official gateway, and the system automatically pulls in orders, stock and your Kaspi Pay financial history. The interface is available in Russian, Kazakh and English.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>What happens when the free period ends?</span>
+          <i data-lucide="chevron-down" class="faq-chevron"></i>
+        </summary>
+        <div class="faq-a">
+          There are no automatic card charges: we don't ask for or link a bank card to start. New sellers get Pro+ with limits free for 10 days. After the trial you decide whether to pay for more. If you want a break, access is simply paused, with no penalties or obligations.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>How do Standard (490 ₸) and Pro+ (4,990 ₸) differ? What is the free period?</span>
+          <i data-lucide="chevron-down" class="faq-chevron"></i>
+        </summary>
+        <div class="faq-a">
+          <b>The Standard plan (490 ₸/mo)</b> is for quick bulk waybill printing (on thermal labels and ordinary A4 paper), statement analysis and basic orders through the Telegram bot.<br><br> <b>The free 10-day trial</b> needs no payment: Pro+ with limits, a repricer for 10 products, 10 AI credits, Excel and the waybill archive once a day each. After 10 days access closes; to continue, choose a plan. More in the question below.<br><br> <b>The Pro+ plan (4,990 ₸/mo)</b> is a complete operating system for a seller: a repricer with three speeds (Turbo, Fast, Regular), a home warehouse with bins and automatic checks against Kaspi stock, pre-order control, separate Excel Pro analytics of money reports and statements, real P&L and unit economics from Kaspi Pay, a check for delivery overcharges and one-click card import.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>What happens after the 10-day free trial?</span>
+          <i data-lucide="chevron-down" class="faq-chevron"></i>
+        </summary>
+        <div class="faq-a">
+          <p>The free trial needs no payment and no card. It opens Pro+ with limits: a repricer for 10 products, 10 AI credits a month, Excel analytics and the waybill archive once a day each, competitor research once a day.</p>
+          <p>After 10 days access closes: your products and settings are kept and the repricer is paused. To continue, choose a plan.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>What are AI credits and how many do I get?</span>
+          <i data-lucide="chevron-down" class="faq-chevron"></i>
+        </summary>
+        <div class="faq-a">
+          AI credits are an internal currency for smart features. An NKT application costs 1 credit per product. A card by link from WB and other sites costs 2 credits per link, from 1688 and Alibaba (with translation from Chinese) 3 credits per link. Colors and sizes within one link are free. The free period gives 10 credits a month, Pro+ gives 150. Subscription credits are valid during the subscription period; if they run out, you can buy a pack: 100 credits for 790 ₸, 300 for 1,990 ₸, 1,000 for 5,490 ₸ (purchased credits are valid for a year). Packs are sold on the “Pricing” page in the portal.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>What if 150 products in the repricer is not enough?</span>
+          <i data-lucide="chevron-down" class="faq-chevron"></i>
+        </summary>
+        <div class="faq-a">
+          On Pro+ you can buy a product pack for a month: +50 for 1,990 ₸, +100 for 2,990 ₸, +300 for 5,990 ₸, +500 for 9,990 ₸. Packs add up to 500 products in total, that is, up to 650 in the repricer. Products from a pack are checked every 17 minutes; a pack does not raise the Turbo and Fast limits. A pack is bought on the “Pricing” page in the portal, is valid for 31 days and can be renewed there. Packs are not sold on other plans.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>Does KitSeller work on a smartphone and tablet?</span>
+          <i data-lucide="chevron-down" class="faq-chevron"></i>
+        </summary>
+        <div class="faq-a">
+          Yes! Our official Telegram bot sends all the important notifications: new orders with the Kaspi Delivery timer, the repricer winning 1st place, stock warnings and the evening net profit summary at 22:00. And the web portal is fully adapted to a phone screen, so the warehouse can assemble orders quickly by QR code.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>How does the system help if I keep products at home or in a garage?</span>
+          <i data-lucide="chevron-down" class="faq-chevron"></i>
+        </summary>
+        <div class="faq-a">
+          KitSeller is built for the reality of small warehouses. You divide shelves or boxes into bins (for example, “Shelf A-2”, “Box 5”). When an order comes in, the person assembling it immediately sees the exact bin. And as soon as a product runs out on the shelf, the bot warns you that it is still on sale on Kaspi, so you can set the stock to zero before an order has to be cancelled.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>Can I connect another Kaspi store to the same Telegram account?</span>
+          <i data-lucide="chevron-down" class="faq-chevron"></i>
+        </summary>
+        <div class="faq-a">
+          No, for safety and reliability <b>one Telegram account connects to exactly one Kaspi store</b>. This guarantees that orders, warehouse bins and financial reports of different stores never mix. If you have 2 or more Kaspi stores, connect a separate Telegram account (or an extra profile in the Telegram app) for each one.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>Do I need to install any software on my computer?</span>
+          <i data-lucide="chevron-down" class="faq-chevron"></i>
+        </summary>
+        <div class="faq-a">
+          No. KitSeller works in the cloud through any modern browser on a computer, tablet or phone, and through the Telegram bot. All you need is the internet and any printer: a thermal printer for self-adhesive labels or an ordinary office printer for A4.
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+   FINAL CTA BANNER
+   ========================================================================== -->
+<section class="final-cta-sec">
+  <div class="container">
+    <div class="final-cta-box">
+      <div class="final-cta-glow"></div>
+      <h2 class="final-cta-h2">Stop guessing how much you earn on Kaspi</h2>
+      <p class="final-cta-desc">Connect KitSeller in 2 minutes. Get a clear audit of your net profit, protection from penalties and a repricer that checks every 10 seconds, today.</p>
+      
+      <div class="final-cta-btns">
+        <a href="https://t.me/KitSeller_bot?start=cta_bottom" class="btn-cta-white" target="_blank" rel="noopener">
+          <i data-lucide="zap" style="width:16px;height:16px;"></i>Try it free </a> <a href="https://app.kitseller.kz/web" class="btn-cta-ghost" target="_blank" rel="noopener"> <i data-lucide="qr-code" style="width:16px;height:16px;"></i>QR sign-in
+        </a>
+      </div>
+
+      <div class="final-cta-trust">
+        <span><i data-lucide="shield-check" style="width:14px;height:14px;"></i> Secure encryption</span> <span><i data-lucide="check" style="width:14px;height:14px;"></i> No card linked</span> <span><i data-lucide="clock" style="width:14px;height:14px;"></i> 10 days free, no card</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top-row">
+      <div class="footer-desc">
+        <img src="/logo-light.png" alt="KitSeller">
+        <p>The operating system and unit economics of a Kaspi seller. Waybills, an automatic repricer and a clear financial audit.</p>
+      </div>
+      
+      <div class="footer-links-col">
+        <span class="footer-col-head">For Kaspi sellers</span> <a href="/en/kalkulyator-kaspi.html">Kaspi profit calculator</a> <a href="/en/vozmozhnosti.html">All features</a> <a href="/en/nakladnye-kaspi.html">Waybills in bulk (thermal and A4)</a> <a href="/en/repraiser-kaspi.html">Kaspi repricer: three speeds</a> <a href="/en/pribyl-kaspi-pay.html">Real profit from Kaspi Pay</a> <a href="/en/nkt-ntin-kaspi.html">NKT and the NTIN barcode</a>
+      </div>
+
+      <div class="footer-links-col">
+        <span class="footer-col-head">Service</span>
+        <div class="lang-switch" style="margin-bottom:6px;width:fit-content;">
+          <a href="/" class="lang-link">RU</a>
+          <a href="/kz/" class="lang-link">KZ</a>
+          <a href="/en/" class="lang-link active">EN</a>
+        </div>
+        <a href="https://t.me/KitSeller_bot?start=help" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">
+          <i data-lucide="send" style="width:13px;height:13px;display:inline-block;vertical-align:middle;margin-right:4px;"></i>Telegram support </a> <a href="/en/stati.html">Articles</a> <a href="/offer.html">Public offer (in Russian)</a> <a href="/en/privacy.html">Privacy</a> <a href="https://app.kitseller.kz/web" target="_blank" rel="noopener">Sign in to the portal (QR)</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom-row">
+      <div>© 2026 KitSeller. All rights reserved.</div>
+      <div>IP Path of Peaks · Made for Kaspi.kz sellers</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Cockpit interactive tabs (7d, 14d, 30d, 90d)
+const cockpitData = {
+  '7d': {
+    rev: '892,400 ₸',
+    revTag: '<i data-lucide="trending-up" style="width:12px;height:12px;"></i> +14.8% vs previous week',
+    profit: '271,200 ₸',
+    profitTag: '<i data-lucide="percent" style="width:12px;height:12px;"></i> Margin 30.4%',
+    comm: '93,702 ₸',
+    commTag: '10.5% of turnover',
+    deliv: '21,400 ₸',
+    delivTag: 'Audit: no overcharges'
+  },
+  '14d': {
+    rev: '1,645,000 ₸',
+    revTag: '<i data-lucide="trending-up" style="width:12px;height:12px;"></i> +11.2% over 2 weeks',
+    profit: '498,400 ₸',
+    profitTag: '<i data-lucide="percent" style="width:12px;height:12px;"></i> Margin 30.3%',
+    comm: '172,725 ₸',
+    commTag: '10.5% of turnover',
+    deliv: '39,800 ₸',
+    delivTag: 'Audit: no overcharges'
+  },
+  '30d': {
+    rev: '3,150,839 ₸',
+    revTag: '<i data-lucide="trending-up" style="width:12px;height:12px;"></i> +12.4% vs last month',
+    profit: '951,328 ₸',
+    profitTag: '<i data-lucide="percent" style="width:12px;height:12px;"></i> Margin 30.2%',
+    comm: '331,291 ₸',
+    commTag: '10.5% of turnover',
+    deliv: '73,328 ₸',
+    delivTag: 'Kaspi audit: no overcharges'
+  },
+  '90d': {
+    rev: '8,940,500 ₸',
+    revTag: '<i data-lucide="trending-up" style="width:12px;height:12px;"></i> +18.6% quarterly growth',
+    profit: '2,718,000 ₸',
+    profitTag: '<i data-lucide="percent" style="width:12px;height:12px;"></i> Margin 30.4%',
+    comm: '938,750 ₸',
+    commTag: '10.5% of turnover',
+    deliv: '214,500 ₸',
+    delivTag: 'Kaspi audit: no overcharges'
+  }
+};
+
+function switchCockpit(period) {
+  ['7d', '14d', '30d', '90d'].forEach(p => {
+    const tab = document.getElementById('tab-' + p);
+    if (tab) tab.classList.toggle('active', p === period);
+  });
+  
+  const d = cockpitData[period];
+  if (!d) return;
+
+  const revEl = document.getElementById('kpi-rev');
+  const revTag = document.getElementById('kpi-rev-tag');
+  const profitEl = document.getElementById('kpi-profit');
+  const profitTag = document.getElementById('kpi-profit-tag');
+  const commEl = document.getElementById('kpi-comm');
+  const commTag = document.getElementById('kpi-comm-tag');
+  const delivEl = document.getElementById('kpi-deliv');
+  const delivTag = document.getElementById('kpi-deliv-tag');
+
+  if (revEl) revEl.textContent = d.rev;
+  if (revTag) revTag.innerHTML = d.revTag;
+  if (profitEl) profitEl.textContent = d.profit;
+  if (profitTag) profitTag.innerHTML = d.profitTag;
+  if (commEl) commEl.textContent = d.comm;
+  if (commTag) commTag.textContent = d.commTag;
+  if (delivEl) delivEl.textContent = d.deliv;
+  if (delivTag) delivTag.textContent = d.delivTag;
+
+  lucide.createIcons();
+}
+
+// Initialize Lucide icons
+lucide.createIcons();
+</script>
+</body>
+</html>

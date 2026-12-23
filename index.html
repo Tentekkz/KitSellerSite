@@ -12,6 +12,7 @@
 <link rel="canonical" href="https://kitseller.kz/">
 <link rel="alternate" hreflang="ru" href="https://kitseller.kz/">
 <link rel="alternate" hreflang="kk" href="https://kitseller.kz/kz/">
+<link rel="alternate" hreflang="en" href="https://kitseller.kz/en/">
 <link rel="alternate" hreflang="x-default" href="https://kitseller.kz/">
 <meta name="description" content="KitSeller — сервис для продавцов Kaspi: аналитика и чистая прибыль по Kaspi Pay, репрайсер, заказы, склад, предзаказы и печать накладных. От 490 ₸ в месяц.">
 
@@ -1674,6 +1675,20 @@ a {
 .speeds-note { text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 14px; }
 @media (max-width: 860px) { .speeds-grid { grid-template-columns: 1fr; } }
 /* Телефон: кнопка бота уезжала за край, а периоды в примере кабинета обрезались */
+/* Меню и три языка не помещались в шапку на ноутбуке: сначала сжимаем, потом прячем меню */
+@media (min-width: 961px) and (max-width: 1320px) {
+  .header-row .header-nav a { padding: 7px 6px; font-size: 13px; }
+  .header-row .header-actions .lang-link { padding: 6px 9px; }
+  .header-row .btn-qr-login .hdr-txt { display: none; }
+}
+@media (min-width: 961px) and (max-width: 1140px) { .header-row .header-nav { display: none; } }
+/* Три языка в шапке не помещались на узком телефоне */
+@media (max-width: 400px) {
+  .header-row .header-actions { gap: 4px; }
+  .header-row .header-actions .lang-link { padding: 6px; }
+  .header-row .btn-header-tg { padding: 0 8px; }
+  .header-row .header-brand img { height: 20px; }
+}
 @media (max-width: 640px) {
   .container { padding: 0 16px; }
   .header-row { gap: 8px; }
@@ -1722,6 +1737,7 @@ a {
       <div class="lang-switch" aria-label="Выбор языка">
         <a href="/" class="lang-link active">RU</a>
         <a href="/kz/" class="lang-link">KZ</a>
+        <a href="/en/" class="lang-link">EN</a>
       </div>
       <a href="https://app.kitseller.kz/web" class="btn-qr-login" aria-label="Вход по QR">
         <i data-lucide="qr-code" style="width:14px;height:14px;"></i><span class="hdr-txt">Вход по QR</span>
@@ -2674,7 +2690,7 @@ a {
           <i data-lucide="chevron-down" class="faq-chevron"></i>
         </summary>
         <div class="faq-a">
-          Подключение занимает 2 минуты: вы входите через Telegram-бота или по QR-коду в веб-кабинет, подключаете свой магазин по официальному шлюзу Kaspi, и система автоматически подтягивает заказы, остатки и финансовую историю Kaspi Pay. Интерфейс полностью на русском и казахском языках.
+          Подключение занимает 2 минуты: вы входите через Telegram-бота или по QR-коду в веб-кабинет, подключаете свой магазин по официальному шлюзу Kaspi, и система автоматически подтягивает заказы, остатки и финансовую историю Kaspi Pay. Интерфейс полностью на русском, казахском и английском языках.
         </div>
       </details>
 
@@ -2836,6 +2852,7 @@ a {
         <div class="lang-switch" style="margin-bottom:6px;width:fit-content;">
           <a href="/" class="lang-link active">RU</a>
           <a href="/kz/" class="lang-link">KZ</a>
+          <a href="/en/" class="lang-link">EN</a>
         </div>
         <a href="https://t.me/KitSeller_bot?start=help" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">
           <i data-lucide="send" style="width:13px;height:13px;display:inline-block;vertical-align:middle;margin-right:4px;"></i>Telegram Поддержка
