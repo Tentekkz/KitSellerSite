@@ -10,10 +10,8 @@
 <meta name="robots" content="noindex, follow">
 <meta name="description" content="Запрошенная страница не найдена. Вернитесь на главную страницу KitSeller или перейдите в веб-кабинет продавца Kaspi.">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/fonts/shrifty.css" rel="stylesheet">
 
 <style>
 :root {
@@ -437,15 +435,15 @@ footer {
 
       <div class="btn-group">
         <a href="/" class="btn btn-primary">
-          <i data-lucide="home" style="width: 18px; height: 18px;"></i>
+          
           На главную страницу
         </a>
         <a href="https://app.kitseller.kz/web" class="btn btn-secondary">
-          <i data-lucide="layout-dashboard" style="width: 18px; height: 18px;"></i>
+          
           Открыть кабинет
         </a>
         <a href="https://t.me/KitSeller_bot?start=help" target="_blank" rel="noopener" class="btn btn-ghost">
-          <i data-lucide="send" style="width: 18px; height: 18px;"></i>
+          
           Поддержка в Telegram
         </a>
       </div>
@@ -453,33 +451,21 @@ footer {
       <div class="quick-links-title">Популярные разделы</div>
       <div class="quick-grid">
         <a href="/nakladnye-kaspi.html" class="quick-item">
-          <div class="quick-icon">
-            <i data-lucide="printer" style="width: 16px; height: 16px;"></i>
-          </div>
           <div class="quick-title">Накладные</div>
           <div class="quick-sub">Печать термоэтикеток 75×120 и A4 пачкой</div>
         </a>
 
         <a href="/repraiser-kaspi.html" class="quick-item">
-          <div class="quick-icon">
-            <i data-lucide="trending-up" style="width: 16px; height: 16px;"></i>
-          </div>
           <div class="quick-title">Авто-Репрайсер</div>
           <div class="quick-sub">Удержание первой позиции 24/7</div>
         </a>
 
         <a href="/pribyl-kaspi-pay.html" class="quick-item">
-          <div class="quick-icon">
-            <i data-lucide="wallet" style="width: 16px; height: 16px;"></i>
-          </div>
           <div class="quick-title">Прибыль Kaspi Pay</div>
           <div class="quick-sub">Точный P&L и аудит переплат за доставку</div>
         </a>
 
         <a href="/kalkulyator-kaspi.html" class="quick-item">
-          <div class="quick-icon">
-            <i data-lucide="calculator" style="width: 16px; height: 16px;"></i>
-          </div>
           <div class="quick-title">Калькулятор</div>
           <div class="quick-sub">Расчёт маржинальности и комиссий</div>
         </a>
@@ -502,11 +488,6 @@ footer {
   </div>
 </footer>
 
-<script>
-  if (window.lucide) {
-    lucide.createIcons();
-  }
-</script>
 
 </body>
 </html>
