@@ -1972,11 +1972,30 @@ a {
 <section class="film" id="video">
   <div class="container">
     <div class="sec-head">
-      <div class="sec-tag">KitSeller туралы видео</div>
-      <h2 class="sec-h2">Сатушының бір күні екі минутта</h2>
-      <p class="sec-desc">Кит бүкіл порталды ретімен көрсетеді: таң, тапсырыстар, бағалар, ақша, жарнама және кешкі қорытынды. Видео орыс тілінде.</p>
+      <div class="sec-tag">Толық шолу</div>
+      <h2 class="sec-h2">Бір фен төрт жерде ақша жоғалтады</h2>
+      <p class="sec-desc">Кит бүкіл порталды аралап, әрқайсысын табады: баға, жарнама, бос қойма, бас тарту. Сонымен бірге алдын ала тапсырысты, чатты, карточкаларды және витринаны көрсетеді. Керек тарауды бірден ашуға болады. Видео орыс тілінде.</p>
     </div>
-    <button class="film-card" type="button" data-film="/video/kitseller.mp4" data-wide="1"><img src="/video/kitseller.webp" width="1280" height="720" loading="lazy" alt=""><span class="film-go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Видеоны көру <small>2:18</small></span></button>
+    <div class="film-in">
+      <button class="film-card" type="button" data-film="/video/obzor.mp4" data-wide="1"><img src="/video/obzor.webp" width="1280" height="720" loading="lazy" alt=""><span class="film-go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Шолуды көру <small>8:50</small></span></button>
+      <ol class="film-ch">
+        <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="0.0"><span>Бір фен</span><time>0:00</time></button></li>
+        <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="16.9"><span>Басты бет</span><time>0:16</time></button></li>
+        <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="42.1"><span>Тапсырыстар</span><time>0:42</time></button></li>
+        <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="108.8"><span>Бағалар</span><time>1:48</time></button></li>
+        <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="160.7"><span>Ақша</span><time>2:40</time></button></li>
+        <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="201.0"><span>Жарнама</span><time>3:21</time></button></li>
+        <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="242.4"><span>Қойма</span><time>4:02</time></button></li>
+        <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="273.2"><span>Алдын ала тапсырыс</span><time>4:33</time></button></li>
+        <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="297.9"><span>Дүкен бағасы</span><time>4:57</time></button></li>
+        <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="320.9"><span>Карточкалар</span><time>5:20</time></button></li>
+        <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="359.1"><span>Сатып алушылар</span><time>5:59</time></button></li>
+        <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="413.0"><span>Қалай өсу керек</span><time>6:53</time></button></li>
+        <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="472.5"><span>Кеш</span><time>7:52</time></button></li>
+        <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="493.9"><span>Қалай бастау керек</span><time>8:13</time></button></li>
+      </ol>
+    </div>
+    <button class="film-short" type="button" data-film="/video/kitseller.mp4" data-wide="1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Уақытыңыз аз ба? Қысқаша, екі минутта <small>2:18</small></button>
   </div>
 </section>
 <!-- /ВИДЕО О ПОРТАЛЕ -->
@@ -2063,6 +2082,14 @@ a {
 .film-card{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;max-width:980px;width:100%;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-mockup);aspect-ratio:16/9;background:#04202f}
 .film-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .film-card:hover img{transform:scale(1.02)}
+.film-in{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:stretch}
+.film-ch{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between}
+.film-ch button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:32px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:var(--radius-md);font-size:16px;font-weight:600;color:var(--text-main)}
+.film-ch button:hover{background:#fff;box-shadow:var(--shadow-sm)}
+.film-ch time{font-size:14px;font-weight:500;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.film-ch button:focus-visible,.film-short:focus-visible{outline:3px solid #93c5fd}
+.film-short{all:unset;box-sizing:border-box;cursor:pointer;display:flex;width:fit-content;align-items:center;gap:8px;min-height:44px;margin:20px auto 0;padding:0 14px;border-radius:var(--radius-md);font-weight:600;font-size:16px;color:var(--accent)}
+.film-short:hover{text-decoration:underline}.film-short svg{width:20px;height:20px}.film-short small{color:var(--text-muted);font-size:14px;font-weight:500}
 .film-go{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 28px 0 20px;border-radius:var(--radius-full);background:#fff;color:var(--text-main);font-weight:800;font-size:18px;white-space:nowrap;box-shadow:0 12px 34px rgba(2,16,28,.4)}
 .film-go svg{width:28px;height:28px;color:var(--accent)}
 .film-go small{font-size:14px;font-weight:600;color:var(--text-muted)}
@@ -2080,6 +2107,9 @@ a {
  .live-step{padding:12px 14px}
  .live-step:not([aria-selected=true]) span{display:none}
  .film{padding:48px 0}
+ .film-in{grid-template-columns:minmax(0,1fr);gap:12px}
+ .film-ch{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+ .film-ch button{font-size:15px;padding:0 8px;min-height:44px}
  .film-go{min-height:48px;font-size:15px;padding:0 18px 0 12px;gap:8px}
  .film-go small{display:none}
 }
@@ -2334,8 +2364,8 @@ a {
 <script>
 (()=>{
   const d=document.getElementById('live-dlg'),v=d.querySelector('video');
-  const film=(src,wide)=>{d.classList.toggle('wide',!!wide);if(v.getAttribute('src')!==src)v.src=src;d.showModal();v.play().catch(()=>{})};
-  document.querySelectorAll('[data-film]').forEach(b=>b.addEventListener('click',()=>film(b.dataset.film,b.dataset.wide)));
+  const film=(src,wide,at)=>{d.classList.toggle('wide',!!wide);if(v.getAttribute('src')!==src)v.src=src;if(at!==undefined){const go=()=>{v.currentTime=+at};v.readyState?go():v.addEventListener('loadedmetadata',go,{once:true})}d.showModal();v.play().catch(()=>{})};
+  document.querySelectorAll('[data-film]').forEach(b=>b.addEventListener('click',()=>film(b.dataset.film,b.dataset.wide,b.dataset.at)));
   d.querySelector('button').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};d.addEventListener('close',()=>v.pause());
   const list=(t,go)=>{t.forEach((b,i)=>{b.onclick=()=>go(i);b.onkeydown=e=>{const n={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(n){e.preventDefault();const k=(i+n+t.length)%t.length;go(k);t[k].focus()}}});go(0)};
   const mark=(t,i)=>t.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
