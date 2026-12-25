@@ -1768,6 +1768,7 @@ a {
       <a href="#pricing" class="btn-hero-secondary">
         490 ₸ басталатын тарифтер
       </a>
+      <button type="button" class="btn-hero-secondary" data-film="/video/kitseller.mp4" data-wide="1" style="cursor:pointer;font-family:inherit"><i data-lucide="play" style="width:16px;height:16px;"></i>Видеоны көру</button>
     </div>
 
     <div class="hero-trust-bar">
@@ -1967,6 +1968,21 @@ a {
   </div>
 </section>
 
+<!-- ВИДЕО О ПОРТАЛЕ -->
+<section class="film" id="video">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">KitSeller туралы видео</div>
+      <h2 class="sec-h2">Сатушының бір күні екі минутта</h2>
+      <p class="sec-desc">Кит бүкіл порталды ретімен көрсетеді: таң, тапсырыстар, бағалар, ақша, жарнама және кешкі қорытынды. Видео орыс тілінде.</p>
+    </div>
+    <button class="film-card" type="button" data-film="/video/kitseller.mp4" data-wide="1"><img src="/video/kitseller.webp" width="1280" height="720" loading="lazy" alt=""><span class="film-go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Видеоны көру <small>2:18</small></span></button>
+  </div>
+</section>
+<!-- /ВИДЕО О ПОРТАЛЕ -->
+
+
+
 <!-- ==========================================================================
      MISSION SECTION: ВСЁ ВКЛЮЧЕНО VS МОДУЛЬНЫЙ ГРАБЕЖ
      ========================================================================== -->
@@ -2007,132 +2023,331 @@ a {
 <!-- ==========================================================================
      FLAGSHIP BENTO GRID (6 Core Superpowers)
      ========================================================================== -->
-<section class="features-bento" id="features">
+<!-- ПОРТАЛ ИЗНУТРИ: живые экраны по разделам -->
+<style>
+.live{padding:88px 0;background:#fff;border-block:1px solid var(--border);scroll-margin-top:0}
+.live-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 40px}
+.live-tab{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:var(--radius-full);border:1px solid var(--border);background:#fff;color:var(--text-body);font-size:15px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.live-tab:hover{background:var(--bg-subtle)}
+.live-tab[aria-selected=true]{background:var(--text-main);border-color:var(--text-main);color:#fff}
+.live-tab:focus-visible,.live-step:focus-visible,.live-play:focus-visible,.film-card:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.live-in{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:48px;align-items:start}
+.live-in[hidden]{display:none}
+.live h3{font-size:clamp(25px,2.4vw,31px);line-height:1.18;letter-spacing:-.02em;color:var(--text-main);font-weight:800;margin:0 0 12px;text-wrap:balance}
+.live-lead{font-size:16px;line-height:1.6;margin:0 0 18px;color:var(--text-body)}
+.live-steps{display:grid;gap:4px;margin:0 0 22px}
+.live-step{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:12px 16px;border-radius:var(--radius-md);border:1px solid transparent;transition:background .2s,border-color .2s}
+.live-step:hover{background:var(--bg-subtle)}
+.live-step b{display:block;font-size:16px;line-height:1.35;color:var(--text-main);font-weight:700}
+.live-step span{display:block;font-size:14.5px;line-height:1.5;color:var(--text-muted);margin-top:3px}
+.live-step[aria-selected=true]{background:var(--accent-soft);border-color:var(--accent-border)}
+.live-step[aria-selected=true] span{color:var(--text-body)}
+.live-play{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 14px;border-radius:var(--radius-md);background:var(--accent-gradient);color:#fff;font-weight:700;font-size:15px}
+.live-play svg{width:24px;height:24px}
+.live-win{margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow-mockup)}
+.live-bar{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;background:var(--bg-subtle);border-bottom:1px solid var(--border)}
+.live-bar i{width:10px;height:10px;border-radius:50%;background:#cbd5e1}
+.live-bar em{font-style:normal;font-size:12px;color:var(--text-muted);margin:0 auto;padding-right:44px}
+.live-shots{position:relative;aspect-ratio:10/7;background:var(--bg-subtle)}
+.live-shots picture{position:absolute;inset:0;opacity:0;transition:opacity .3s}
+.live-shots picture.on{opacity:1}
+.live-shots img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.live-note{font-size:13px;color:var(--text-muted);margin:12px 2px 0;text-align:center}
+.live-dlg{border:0;padding:0;background:transparent;max-width:none;max-height:none;margin:auto}
+.live-dlg::backdrop{background:rgba(15,23,42,.84)}
+.live-dlg video{display:block;height:min(86vh,calc(92vw*16/9));aspect-ratio:9/16;border-radius:18px;background:#000}
+.live-dlg.wide video{height:auto;width:min(94vw,calc(86vh*16/9),1280px);aspect-ratio:16/9;border-radius:14px}
+.live-dlg button{all:unset;cursor:pointer;position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:rgba(15,23,42,.75);color:#fff;display:grid;place-items:center;font-size:24px}
+.live-dlg button:focus-visible{outline:3px solid #fff}
+.film{padding:72px 0;background:var(--bg)}
+.film-card{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;max-width:980px;width:100%;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-mockup);aspect-ratio:16/9;background:#04202f}
+.film-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.film-card:hover img{transform:scale(1.02)}
+.film-go{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 28px 0 20px;border-radius:var(--radius-full);background:#fff;color:var(--text-main);font-weight:800;font-size:18px;white-space:nowrap;box-shadow:0 12px 34px rgba(2,16,28,.4)}
+.film-go svg{width:28px;height:28px;color:var(--accent)}
+.film-go small{font-size:14px;font-weight:600;color:var(--text-muted)}
+@media(max-width:900px){
+ .live{padding:56px 0}
+ .live-nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 -16px 24px;padding:4px 16px;scrollbar-width:none}
+ .live-nav::-webkit-scrollbar{display:none}
+ .live-in{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .live-in>div{display:contents}
+ .live-win{order:1}
+ .live-note{order:2;margin:10px 0 16px}
+ .live-steps{order:3;margin-bottom:18px}
+ .live-play{order:4;justify-content:center}
+ .live-shots{aspect-ratio:1}
+ .live-step{padding:12px 14px}
+ .live-step:not([aria-selected=true]) span{display:none}
+ .film{padding:48px 0}
+ .film-go{min-height:48px;font-size:15px;padding:0 18px 0 12px;gap:8px}
+ .film-go small{display:none}
+}
+@media(prefers-reduced-motion:reduce){.live *,.film *{transition:none!important}}
+</style>
+<section class="live" id="features" data-note="Порталдың нақты экраны, дүкен мен сандар шартты. Видео орыс тілінде" data-tg="Боттың хабарламасы осылай көрінеді, тауарлар мен сандар шартты">
   <div class="container">
     <div class="sec-head">
-      <div class="sec-tag">KitSeller мүмкіндіктері</div>
-      <h2 class="sec-h2">Әр бөлім сатушының нақты міндетін шешеді</h2>
-      <p class="sec-desc">Үйдегі қойма тәртібінен маркетплейс ұсталымдарын тексеруге дейінгі практикалық жұмысқа арналған. Төмендегі макеттердегі сандар интерфейсті көрсету үшін берілген.</p>
+      <div class="sec-tag">Портал ішінен</div>
+      <h2 class="sec-h2">Қоспас бұрын әр бөлімді көріп шығыңыз</h2>
+      <p class="sec-desc">Бұл сурет емес, жұмыс істеп тұрған порталдың экрандары. Ондағы дүкен — көрсетілім үшін.</p>
     </div>
-
-    <div class="bento-grid">
-      <!-- Bento 1: P&L и Аудит списаний Kaspi (8-col) -->
-      <div class="b-card b-span-8">
-        <div>
-          <div class="b-icon"><i data-lucide="calculator"></i></div>
-          <h3 class="b-title">Нақты P&L және Kaspi ұсталымдарының аудиті</h3>
-          <p class="b-text">
-            Kaspi айналымды көрсетеді, бірақ таза пайданы көрсетпейді. KitSeller Kaspi Pay үзінді-көшірмелерін талдап, комиссияны, өзіндік құнды және 3% салықты ескере отырып нақты табысты есептейді. <b>Ең бастысы — Kaspi жеткізу үшін артық ақша ұстаса, соны көрсетеді!</b>
-          </p>
-        </div>
-
-        <div class="b-widget">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <i data-lucide="shield-alert" style="color:var(--warning);width:18px;height:18px;"></i>
-              <span style="font-size:13px;font-weight:700;color:var(--text-main);">Kaspi логистикасының аудиті:</span>
-            </div>
-            <div style="display:flex;gap:8px;font-size:12px;font-family:var(--font-mono);">
-              <span style="padding:4px 8px;border-radius:6px;background:var(--loss-soft);color:var(--loss);border:1px solid var(--loss-border);">Өлшемдер үшін артық төлем: +890 ₸</span>
-              <span style="padding:4px 8px;border-radius:6px;background:var(--profit-soft);color:var(--profit);font-weight:700;border:1px solid var(--profit-border);">Қайтару сұрауы дайын</span>
-            </div>
-          </div>
-        </div>
+    <div class="live-nav" role="tablist" aria-label="Портал бөлімдері">
+      <button class="live-tab" role="tab" id="tab-repraiser" aria-controls="razdel-repraiser" aria-selected="true">Репрайсер</button>
+<button class="live-tab" role="tab" id="tab-zakazy" aria-controls="razdel-zakazy" aria-selected="false">Тапсырыстар</button>
+<button class="live-tab" role="tab" id="tab-dengi" aria-controls="razdel-dengi" aria-selected="false">Ақша</button>
+<button class="live-tab" role="tab" id="tab-tovary" aria-controls="razdel-tovary" aria-selected="false">Жаңа тауарлар</button>
+<button class="live-tab" role="tab" id="tab-konkurenty" aria-controls="razdel-konkurenty" aria-selected="false">Бәсекелестер</button>
+<button class="live-tab" role="tab" id="tab-sklad" aria-controls="razdel-sklad" aria-selected="false">Қойма</button>
+<button class="live-tab" role="tab" id="tab-reklama" aria-controls="razdel-reklama" aria-selected="false">Жарнама</button>
+<button class="live-tab" role="tab" id="tab-magazin" aria-controls="razdel-magazin" aria-selected="false">Дүкен және пікірлер</button>
+<button class="live-tab" role="tab" id="tab-bot" aria-controls="razdel-bot" aria-selected="false">Бот және ЖИ</button>
+    </div>
+    <div class="live-in" role="tabpanel" id="razdel-repraiser" aria-labelledby="tab-repraiser">
+      <div>
+      <h3>Бәсекелестің бағасына жауап береді, бірақ сіз қойған шектен төмен түспейді</h3>
+      <p class="live-lead">Ең төменгі және ең жоғарғы бағаны бір рет қоясыз. Әрі қарай бот Kaspi-дегі бәсекелестерді өзі бақылап, бағаны тек осы аралықта өзгертеді.</p>
+      <div class="live-steps" role="tablist" aria-label="Репрайсер">
+        <button class="live-step" role="tab" aria-selected="true"><b>Әр тауар көрініп тұр</b><span>Нешінші орындасыз, бағасы қанша және сатылымнан не қалады.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Шекті өзіңіз қоясыз</b><span>Бағаның астында пайда бірден көрінеді: сатып алу, комиссия, салық және жеткізуден кейін.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Әр өзгеріс жазылады</b><span>Бот бағаны қашан, қаншадан қаншаға және не үшін өзгерткені.</span></button>
+        <button class="live-step" role="tab" aria-selected="false" data-tg><b>Telegram-ға жазады</b><span>Біреу арзанырақ қойса, портал жабық болса да білесіз.</span></button>
       </div>
-
-      <!-- Bento 2: Репрайсер 2 режима (4-col) -->
-      <div class="b-card b-span-4">
-        <div>
-          <div class="b-icon"><i data-lucide="zap"></i></div>
-          <h3 class="b-title">Авто-репрайсер: үш жылдамдық</h3>
-          <p class="b-text">
-            <b>Кәдімгі</b> — 17 минутта бір рет, <b>Жылдам</b> — 5 минутта бір рет, <b>Турбо</b> — әр 10 секунд сайын. Әр тауардың жылдамдығы өзінікі, ал сіздің ең төменгі бағаңыздан бот ешқашан түспейді.
-          </p>
-        </div>
-
-        <div class="b-widget">
-          <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;">
-            <div>
-              <div style="font-size:11px;color:var(--text-muted);">Бәсекелес: 6 500 ₸</div>
-              <div style="font-weight:800;color:var(--profit);">KitSeller: 6 490 ₸</div>
-            </div>
-            <span class="kpi-tag green">⚡ Турбо: 10 сек</span>
-          </div>
-        </div>
+      <button class="live-play" type="button" data-film="/video/repraiser.mp4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Қалай жұмыс істейтінін көру</button>
       </div>
-
-      <!-- Bento 3: Склад для дома и гаража (6-col) -->
-      <div class="b-card b-span-6">
-        <div>
-          <div class="b-icon"><i data-lucide="boxes"></i></div>
-          <h3 class="b-title">Үйге, гараж бен балконға арналған қойма</h3>
-          <p class="b-text">
-            Күрделі WMS үшін 20 000 ₸ төлеудің қажеті жоқ. Тауарларды сөрелер мен ұяшықтарға үйде-ақ реттеңіз. <b>Автоматты салыстыру:</b> егер тауар сөреде бітіп, ал Kaspi-де сатылып жатса — бот тапсырыстан бас тарту айыппұлын болдырмау үшін дереу ескертеді.
-          </p>
+      <div>
+      <figure class="live-win">
+        <div class="live-bar" aria-hidden="true"><i></i><i></i><i></i><em class="live-title">app.kitseller.kz</em></div>
+        <div class="live-shots">
+          <picture class=on><source media="(max-width:900px)" srcset="/snimki/rep-list-m.webp"><img src="/snimki/rep-list.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Репрайсер: Әр тауар көрініп тұр"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/rep-card-m.webp"><img src="/snimki/rep-card.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Репрайсер: Шекті өзіңіз қоясыз"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/rep-log-m.webp"><img src="/snimki/rep-log.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Репрайсер: Әр өзгеріс жазылады"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/rep-tg-m.webp"><img src="/snimki/rep-tg.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Репрайсер: Telegram-ға жазады"></picture>
         </div>
-
-        <div class="b-widget">
-          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
-            <span>Салыстыру: Б-3 сөресі (Қалдық: 0 дана)</span>
-            <span class="kpi-tag red">Kaspi-дегі қалдық: 2 дана ⚠️ Нөлдеу</span>
-          </div>
-        </div>
+      </figure>
+      <p class="live-note">Порталдың нақты экраны, дүкен мен сандар шартты. Видео орыс тілінде</p>
       </div>
-
-      <!-- Bento 4: Витрина и Предзаказы (6-col) -->
-      <div class="b-card b-span-6">
-        <div>
-          <div class="b-icon"><i data-lucide="store"></i></div>
-          <h3 class="b-title">Тауар витринасы және Алдын ала тапсырыстар</h3>
-          <p class="b-text">
-            Instagram мен WhatsApp үшін дайын витрина сілтемесі. Егер сұранысқа ие тауар қоймада уақытша бітіп қалса — сатып алушылар витринада <b>алдын ала тапсырыс</b> береді және сіз ыстық сауданы жоғалтпайсыз.
-          </p>
-        </div>
-
-        <div class="b-widget">
-          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
-            <span>Тауар: Pro сымсыз құлаққаптары</span>
-            <span class="kpi-tag blue">📦 Алдын ала тапсырыстар: 14 өтінім</span>
-          </div>
-        </div>
+    </div>
+    <div class="live-in" role="tabpanel" id="razdel-zakazy" aria-labelledby="tab-zakazy" hidden>
+      <div>
+      <h3>Барлық жүкқұжат бір батырмамен</h3>
+      <p class="live-lead">Kaspi тапсырыстары бір тізімде: не, кімге және қай мерзімге дейін. Әрқайсысын бөлек ашудың қажеті жоқ.</p>
+      <div class="live-steps" role="tablist" aria-label="Тапсырыстар">
+        <button class="live-step" role="tab" aria-selected="true"><b>Тауардың қайда тұрғаны көрінеді</b><span>Әр тапсырыстың астында оны қай жәшіктен алу керегі жазылған.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Жүкқұжат бәріне бірден</b><span>Тапсырыстарды белгілеп, батырманы бастыңыз — жүкқұжаттар дайын.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Кез келген принтерде басылады</b><span>Термопринтерге арналған жапсырма немесе кәдімгі параққа төрт жүкқұжатқа дейін.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Сізге қанша қалатыны көрінеді</b><span>Тапсырыс сомасының астында және тізім соңында — таза қалатын ақша.</span></button>
       </div>
-
-      <!-- Bento 5: Пакетная печать накладных (6-col) -->
-      <div class="b-card b-span-6">
-        <div>
-          <div class="b-icon"><i data-lucide="printer"></i></div>
-          <h3 class="b-title">Жүкқұжаттарды басу: термоэтикеткалар және А4 парағы</h3>
-          <p class="b-text">
-            Kaspi жүкқұжаттарын 1 басумен пакетпен шығару. Термопринтерлерге арналған шағын наклейкаларды (Xprinter және баламалары) да, кәдімгі А4 форматындағы қағазға стандартты басып шығаруды да қолдайды.
-          </p>
-        </div>
-
-        <div class="b-widget" style="display:flex;align-items:center;justify-content:space-between;">
-          <button class="btn-qr-login" style="background:var(--accent);color:#fff;border:none;">
-            <i data-lucide="printer" style="width:14px;height:14px;"></i> 50 жүкқұжатты басу
-          </button>
-          <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;">Термо және А4 • 3 секундта</span>
-        </div>
+      <button class="live-play" type="button" data-film="/video/zakazy.mp4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Қалай жұмыс істейтінін көру</button>
       </div>
-
-      <!-- Bento 6: Быстрый импорт карточек (6-col) -->
-      <div class="b-card b-span-6">
-        <div>
-          <div class="b-icon"><i data-lucide="download-cloud"></i></div>
-          <h3 class="b-title">Сілтеме арқылы карточкаларды жылдам импорттау</h3>
-          <p class="b-text">
-            <b>Wildberries, Uzum, Flip.kz, Technodom, Sulpak немесе Satu.kz</b> тауар сілтемесін қойыңыз — жүйе сипаттамаларды, фотосуреттер мен сипаттарды Kaspi-ге жылдам жүктеу үшін лезде жинап береді.
-          </p>
+      <div>
+      <figure class="live-win">
+        <div class="live-bar" aria-hidden="true"><i></i><i></i><i></i><em class="live-title">app.kitseller.kz</em></div>
+        <div class="live-shots">
+          <picture class=on><source media="(max-width:900px)" srcset="/snimki/ord-1-m.webp"><img src="/snimki/ord-1.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Тапсырыстар: Тауардың қайда тұрғаны көрінеді"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/ord-2-m.webp"><img src="/snimki/ord-2.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Тапсырыстар: Жүкқұжат бәріне бірден"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/ord-3-m.webp"><img src="/snimki/ord-3.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Тапсырыстар: Кез келген принтерде басылады"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/ord-4-m.webp"><img src="/snimki/ord-4.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Тапсырыстар: Сізге қанша қалатыны көрінеді"></picture>
         </div>
-
-        <div class="b-widget" style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
-          <span>Қолдау: WB, Uzum, Flip, Technodom</span>
-          <span class="kpi-tag green">Сілтеме бойынша 1 басумен</span>
+      </figure>
+      <p class="live-note">Порталдың нақты экраны, дүкен мен сандар шартты. Видео орыс тілінде</p>
+      </div>
+    </div>
+    <div class="live-in" role="tabpanel" id="razdel-dengi" aria-labelledby="tab-dengi" hidden>
+      <div>
+      <h3>Түсімнің қаншасы шынымен сіздікі екені көрінеді</h3>
+      <p class="live-lead">Kaspi айналымды көрсетеді. KitSeller комиссияны, жеткізуді, сатып алуды және салықты шегеріп, сізге қалғанын көрсетеді.</p>
+      <div class="live-steps" role="tablist" aria-label="Ақша">
+        <button class="live-step" role="tab" aria-selected="true"><b>Түсім қайда кетті</b><span>Әр шығын бөлек жолда, соңында — таза пайда.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Әр тауардың пайдасы</b><span>Сатып алу бағасын бір рет жазасыз, қалғаны өзі есептеледі.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Ақша қашан түседі</b><span>Төлемдер күнтізбесі: Kaspi бүгін және жақын күндері қанша аударады.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Жеткізуге артық ұсталған ақша</b><span>Тарифтен көп алынған тапсырыстарды тауып, Kaspi-ге өтініш мәтінін дайындайды.</span></button>
+      </div>
+      <button class="live-play" type="button" data-film="/video/dengi.mp4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Қалай жұмыс істейтінін көру</button>
+      </div>
+      <div>
+      <figure class="live-win">
+        <div class="live-bar" aria-hidden="true"><i></i><i></i><i></i><em class="live-title">app.kitseller.kz</em></div>
+        <div class="live-shots">
+          <picture class=on><source media="(max-width:900px)" srcset="/snimki/mon-1-m.webp"><img src="/snimki/mon-1.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Ақша: Түсім қайда кетті"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/mon-2-m.webp"><img src="/snimki/mon-2.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Ақша: Әр тауардың пайдасы"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/mon-3-m.webp"><img src="/snimki/mon-3.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Ақша: Ақша қашан түседі"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/mon-4-m.webp"><img src="/snimki/mon-4.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Ақша: Жеткізуге артық ұсталған ақша"></picture>
         </div>
+      </figure>
+      <p class="live-note">Порталдың нақты экраны, дүкен мен сандар шартты. Видео орыс тілінде</p>
+      </div>
+    </div>
+    <div class="live-in" role="tabpanel" id="razdel-tovary" aria-labelledby="tab-tovary" hidden>
+      <div>
+      <h3>Не сатуға болатынын тауып, карточка ашуға көмектеседі</h3>
+      <p class="live-lead">Kaspi-дегі бос орынды іздеуден дайын карточкаға дейін — бәрі бір бөлімде.</p>
+      <div class="live-steps" role="tablist" aria-label="Жаңа тауарлар">
+        <button class="live-step" role="tab" aria-selected="true"><b>Сатушысы жоқ карточкалар</b><span>Тауар Kaspi-де бар, ал сатушы жоқ. Сұранысты осы жерде тексеруге болады.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Бір фотодан карточка</b><span>Суретті жүктедіңіз — Kaspi AI санатты, сипаттаманы және мінездемелерді ұсынды.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Сілтеме арқылы көшіру</b><span>Wildberries, Uzum, Satu.kz, Sulpak, Technodom, Flip.kz: атауы, фотосы және мінездемелері өзі толады.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Сатып алмай тұрып брендті тексеру</b><span>Оны сатуға бола ма және Kaspi құжат сұрай ма.</span></button>
+      </div>
+      <button class="live-play" type="button" data-film="/video/tovary.mp4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Қалай жұмыс істейтінін көру</button>
+      </div>
+      <div>
+      <figure class="live-win">
+        <div class="live-bar" aria-hidden="true"><i></i><i></i><i></i><em class="live-title">app.kitseller.kz</em></div>
+        <div class="live-shots">
+          <picture class=on><source media="(max-width:900px)" srcset="/snimki/new-1-m.webp"><img src="/snimki/new-1.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Жаңа тауарлар: Сатушысы жоқ карточкалар"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/new-2-m.webp"><img src="/snimki/new-2.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Жаңа тауарлар: Бір фотодан карточка"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/new-3-m.webp"><img src="/snimki/new-3.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Жаңа тауарлар: Сілтеме арқылы көшіру"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/new-4-m.webp"><img src="/snimki/new-4.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Жаңа тауарлар: Сатып алмай тұрып брендті тексеру"></picture>
+        </div>
+      </figure>
+      <p class="live-note">Порталдың нақты экраны, дүкен мен сандар шартты. Видео орыс тілінде</p>
+      </div>
+    </div>
+    <div class="live-in" role="tabpanel" id="razdel-konkurenty" aria-labelledby="tab-konkurenty" hidden>
+      <div>
+      <h3>Көршіден не алады және неге шағымданады</h3>
+      <p class="live-lead">Бәсекелес дүкенінің сілтемесін қойыңыз — ассортиментін сатып алушы көргендей, бірақ реттелген түрде көресіз.</p>
+      <div class="live-steps" role="tablist" aria-label="Бәсекелестер">
+        <button class="live-step" role="tab" aria-selected="true"><b>Оның хиттері</b><span>Қай тауарлар ең көп пікір жинаған және бағасы қанша.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Сатып алушыларының шағымдары</b><span>Адамдарға не ұнамаған. Дәл осы жерде жақсырақ жасаңыз.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Қанша қалғаны</b><span>Әр тауардың қалдығы, не жақында бітетіні көрінеді.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Іздеудегі орныңыз</b><span>Тауарыңыз сатып алушының сөзі бойынша нешінші орында және күн сайын қалай өзгерген.</span></button>
+      </div>
+      <button class="live-play" type="button" data-film="/video/konkurenty.mp4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Қалай жұмыс істейтінін көру</button>
+      </div>
+      <div>
+      <figure class="live-win">
+        <div class="live-bar" aria-hidden="true"><i></i><i></i><i></i><em class="live-title">app.kitseller.kz</em></div>
+        <div class="live-shots">
+          <picture class=on><source media="(max-width:900px)" srcset="/snimki/riv-1-m.webp"><img src="/snimki/riv-1.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Бәсекелестер: Оның хиттері"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/riv-2-m.webp"><img src="/snimki/riv-2.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Бәсекелестер: Сатып алушыларының шағымдары"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/riv-3-m.webp"><img src="/snimki/riv-3.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Бәсекелестер: Қанша қалғаны"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/riv-4-m.webp"><img src="/snimki/riv-4.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Бәсекелестер: Іздеудегі орныңыз"></picture>
+        </div>
+      </figure>
+      <p class="live-note">Порталдың нақты экраны, дүкен мен сандар шартты. Видео орыс тілінде</p>
+      </div>
+    </div>
+    <div class="live-in" role="tabpanel" id="razdel-sklad" aria-labelledby="tab-sklad" hidden>
+      <div>
+      <h3>Қойма балконда болса да, тауар реттеулі</h3>
+      <p class="live-lead">Жәшіктер ашып, ыңғайыңызша атаңыз: сөре, қорап, балкон. Ненің қайда тұрғанын портал есте сақтайды.</p>
+      <div class="live-steps" role="tablist" aria-label="Қойма">
+        <button class="live-step" role="tab" aria-selected="true"><b>Барлық жәшік бір экранда</b><span>Әрқайсысында қанша дана және қандай тауар бар.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Ішінде не бар</b><span>Жәшікті ашып, қаншасы тұрғанын және Kaspi-де қаншасы көрсетілгенін көресіз.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Kaspi-мен салыстыру</b><span>Kaspi сөредегіден көп сатып жатқан жерді көрсетеді, бас тарту болмауы үшін.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Қозғалыс журналы</b><span>Кім, қашан және қанша алды, қойды немесе ауыстырды.</span></button>
+      </div>
+      <button class="live-play" type="button" data-film="/video/sklad.mp4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Қалай жұмыс істейтінін көру</button>
+      </div>
+      <div>
+      <figure class="live-win">
+        <div class="live-bar" aria-hidden="true"><i></i><i></i><i></i><em class="live-title">app.kitseller.kz</em></div>
+        <div class="live-shots">
+          <picture class=on><source media="(max-width:900px)" srcset="/snimki/wh-1-m.webp"><img src="/snimki/wh-1.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Қойма: Барлық жәшік бір экранда"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/wh-2-m.webp"><img src="/snimki/wh-2.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Қойма: Ішінде не бар"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/wh-3-m.webp"><img src="/snimki/wh-3.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Қойма: Kaspi-мен салыстыру"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/wh-4-m.webp"><img src="/snimki/wh-4.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Қойма: Қозғалыс журналы"></picture>
+        </div>
+      </figure>
+      <p class="live-note">Порталдың нақты экраны, дүкен мен сандар шартты. Видео орыс тілінде</p>
+      </div>
+    </div>
+    <div class="live-in" role="tabpanel" id="razdel-reklama" aria-labelledby="tab-reklama" hidden>
+      <div>
+      <h3>Қай жарнама пайда әкеледі, қайсысы тек ақша жұмсайды</h3>
+      <p class="live-lead">Kaspi жарнама кабинетінің сандары пайдаңыздың қасында, әр тауар бойынша түсінікті кеңес бар.</p>
+      <div class="live-steps" role="tablist" aria-label="Жарнама">
+        <button class="live-step" role="tab" aria-selected="true"><b>Өтеле ме, жоқ па</b><span>Қанша жұмсадыңыз және ол қанша сатылым әкелді.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Қазір не істеу керек</b><span>Қай жерде баға кедергі, қай жерде мөлшерлеме тым жоғары, ал қай жерде мәселе карточкада.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Күндік шек</b><span>Белгіленген сома жұмсалса, жарнама ертеңге дейін өшеді.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Тоқтату батырмасы</b><span>Бір батырма барлық жарнаманы бірден тоқтатады.</span></button>
+      </div>
+      <button class="live-play" type="button" data-film="/video/reklama.mp4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Қалай жұмыс істейтінін көру</button>
+      </div>
+      <div>
+      <figure class="live-win">
+        <div class="live-bar" aria-hidden="true"><i></i><i></i><i></i><em class="live-title">app.kitseller.kz</em></div>
+        <div class="live-shots">
+          <picture class=on><source media="(max-width:900px)" srcset="/snimki/ads-1-m.webp"><img src="/snimki/ads-1.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Жарнама: Өтеле ме, жоқ па"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/ads-2-m.webp"><img src="/snimki/ads-2.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Жарнама: Қазір не істеу керек"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/ads-3-m.webp"><img src="/snimki/ads-3.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Жарнама: Күндік шек"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/ads-4-m.webp"><img src="/snimki/ads-4.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Жарнама: Тоқтату батырмасы"></picture>
+        </div>
+      </figure>
+      <p class="live-note">Порталдың нақты экраны, дүкен мен сандар шартты. Видео орыс тілінде</p>
+      </div>
+    </div>
+    <div class="live-in" role="tabpanel" id="razdel-magazin" aria-labelledby="tab-magazin" hidden>
+      <div>
+      <h3>Kaspi жазаламай тұрып ескертеді</h3>
+      <p class="live-lead">Kaspi дүкенді бас тарту, кешігу, қайтару және рейтинг бойынша бағалайды. Мұнда сол баға, бірақ қанша тапсырыс қоры қалғанымен.</p>
+      <div class="live-steps" role="tablist" aria-label="Дүкен және пікірлер">
+        <button class="live-step" role="tab" aria-selected="true"><b>Бұзушылыққа дейін қанша қалды</b><span>Жай пайыз емес, тағы қанша бас тартуға немесе кешігуге болатыны.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Бағаны не түсірді</b><span>Әр тапсырыс және оның себебі, қайталанбауы үшін.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Қаншалықты тез жауап бересіз</b><span>Сатып алушыларға жауап берудің орташа уақыты және жауап берілген сұрақтар үлесі.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>Пікір сұрайтын жапсырма</b><span>Жүкқұжатпен бірге басылады. Сатып алушы камерасын бағыттап, тапсырысты бағалайды.</span></button>
+      </div>
+      <button class="live-play" type="button" data-film="/video/magazin.mp4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Қалай жұмыс істейтінін көру</button>
+      </div>
+      <div>
+      <figure class="live-win">
+        <div class="live-bar" aria-hidden="true"><i></i><i></i><i></i><em class="live-title">app.kitseller.kz</em></div>
+        <div class="live-shots">
+          <picture class=on><source media="(max-width:900px)" srcset="/snimki/shop-1-m.webp"><img src="/snimki/shop-1.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Дүкен және пікірлер: Бұзушылыққа дейін қанша қалды"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/shop-2-m.webp"><img src="/snimki/shop-2.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Дүкен және пікірлер: Бағаны не түсірді"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/shop-3-m.webp"><img src="/snimki/shop-3.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Дүкен және пікірлер: Қаншалықты тез жауап бересіз"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/shop-4-m.webp"><img src="/snimki/shop-4.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Дүкен және пікірлер: Пікір сұрайтын жапсырма"></picture>
+        </div>
+      </figure>
+      <p class="live-note">Порталдың нақты экраны, дүкен мен сандар шартты. Видео орыс тілінде</p>
+      </div>
+    </div>
+    <div class="live-in" role="tabpanel" id="razdel-bot" aria-labelledby="tab-bot" hidden>
+      <div>
+      <h3>Портал жабық, ал дүкен бақылауда</h3>
+      <p class="live-lead">Маңыздының бәрі Telegram-ға келеді. ЖИ-көмекшіңізге дүкен сандарын ашып, кәдімгі сөзбен сұрай аласыз.</p>
+      <div class="live-steps" role="tablist" aria-label="Бот және ЖИ">
+        <button class="live-step" role="tab" aria-selected="true" data-tg><b>Таңертең — істер тізімі</b><span>Ең шұғылы жоғарыда: мерзімі өткендер, қайтарулар, сатып алушылардың сұрақтары.</span></button>
+        <button class="live-step" role="tab" aria-selected="false" data-tg><b>Жаңа тапсырыс</b><span>Не алды, қанша сомаға және қай сөреде тұр.</span></button>
+        <button class="live-step" role="tab" aria-selected="false" data-tg><b>Кешке — күн қорытындысы</b><span>Қанша берілді, шығынға не кетті және таза пайда қанша.</span></button>
+        <button class="live-step" role="tab" aria-selected="false"><b>ЖИ қосу</b><span>Claude, ChatGPT және басқалары дүкеніңіздің нақты сандарымен жауап береді.</span></button>
+      </div>
+      <button class="live-play" type="button" data-film="/video/bot.mp4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Қалай жұмыс істейтінін көру</button>
+      </div>
+      <div>
+      <figure class="live-win">
+        <div class="live-bar" aria-hidden="true"><i></i><i></i><i></i><em class="live-title">app.kitseller.kz</em></div>
+        <div class="live-shots">
+          <picture class=on><source media="(max-width:900px)" srcset="/snimki/bot-1-m.webp"><img src="/snimki/bot-1.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Бот және ЖИ: Таңертең — істер тізімі"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/bot-2-m.webp"><img src="/snimki/bot-2.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Бот және ЖИ: Жаңа тапсырыс"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/bot-3-m.webp"><img src="/snimki/bot-3.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Бот және ЖИ: Кешке — күн қорытындысы"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/bot-4-m.webp"><img src="/snimki/bot-4.webp" width="1400" height="980" loading="lazy" alt="KitSeller, Бот және ЖИ: ЖИ қосу"></picture>
+        </div>
+      </figure>
+      <p class="live-note">Порталдың нақты экраны, дүкен мен сандар шартты. Видео орыс тілінде</p>
       </div>
     </div>
   </div>
 </section>
+<dialog class="live-dlg" id="live-dlg" aria-label="KitSeller туралы видео"><video controls playsinline preload="none"></video><button type="button" aria-label="Видеоны жабу">×</button></dialog>
+<script>
+(()=>{
+  const d=document.getElementById('live-dlg'),v=d.querySelector('video');
+  const film=(src,wide)=>{d.classList.toggle('wide',!!wide);if(v.getAttribute('src')!==src)v.src=src;d.showModal();v.play().catch(()=>{})};
+  document.querySelectorAll('[data-film]').forEach(b=>b.addEventListener('click',()=>film(b.dataset.film,b.dataset.wide)));
+  d.querySelector('button').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};d.addEventListener('close',()=>v.pause());
+  const list=(t,go)=>{t.forEach((b,i)=>{b.onclick=()=>go(i);b.onkeydown=e=>{const n={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(n){e.preventDefault();const k=(i+n+t.length)%t.length;go(k);t[k].focus()}}});go(0)};
+  const mark=(t,i)=>t.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
+  const s=document.querySelector('.live'),nav=s.querySelector('.live-nav'),tabs=[...nav.children],pan=[...s.querySelectorAll('.live-in')];
+  pan.forEach(p=>{const t=[...p.querySelectorAll('.live-step')],q=[...p.querySelectorAll('picture')],ti=p.querySelector('.live-title'),no=p.querySelector('.live-note');
+    list(t,i=>{mark(t,i);q.forEach((x,k)=>x.classList.toggle('on',k===i));const tg='tg' in t[i].dataset;ti.textContent=tg?'Telegram':'app.kitseller.kz';no.textContent=tg?s.dataset.tg:s.dataset.note})});
+  const open=i=>{mark(tabs,i);pan.forEach((p,k)=>p.hidden=k!==i);const b=tabs[i];nav.scrollTo({left:b.offsetLeft-nav.offsetLeft-(nav.clientWidth-b.offsetWidth)/2,behavior:'smooth'})};
+  list(tabs,open);
+  const hash=()=>{const i=pan.findIndex(p=>'#'+p.id===location.hash);if(i>=0){open(i);s.scrollIntoView()}};addEventListener('hashchange',hash);hash();
+})();
+</script>
+<!-- /ПОРТАЛ ИЗНУТРИ -->
 
 <!-- ==========================================================================
    ТРИ СКОРОСТИ РЕПРАЙСЕРА
