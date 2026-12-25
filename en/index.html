@@ -1618,7 +1618,11 @@ a {
 .live-dlg{border:0;padding:0;background:transparent;max-width:none;max-height:none;margin:auto}
 .live-dlg::backdrop{background:rgba(15,23,42,.84)}
 .live-dlg video{display:block;height:min(86vh,calc(92vw*16/9));aspect-ratio:9/16;border-radius:18px;background:#000}
-.live-dlg.wide video{height:auto;width:min(94vw,calc(86vh*16/9),1280px);aspect-ratio:16/9;border-radius:14px}
+.live-dlg video[hidden]{display:none}
+.live-dlg iframe{display:block;border:0;background:#000}
+.live-dlg iframe~button{top:60px}
+@media(max-aspect-ratio:1/1){.live-dlg:has(iframe){overflow:visible}.live-dlg iframe~button{top:-54px;right:0}}
+.live-dlg.wide video:not([hidden]),.live-dlg.wide iframe{height:auto;width:min(94vw,calc(86vh*16/9),1280px);aspect-ratio:16/9;border-radius:14px}
 .live-dlg button{all:unset;cursor:pointer;position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:rgba(15,23,42,.75);color:#fff;display:grid;place-items:center;font-size:24px}
 .live-dlg button:focus-visible{outline:3px solid #fff}
 .film{padding:72px 0;background:var(--bg)}
@@ -1907,14 +1911,16 @@ a {
 <script>
 (()=>{
   const d=document.getElementById('live-dlg'),v=d.querySelector('video');
-  // Видео идёт со своего сервера; занят, недоступен или молчит 12 секунд — запасная копия с самого сайта, с того же места.
-  const own='https://app.kitseller.kz',ver='?v=1225';let cur='',want=0,wait=0;
+  // Видео идёт со своего сервера; занят, недоступен или молчит 12 секунд — большие видео продолжает YouTube, ролики разделов — копия с самого сайта, с того же места.
+  const own='https://app.kitseller.kz',ver='?v=1225';yt={'/video/obzor.mp4':'hXYxDK2w-dE','/video/kitseller.mp4':'rFqMue6L6-Q'};let cur='',want=0,wait=0;
+  const tube=(id,t)=>{const f=document.createElement('iframe');f.title=d.getAttribute('aria-label');f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&start=${Math.floor(t)}`;v.pause();v.removeAttribute('src');v.load();v.hidden=true;v.after(f)};
+  const untube=()=>{const f=d.querySelector('iframe');if(f){f.remove();v.hidden=false;cur=''}};
   const seek=t=>{want=t;const go=()=>{if(want)v.currentTime=want};v.readyState?go():v.addEventListener('loadedmetadata',go,{once:true})};
-  const spare=()=>{clearTimeout(wait);if(!v.src.startsWith(own))return;const t=v.currentTime||want;v.src=cur+ver;seek(t);v.play().catch(()=>{})};
+  const spare=()=>{clearTimeout(wait);if(!v.src.startsWith(own))return;const t=v.currentTime||want;if(yt[cur]){if(d.open)tube(yt[cur],t);else cur='';return}v.src=cur+ver;seek(t);v.play().catch(()=>{})};
   v.addEventListener('error',spare);v.addEventListener('loadedmetadata',()=>clearTimeout(wait));
-  const film=(src,wide,at)=>{d.classList.toggle('wide',!!wide);if(cur!==src||v.error){cur=src;want=0;v.src=own+src+ver;clearTimeout(wait);wait=setTimeout(()=>{if(!v.readyState&&d.open)spare()},12000)}if(at!==undefined)seek(+at);d.showModal();v.play().catch(()=>{})};
+  const film=(src,wide,at)=>{untube();d.classList.toggle('wide',!!wide);if(cur!==src||v.error){cur=src;want=0;v.src=own+src+ver;clearTimeout(wait);wait=setTimeout(()=>{if(!v.readyState&&d.open)spare()},12000)}if(at!==undefined)seek(+at);d.showModal();v.play().catch(()=>{})};
   document.querySelectorAll('[data-film]').forEach(b=>b.addEventListener('click',()=>film(b.dataset.film,b.dataset.wide,b.dataset.at)));
-  d.querySelector('button').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};d.addEventListener('close',()=>v.pause());
+  d.querySelector('button').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};d.addEventListener('close',()=>{if(d.open)return;v.pause();untube()});
   const list=(t,go)=>{t.forEach((b,i)=>{b.onclick=()=>go(i);b.onkeydown=e=>{const n={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(n){e.preventDefault();const k=(i+n+t.length)%t.length;go(k);t[k].focus()}}});go(0)};
   const mark=(t,i)=>t.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
   const s=document.querySelector('.live'),nav=s.querySelector('.live-nav'),tabs=[...nav.children],pan=[...s.querySelectorAll('.live-in')];
