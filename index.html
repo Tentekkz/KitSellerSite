@@ -2135,6 +2135,95 @@ a {
 </section>
 
 <!-- ==========================================================================
+     РАЗДЕЛЫ ПОРТАЛА: ЖИВЫЕ СНИМКИ (сняты с демо-магазина scratch/video/v34/snap_site.py)
+     ========================================================================== -->
+<style>
+.live{padding:88px 0;scroll-margin-top:0;background:#fff;border-block:1px solid var(--border)}
+.live-in{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:48px;align-items:center}
+.live h2{font-size:clamp(26px,2.6vw,33px);line-height:1.15;letter-spacing:-.02em;color:var(--text-main);font-weight:800;margin:10px 0 12px;text-wrap:balance}
+.live-lead{font-size:16.5px;line-height:1.6;margin:0 0 22px;color:var(--text-body)}
+.live-steps{display:grid;gap:4px;margin:0 0 24px}
+.live-step{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:13px 16px;border-radius:var(--radius-md);border:1px solid transparent;transition:background .2s,border-color .2s}
+.live-step:hover{background:var(--bg-subtle)}
+.live-step:focus-visible{outline:3px solid var(--accent-border);outline-offset:1px}
+.live-step b{display:block;font-size:16px;line-height:1.35;color:var(--text-main);font-weight:700}
+.live-step span{display:block;font-size:14.5px;line-height:1.5;color:var(--text-muted);margin-top:4px}
+.live-step[aria-selected=true]{background:var(--accent-soft);border-color:var(--accent-border)}
+.live-step[aria-selected=true] span{color:var(--text-body)}
+.live-play{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 14px;border-radius:var(--radius-md);background:var(--accent-gradient);color:#fff;font-weight:700;font-size:15px}
+.live-play:focus-visible{outline:3px solid var(--accent-border);outline-offset:2px}
+.live-play svg{width:24px;height:24px}
+.live-win{margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow-mockup)}
+.live-bar{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;background:var(--bg-subtle);border-bottom:1px solid var(--border)}
+.live-bar i{width:10px;height:10px;border-radius:50%;background:#cbd5e1}
+.live-bar em{font-style:normal;font-size:12px;color:var(--text-muted);margin:0 auto;padding-right:44px}
+.live-shots{position:relative;aspect-ratio:10/7;background:var(--bg-subtle)}
+.live-shots picture{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.live-shots picture.on{opacity:1}
+.live-shots img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.live-note{font-size:13px;color:var(--text-muted);margin:12px 2px 0;text-align:center}
+.live-dlg{border:0;padding:0;background:transparent;max-width:none;max-height:none;margin:auto}
+.live-dlg::backdrop{background:rgba(15,23,42,.8)}
+.live-dlg video{display:block;height:min(86vh,calc(92vw*16/9));aspect-ratio:9/16;border-radius:18px;background:#000}
+.live-dlg button{all:unset;cursor:pointer;position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:rgba(15,23,42,.75);color:#fff;display:grid;place-items:center;font-size:24px}
+.live-dlg button:focus-visible{outline:3px solid #fff}
+@media(max-width:900px){
+ .live{padding:56px 0}
+ .live{scroll-margin-top:20px}
+ .live-in{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .live-in>div{display:contents}
+ .live-in .sec-tag{align-self:flex-start}
+ .live-win{order:1}
+ .live-note{order:2;margin:10px 0 18px}
+ .live-steps{order:3;margin-bottom:18px}
+ .live-play{order:4}
+ .live-shots{aspect-ratio:1}
+ .live-step{padding:12px 14px}
+ .live-step:not([aria-selected=true]) span{display:none}
+ .live-play{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.live *{transition:none!important}}
+</style>
+<section class="live" id="razdel-repraiser">
+  <div class="container live-in">
+    <div>
+      <div class="sec-tag">Авто-репрайсер</div>
+      <h2>Отвечает на цены соперников, но не ниже вашей границы</h2>
+      <p class="live-lead">Вы один раз ставите нижнюю и верхнюю цену. Дальше бот сам следит за соперниками на Kaspi и меняет цену только между ними.</p>
+      <div class="live-steps" role="tablist" aria-label="Что умеет репрайсер">
+        <button class="live-step" role="tab" aria-selected="true" data-shot="0"><b>Видно каждый товар</b><span>Какое место занимаете, по какой цене и сколько остаётся с продажи.</span></button>
+        <button class="live-step" role="tab" aria-selected="false" data-shot="1"><b>Границы ставите вы</b><span>Под ценой сразу видна прибыль: после закупки, комиссии, налога и доставки.</span></button>
+        <button class="live-step" role="tab" aria-selected="false" data-shot="2"><b>Каждая правка записана</b><span>Когда бот поменял цену, с какой на какую и почему.</span></button>
+        <button class="live-step" role="tab" aria-selected="false" data-shot="3" data-title="Telegram" data-note="Так выглядит сообщение бота, товар и цены условные"><b>Пишет в Telegram</b><span>Кто-то встал дешевле — вы узнаете об этом, даже если портал закрыт.</span></button>
+      </div>
+      <button class="live-play" type="button" data-video="/video/repraiser.mp4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Смотреть, как работает</button>
+    </div>
+    <div>
+      <figure class="live-win">
+        <div class="live-bar" aria-hidden="true"><i></i><i></i><i></i><em class="live-title">app.kitseller.kz</em></div>
+        <div class="live-shots">
+          <picture class="on"><source media="(max-width:900px)" srcset="/snimki/rep-list-m.webp"><img src="/snimki/rep-list.webp" width="1400" height="980" loading="lazy" alt="Репрайсер KitSeller: список товаров, место среди продавцов, цена и прибыль"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/rep-card-m.webp"><img src="/snimki/rep-card.webp" width="1400" height="980" loading="lazy" alt="Настройка товара: минимальная и максимальная цена, прибыль с продажи, скорость бота"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/rep-log-m.webp"><img src="/snimki/rep-log.webp" width="1400" height="980" loading="lazy" alt="Журнал репрайсера: время, старая и новая цена, причина изменения"></picture>
+          <picture><source media="(max-width:900px)" srcset="/snimki/rep-tg-m.webp"><img src="/snimki/rep-tg.webp" width="1400" height="980" loading="lazy" alt="Сообщение бота в Telegram: потеряно первое место, соперник поставил цену ниже"></picture>
+        </div>
+      </figure>
+      <p class="live-note">Настоящий экран портала, магазин и цифры условные</p>
+    </div>
+  </div>
+  <dialog class="live-dlg" aria-label="Видео о репрайсере"><video controls playsinline preload="none"></video><button type="button" aria-label="Закрыть видео">×</button></dialog>
+</section>
+<script>
+document.querySelectorAll('.live').forEach(s=>{
+  const t=[...s.querySelectorAll('.live-step')],p=[...s.querySelectorAll('.live-shots picture')],d=s.querySelector('dialog'),v=d.querySelector('video'),ti=s.querySelector('.live-title'),no=s.querySelector('.live-note'),nt=no.textContent;
+  const go=i=>{t.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});p.forEach((e,k)=>e.classList.toggle('on',k===i));ti.textContent=t[i].dataset.title||'app.kitseller.kz';no.textContent=t[i].dataset.note||nt};
+  t.forEach((b,i)=>{b.onclick=()=>go(i);b.onkeydown=e=>{const n={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(n){e.preventDefault();const k=(i+n+t.length)%t.length;go(k);t[k].focus()}}});go(0);
+  s.querySelector('.live-play').onclick=e=>{if(!v.src)v.src=e.currentTarget.dataset.video;d.showModal();v.play().catch(()=>{})};
+  d.querySelector('button').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};d.addEventListener('close',()=>v.pause());
+});
+</script>
+
+<!-- ==========================================================================
    ТРИ СКОРОСТИ РЕПРАЙСЕРА
    ========================================================================== -->
 <section class="speeds-sec" id="speeds">
