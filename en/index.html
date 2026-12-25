@@ -20,12 +20,12 @@
 <meta property="og:site_name" content="KitSeller">
 <meta property="og:locale" content="en_KZ">
 <meta property="og:url" content="https://kitseller.kz/en/">
-<meta property="og:title" content="KitSeller: the operating system and unit economics of a Kaspi seller">
-<meta property="og:description" content="Accurate P&L from Kaspi Pay, a check for delivery overcharges, a repricer with three speeds (down to 10 seconds), a warehouse with bins and automatic stock checks, waybills in one click. Everything included for 4,990 ₸.">
+<meta property="og:title" content="See how much you really earn on Kaspi">
+<meta property="og:description" content="KitSeller takes away your purchase cost, commission, delivery and tax and shows what is left for you. It also holds your price and prepares the waybills.">
 <meta property="og:image" content="https://kitseller.kz/og-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="KitSeller: the operating system for Kaspi sellers">
-<meta name="twitter:description" content="P&L from Kaspi Pay, delivery audit, a repricer with three speeds, warehouse and a storefront with pre-orders. Everything included for 4,990 ₸.">
+<meta name="twitter:title" content="See how much you really earn on Kaspi">
+<meta name="twitter:description" content="KitSeller takes away your purchase cost, commission, delivery and tax and shows what is left for you. It also holds your price and prepares the waybills.">
 <meta name="twitter:image" content="https://kitseller.kz/og-preview.png">
 
 <script type="application/ld+json">
@@ -89,7 +89,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
 /* ==========================================================================
@@ -1459,6 +1458,48 @@ a {
   .btn-header-tg { padding: 0 12px; }
 }
 @media (max-width: 350px) { .btn-qr-login { display: none; } }
+
+.ic{width:20px;height:20px;flex:none}
+.n-hero{padding:56px 0 40px;text-align:left}
+.n-hero-in{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:48px;align-items:center}
+.n-h1{font-size:clamp(31px,3.7vw,50px);line-height:1.12;letter-spacing:-.035em;margin:0 0 20px;text-wrap:balance}
+.n-sub{font-size:19px;line-height:1.55;color:var(--text-body);margin:0 0 28px;max-width:33em}
+.n-big{min-height:56px;padding:0 30px;font-size:17px;justify-content:center;text-align:center}
+.n-under{margin:14px 0 0;font-size:16px;color:var(--text-muted)}
+.n-sec{padding:72px 0}
+.sec-head{margin-bottom:36px}.sec-desc{font-size:18px}
+.n-loss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.n-loss article{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;display:flex;flex-direction:column}
+.n-ic{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:16px}
+.n-loss small{font-size:14px;font-weight:700;color:var(--text-muted)}
+.n-loss h3{font-size:20px;line-height:1.25;margin:4px 0 8px}
+.n-loss p{font-size:16px;line-height:1.5;color:var(--text-body);margin:0 0 14px;flex:1}
+.n-loss button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:16px;font-weight:600;color:var(--accent)}
+.n-loss button svg{width:20px;height:20px}.n-loss button:hover{text-decoration:underline}
+.n-loss button:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;border-radius:8px}
+.n-obzor{margin-top:22px}.n-obzor summary,.n-all summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;min-height:44px;font-size:16px;font-weight:600;color:var(--accent)}
+.n-obzor summary{justify-content:center}.n-obzor summary::-webkit-details-marker,.n-all summary::-webkit-details-marker{display:none}
+details[open]>summary .ic{transform:rotate(180deg)}
+.n-obzor .film-ch{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 12px;margin-top:10px}.n-obzor .film-ch button{min-height:44px}
+.n-steps{background:var(--surface);border-block:1px solid var(--border)}
+.n-steps ol{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.n-steps li{counter-increment:n}.n-steps li::before{content:counter(n);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-size:20px;font-weight:800;margin-bottom:14px}
+.n-steps h3{font-size:21px;margin:0 0 8px}.n-steps li p{font-size:17px;line-height:1.5;color:var(--text-body);margin:0}
+.n-safe{display:flex;gap:14px;margin:36px 0 28px;padding:20px 22px;border-radius:16px;background:var(--profit-soft);color:#065f46}
+.n-safe .ic{width:26px;height:26px;margin-top:2px}.n-safe b{font-size:18px}.n-safe p{margin:4px 0 0;font-size:16px;line-height:1.55;color:var(--text-body)}.n-safe a,.faq-a a{color:var(--accent);text-decoration:underline}
+.n-mid{text-align:center}
+.n-price{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;max-width:960px;margin:0 auto;align-items:start}
+.n-price .p-features{font-size:16px;gap:13px;flex:none;margin-bottom:20px}.n-price .p-features .ic{width:20px;height:20px;margin-top:1px}
+.n-price .p-desc{font-size:16px;min-height:0}.n-price .p-period{font-size:16px}.n-price .btn-plan{font-size:17px;padding:16px}
+.n-price .p-card{background:var(--surface)}.n-all{margin-bottom:18px}.n-all ul{margin-top:12px}
+.n-no{font-size:16px;color:var(--text-muted);margin:0 0 22px}
+.n-free{max-width:960px;margin:22px auto 0;padding:20px 24px;border-radius:16px;background:var(--accent-soft)}.n-free b{font-size:17px;color:var(--text-main)}.n-free p{margin:6px 0 0;font-size:16px;line-height:1.55;color:var(--text-body)}
+.faq-q{font-size:17px;min-height:32px}.faq-a{font-size:16px}.final-cta-desc{font-size:18px}
+.btn-cta-white{min-height:56px;font-size:17px;padding-inline:30px}
+@media(max-width:1000px){.n-loss{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.n-hero-in,.n-price{grid-template-columns:1fr;gap:28px}.n-steps ol{grid-template-columns:1fr;gap:26px}.n-hero{padding:32px 0 28px}.n-sec{padding:52px 0}
+.n-obzor .film-ch{grid-template-columns:1fr 1fr}.n-steps li{display:grid;grid-template-columns:44px 1fr;column-gap:14px}.n-steps li::before{grid-row:1/3}.n-hero .film-go{bottom:8%}}
+@media(max-width:640px){.n-loss{grid-template-columns:1fr;gap:12px}.n-loss article{padding:18px}.n-ic{display:none}.n-loss p{margin-bottom:6px}.n-hero .n-big{width:100%}.n-sub{font-size:18px}.n-obzor summary{text-align:center}.n-price .p-card{padding:24px 20px}}
 </style>
 </head>
 <body>
@@ -1473,9 +1514,7 @@ a {
       <img src="/logo-light.png" alt="KitSeller">
     </a>
     
-    <nav class="header-nav" aria-label="Main navigation">
-      <a href="#razdel-dengi">Profit dashboard</a> <a href="#features">Features</a> <a href="#telegram">Telegram bot</a> <a href="#autopilot">Autopilot</a> <a href="#pricing">Pricing</a> <a href="/en/kalkulyator-kaspi.html">Calculator</a>
-    </nav>
+    <nav class="header-nav" aria-label="Main navigation"><a href="#features">Inside the portal</a><a href="#start">How to connect</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="/en/kalkulyator-kaspi.html">Calculator</a></nav>
     
     <div class="header-actions">
       <div class="lang-switch" aria-label="Choose a language">
@@ -1483,48 +1522,24 @@ a {
         <a href="/kz/" class="lang-link">KZ</a>
         <a href="/en/" class="lang-link active">EN</a>
       </div>
-      <a href="https://app.kitseller.kz/web" class="btn-qr-login" aria-label="QR sign-in">
-        <i data-lucide="qr-code" style="width:14px;height:14px;"></i><span class="hdr-txt">QR sign-in</span> </a> <a href="https://t.me/KitSeller_bot" class="btn-header-tg" target="_blank" rel="noopener"> <i data-lucide="send" style="width:14px;height:14px;"></i><span>Connect<span class="hdr-txt"> the bot</span></span>
+      <a href="https://app.kitseller.kz/web" class="btn-qr-login" aria-label="Sign in">
+        <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3M21 14v7h-7"/></svg><span class="hdr-txt">Sign in</span> </a> <a href="https://t.me/KitSeller_bot?start=seo_glavnaya_shapka" class="btn-header-tg" target="_blank" rel="noopener"> <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></svg><span>Connect<span class="hdr-txt"> the bot</span></span>
       </a>
     </div>
   </div>
 </header>
-
-<!-- Hero Section -->
-<section class="hero">
-  <div class="container">
-    <h1 class="hero-h1">
-      <span class="hero-line">A service for Kaspi sellers</span> <span class="hero-line highlight">that shows every tenge of profit</span>
-    </h1>
-
-    <p class="hero-sub">
-      Real net profit from your Kaspi Pay statement, a check for delivery overcharges, a repricer with three speeds (down to 10 seconds), a bin-based warehouse for your home or garage with stock checks, and a storefront with pre-orders.
-    </p>
-
-    <div class="hero-buttons">
-      <a href="https://t.me/KitSeller_bot?start=web" class="btn-hero-primary" target="_blank" rel="noopener">
-        <i data-lucide="zap" style="width:16px;height:16px;"></i>Try it free </a> <a href="#pricing" class="btn-hero-secondary"> See pricing from 490 ₸
-      </a>
-      <button type="button" class="btn-hero-secondary" data-film="/video/kitseller.mp4" data-wide="1" style="cursor:pointer;font-family:inherit"><i data-lucide="play" style="width:16px;height:16px;"></i>Watch the video</button>
+<section class="hero n-hero">
+  <div class="container n-hero-in">
+    <div>
+      <h1 class="n-h1">See how much you really earn on Kaspi</h1>
+      <p class="n-sub">KitSeller takes away your purchase cost, commission, delivery and tax and shows what is left for you. It also holds your price and prepares the waybills.</p>
+      <a href="https://t.me/KitSeller_bot?start=seo_glavnaya_verh" class="btn-hero-primary n-big" target="_blank" rel="noopener">Try 10 days free</a>
+      <p class="n-under">No card needed. After that, from 490 ₸ a month.</p>
     </div>
-
-    <div class="hero-trust-bar">
-      <span><i data-lucide="shield-check" style="width:15px;height:15px;color:var(--profit);"></i> Safe: all data is securely encrypted</span> <span><i data-lucide="clock" style="width:15px;height:15px;color:var(--profit);"></i> 10 days free, no card</span> <span><i data-lucide="check" style="width:15px;height:15px;color:var(--profit);"></i> Pro+: everything included for 4,990 ₸ a month</span>
-    </div>
+    <button class="film-card" type="button" data-film="/video/kitseller.mp4" data-wide="1"><img src="/video/kitseller.webp" width="1280" height="720" alt="Kit talks about KitSeller" fetchpriority="high"><span class="film-go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Watch the video <small>2:18</small></span></button>
   </div>
 </section>
-
-<!-- ВИДЕО О ПОРТАЛЕ -->
-<section class="film" id="video">
-  <div class="container">
-    <div class="sec-head">
-      <div class="sec-tag">Full tour</div>
-      <h2 class="sec-h2">One hairdryer loses money in four places</h2>
-      <p class="sec-desc">Kit walks through the whole portal and finds each of them: price, ads, empty stock, cancellations. Along the way: pre-orders, chat, product cards and your storefront. You can jump straight to a chapter. Video in Russian.</p>
-    </div>
-    <div class="film-in">
-      <button class="film-card" type="button" data-film="/video/obzor.mp4" data-wide="1"><img src="/video/obzor.webp" width="1280" height="720" loading="lazy" alt=""><span class="film-go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Watch the tour <small>8:51</small></span></button>
-      <ol class="film-ch">
+<section class="n-sec" id="video"><div class="container"><div class="sec-head"><h2 class="sec-h2">Where a seller loses money</h2><p class="sec-desc">Four places you won't spot right away in the Kaspi seller portal.</p></div><div class="n-loss"><article><span class="n-ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-5 4 3 5-7"/></svg></span><small>Price</small><h3>A rival cut the price while you slept</h3><p>The bot answers for you. But it never goes below your limit.</p><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="108.8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Show in the video</button></article><article><span class="n-ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2zM16 8a5 5 0 0 1 0 8"/></svg></span><small>Ads</small><h3>Money goes out, orders don't come in</h3><p>For each product you see whether ads pay off and what to do about them.</p><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="201.0"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Show in the video</button></article><article><span class="n-ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg></span><small>Stock</small><h3>It's sold out, but still on sale on Kaspi</h3><p>The bot warns you, so you don't have to cancel an order.</p><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="242.8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Show in the video</button></article><article><span class="n-ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/></svg></span><small>Money</small><h3>Big turnover, but how much of it is yours?</h3><p>Profit for each order and product, with every cost already taken out.</p><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="160.7"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Show in the video</button></article></div><details class="n-obzor"><summary>The whole portal in one video, 8:51, in Russian. Choose a chapter <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol class="film-ch">
         <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="0.0"><span>One hairdryer</span><time>0:00</time></button></li>
         <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="16.9"><span>Home</span><time>0:16</time></button></li>
         <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="42.1"><span>Orders</span><time>0:42</time></button></li>
@@ -1539,52 +1554,7 @@ a {
         <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="413.4"><span>How to grow</span><time>6:53</time></button></li>
         <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="472.9"><span>Evening</span><time>7:52</time></button></li>
         <li><button type="button" data-film="/video/obzor.mp4" data-wide="1" data-at="494.3"><span>Getting started</span><time>8:14</time></button></li>
-      </ol>
-    </div>
-    <button class="film-short" type="button" data-film="/video/kitseller.mp4" data-wide="1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.7-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Short on time? Two minutes <small>2:18</small></button>
-  </div>
-</section>
-<!-- /ВИДЕО О ПОРТАЛЕ -->
-
-
-
-<section class="vs-section" id="mission">
-  <div class="container">
-    <div class="vs-banner">
-      <div class="vs-col-old">
-        <span class="vs-badge-old">What the market offers</span>
-        <h2 class="vs-title">A pile of separate services</h2>
-        <ul class="vs-list">
-          <li><i data-lucide="x-circle" style="color:#f87171;width:18px;height:18px;"></i> A separate repricer service: ~12,000 ₸/mo</li>
-          <li><i data-lucide="x-circle" style="color:#f87171;width:18px;height:18px;"></i> A separate warehouse service: ~15,000 ₸/mo</li>
-          <li><i data-lucide="x-circle" style="color:#f87171;width:18px;height:18px;"></i> A service for Kaspi money reports and statements: ~18,000 ₸/mo</li>
-          <li><i data-lucide="x-circle" style="color:#f87171;width:18px;height:18px;"></i> A module for bulk label printing: ~5,000 ₸/mo</li>
-        </ul>
-        <div class="vs-price-old">50,000 ₸ a month</div>
-        <p style="font-size:12px;color:#94a3b8;margin-top:6px;">Too expensive for a small, growing store</p>
-      </div>
-
-      <div class="vs-col-new">
-        <span class="vs-badge-new">The KitSeller Pro+ way</span>
-        <h2 class="vs-title">Everything in one window</h2>
-        <ul class="vs-list">
-          <li><i data-lucide="check-circle" style="color:#34d399;width:18px;height:18px;"></i> Real P&L and unit economics from Kaspi Pay</li>
-          <li><i data-lucide="check-circle" style="color:#34d399;width:18px;height:18px;"></i> <b>Audit of Kaspi charges</b>: a check for delivery overcharges</li>
-          <li><i data-lucide="check-circle" style="color:#34d399;width:18px;height:18px;"></i> <b>A repricer with three speeds</b> (Turbo checks every 10 seconds)</li>
-          <li><i data-lucide="check-circle" style="color:#34d399;width:18px;height:18px;"></i> <b>Home warehouse</b> (bins, stock checked against Kaspi)</li>
-          <li><i data-lucide="check-circle" style="color:#34d399;width:18px;height:18px;"></i> <b>One-click printing</b>: thermal labels and A4 paper right from your phone</li>
-          <li><i data-lucide="check-circle" style="color:#34d399;width:18px;height:18px;"></i> <b>Kaspi pre-order</b> + quick card import</li>
-        </ul>
-        <div class="vs-price-new">4,990 ₸ / month</div>
-        <p style="font-size:12px;color:#86efac;margin-top:6px;">Save up to 480,000 ₸ a year with the tools of a big store</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================================================
-     FLAGSHIP BENTO GRID (6 Core Superpowers)
-     ========================================================================== -->
+      </ol></details></div></section>
 <!-- ПОРТАЛ ИЗНУТРИ: живые экраны по разделам -->
 <style>
 .live{padding:88px 0;background:#fff;border-block:1px solid var(--border);scroll-margin-top:0}
@@ -1699,8 +1669,8 @@ a {
 <section class="live" id="features" data-note="A real portal screen; the shop and figures are made up. Interface and video in Russian" data-tg="This is what a bot message looks like; products and figures are made up">
   <div class="container">
     <div class="sec-head">
-      <div class="sec-tag">Inside the portal</div>
-      <h2 class="sec-h2">See every section before you connect</h2>
+      
+      <h2 class="sec-h2">Look inside the portal</h2>
       <p class="sec-desc">These are not drawings but screens of the working portal. The shop shown is a demo.</p>
     </div>
     <div class="live-nav" role="tablist" aria-label="Portal sections">
@@ -1993,653 +1963,42 @@ a {
 })();
 </script>
 <!-- /ПОРТАЛ ИЗНУТРИ -->
-
-<section class="speeds-sec" id="speeds">
-  <div class="container">
-    <div class="sec-head">
-      <div class="sec-tag">Pro+ repricer</div>
-      <h2 class="sec-h2">Three speeds: each product has its own</h2>
-      <p class="sec-desc">The bot checks your best sellers every 10 seconds and the rest at a calmer pace. You choose the speed in the product card in one click.</p>
+<section class="n-sec n-steps" id="start"><div class="container">
+  <div class="sec-head"><h2 class="sec-h2">How to connect</h2><p class="sec-desc">It all starts in Telegram. There is nothing to install on your computer.</p></div>
+  <ol><li><h3>Open the bot</h3><p>Press Start and choose a language: Russian, Kazakh or English. Your 10 free days switch on by themselves.</p></li><li><h3>Connect your shop</h3><p>You need the phone number of your Kaspi seller account and the code from an SMS. Orders and products load by themselves.</p></li><li><h3>Enter your purchase prices</h3><p>At least for your main products. After that, profit is calculated for every order.</p></li></ol>
+  <div class="n-safe"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>The shop stays yours</b><p>Access details are stored encrypted. You can disconnect at any time with one button, and the keys are deleted at once. KitSeller is an independent service, not part of Kaspi. <a href="/en/privacy.html">What is stored and why</a></p></div></div>
+  <div class="n-mid"><a href="https://t.me/KitSeller_bot?start=seo_glavnaya_shagi" class="btn-hero-primary n-big" target="_blank" rel="noopener">Open the bot in Telegram</a></div>
+</div></section>
+<section class="n-sec" id="pricing"><div class="container">
+  <div class="sec-head"><h2 class="sec-h2">What it costs</h2><p class="sec-desc">The first 10 days are free on any plan. Nothing is charged by itself: we don't ask for a card.</p></div>
+  <div class="n-price">
+    <div class="p-card featured">
+      <h3 class="p-name">Pro+</h3><p class="p-desc">Everything KitSeller has.</p>
+      <div class="p-price-wrap"><span class="p-price">4,990 ₸</span><span class="p-period">a month</span></div>
+      <ul class="p-features"><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>The bot holds your price</b> on 150 products and checks the most important ones every 10 seconds</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Net profit</b> for each order and product</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Stock</b> with boxes and checks against Kaspi</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Ads:</b> what pays off and what only spends</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Rivals:</b> what people buy from them and complain about</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>New product cards</b> from a link or a photo</span></li></ul>
+      <details class="n-all"><summary>Show everything included <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="p-features"><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Everything in Standard</b> (waybill printing, bot)</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Portal on your computer:</b> orders and printing, notifications, chats with buyers</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Three repricer speeds:</b> Turbo every 10 seconds, Fast every 5 minutes, Regular every 17 minutes</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Repricer for up to 150 products:</b> 10 on Turbo, 50 on Fast, the other 90 on Regular. Not enough? <b>Packs from +50 to +500 products</b> from 1,990 ₸ a month, up to 650 products in total</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Positions and new sellers on cards</b> across the whole catalog, not only repricer products</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Warehouse:</b> bins and automatic checks against Kaspi stock</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Kaspi pre-order:</b> deadline control and reminders</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Excel reports:</b> cash flow and net profit</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Profit</b> for every product</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Check of Kaspi charges:</b> whether you were overcharged for delivery</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Store quality, order geography</b> and the “Where to grow” radar</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Kaspi advertising:</b> bids, bonuses, daily budget and alerts in Telegram</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Home screen:</b> comparison with the previous period, stock value, upcoming payouts</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Competitor research</b> and copying their catalog without limits</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Your own storefront</b> and smart QR labels for orders</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Card by link:</b> from WB, 1688, Alibaba and other sites straight to Kaspi, with a choice of photos</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Free cards</b> and NKT/NTIN</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>AI credits: 150 a month</b> for cards by link and NKT applications, extra packs from 790 ₸</span></li></ul></details>
+      <a href="https://t.me/KitSeller_bot?start=seo_glavnaya_proplus" class="btn-plan primary" target="_blank" rel="noopener">Start with 10 free days</a>
     </div>
-    <div class="speeds-grid">
-      <div class="speed-card turbo">
-        <div class="sp-name"><i data-lucide="zap" style="width:16px;height:16px;"></i> Turbo</div>
-        <div class="sp-every">10<small>sec</small></div>
-        <span class="sp-count">up to 10 products</span>
-        <p>For the products that drive your sales. The bot sees an undercut by the card's lowest price in the Kaspi cabinet and lowers your price at once: the whole path takes under a minute.</p>
-      </div>
-      <div class="speed-card fast">
-        <div class="sp-name"><i data-lucide="gauge" style="width:16px;height:16px;"></i> Fast</div>
-        <div class="sp-every">5<small>min</small></div>
-        <span class="sp-count">up to 50 products</span>
-        <p>For products fighting for first place. A competitor moves the price, and the bot answers within five minutes, down or up.</p>
-      </div>
-      <div class="speed-card normal">
-        <div class="sp-name"><i data-lucide="clock" style="width:16px;height:16px;"></i> Regular</div>
-        <div class="sp-every">17<small>min</small></div>
-        <span class="sp-count">the other 90</span>
-        <p>Calm control of the rest of the catalog: the bot lowers the price after a competitor and raises it when rivals leave.</p>
-      </div>
-    </div>
-    <div class="speeds-split">
-      <div class="speeds-bar" aria-hidden="true">
-        <i style="width:6.67%;background:#e11d48"></i><i style="width:33.33%;background:#d97706"></i><i style="width:60%;background:#2563eb"></i>
-      </div>
-      <div class="speeds-legend"><span><b>10</b> Turbo</span><span>+ <b>50</b> Fast</span><span>+ <b>90</b> Regular</span><span>= <b>150</b> products on Pro+</span></div>
-      <p class="speeds-note">The bot never goes below your minimum price at any speed. Need more products? Packs from +50 to +500, from 1,990 ₸ a month.</p>
+    <div class="p-card">
+      <h3 class="p-name">Standard</h3><p class="p-desc">If you only need waybills and tidy orders.</p>
+      <div class="p-price-wrap"><span class="p-price">490 ₸</span><span class="p-period">a month</span></div>
+      <ul class="p-features"><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>All waybills with one button</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Printing from your phone, right in Telegram</span></li><li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kaspi Pay statement analysis and simple statistics</span></li></ul>
+      <p class="n-no">No price holding, warehouse or pre-orders.</p>
+      <a href="https://t.me/KitSeller_bot?start=seo_glavnaya_standart" class="btn-plan secondary" target="_blank" rel="noopener">Start with 10 free days</a>
     </div>
   </div>
-</section>
-
-<section class="telegram-sec" id="telegram">
-  <div class="container">
-    <div class="telegram-grid-wrap">
-      <!-- Left: Value Description -->
-      <div class="tg-info-col">
-        <div class="sec-tag" style="color:#0284c7;">Control in your pocket</div>
-        <h2 class="sec-h2" style="text-align:left;margin-bottom:16px;">
-          Your whole Kaspi store<br>in one Telegram bot
-        </h2>
-        <p class="sec-desc" style="text-align:left;margin-bottom:28px;">
-          You no longer need to keep 10 tabs open and sit at the computer. All events, notifications, alerts and daily financial reports come straight to your Telegram.
-        </p>
-
-        <div class="tg-feature-list">
-          <div class="tg-feat-item">
-            <div class="tg-feat-icon"><i data-lucide="bell-ring"></i></div>
-            <div>
-              <div class="tg-feat-title">Instant notifications about every order</div>
-              <div class="tg-feat-desc">What is in the order, the delivery address, the Kaspi timer and a ready waybill in one click.</div>
-            </div>
-          </div>
-
-          <div class="tg-feat-item">
-            <div class="tg-feat-icon"><i data-lucide="check-check"></i></div>
-            <div>
-              <div class="tg-feat-title">Auto-accepting orders 24/7</div>
-              <div class="tg-feat-desc">The bot confirms new orders automatically at night or while you are driving, so the assembly time does not run out.</div>
-            </div>
-          </div>
-
-          <div class="tg-feat-item">
-            <div class="tg-feat-icon"><i data-lucide="bar-chart-2"></i></div>
-            <div>
-              <div class="tg-feat-title">Morning and evening profit summary</div>
-              <div class="tg-feat-desc">Every day at 22:00 the bot sends an accurate report: how much you earned net, after all commissions.</div>
-            </div>
-          </div>
-
-          <div class="tg-feat-item">
-            <div class="tg-feat-icon"><i data-lucide="alert-triangle"></i></div>
-            <div>
-              <div class="tg-feat-title">Stock alerts and parcel locker control</div>
-              <div class="tg-feat-desc">It warns you when a product has run out at home (saving you from a penalty) and reminds you about stuck parcels.</div>
-            </div>
-          </div>
-
-          <div class="tg-feat-item">
-            <div class="tg-feat-icon"><i data-lucide="users"></i></div>
-            <div>
-              <div class="tg-feat-title">A separate bot for warehouse staff</div>
-              <div class="tg-feat-desc">Warehouse staff assemble orders from a phone by QR code without seeing your profit, cost of goods or revenue.</div>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top:30px;">
-          <a href="https://t.me/KitSeller_bot?start=tg_demo" class="btn-hero-primary" target="_blank" rel="noopener">
-            <i data-lucide="send" style="width:16px;height:16px;"></i> Connect the bot in Telegram
-          </a>
-        </div>
-      </div>
-
-      <!-- Right: Real Interactive Telegram Chat Mockup -->
-      <div class="tg-mockup-col">
-        <div class="tg-phone-frame">
-          <!-- Telegram Chat Header -->
-          <div class="tg-chat-header">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <div class="tg-avatar">
-                <i data-lucide="bot" style="width:20px;height:20px;color:#fff;"></i>
-              </div>
-              <div>
-                <div style="font-weight:800;font-size:14px;color:#0f172a;display:flex;align-items:center;gap:4px;">
-                  KitSeller Kaspi Bot
-                  <span style="color:#0284c7;font-size:12px;">✔</span>
-                </div>
-                <div style="font-size:11px;color:#059669;font-weight:600;">bot • online</div>
-              </div>
-            </div>
-            <i data-lucide="more-vertical" style="color:#64748b;width:16px;height:16px;"></i>
-          </div>
-
-          <!-- Telegram Chat Messages Body -->
-          <div class="tg-chat-body">
-            <!-- Warehouse alert -->
-            <div class="tg-msg">
-              <div class="tg-msg-head">
-                <span class="tg-msg-tag red">⚠️ WAREHOUSE AND STOCK</span> <span class="tg-time">08:30</span>
-              </div>
-              <div class="tg-msg-title">Out of stock, but still on sale on Kaspi</div>
-              <div class="tg-msg-text">
-                <i>“360° Wi-Fi camera”</i> has run out on shelf B-2.<br> Kaspi still shows 2 pcs: <b>set the stock to zero</b> before someone orders and you have to cancel.
-              </div>
-            </div>
-
-            <!-- Message 1: New Order -->
-            <div class="tg-msg">
-              <div class="tg-msg-head">
-                <span class="tg-msg-tag green">📦 NEW KASPI ORDER</span> <span class="tg-time">14:22</span>
-              </div>
-              <div class="tg-msg-title">Order No. 394812 • 44,990 ₸</div>
-              <div class="tg-msg-text">
-                👤 <b>Buyer:</b> Arman K.<br> 📦 <b>Product:</b> ELM327 OBD2 car scanner (2 pcs)<br> 📍 <b>Warehouse bin:</b> Rack A, Shelf 2, Box 4<br> 🚚 <b>Destination:</b> Kaspi Postomat #318, Almaty<br> ⏱️ <b>Ship by:</b> 18:00 today
-              </div>
-            </div>
-
-            <!-- Message 2: Turbo Repricer Pulse -->
-            <div class="tg-msg">
-              <div class="tg-msg-head">
-                <span class="tg-msg-tag blue">⚡ TURBO REPRICER</span> <span class="tg-time">15:08</span>
-              </div>
-              <div class="tg-msg-title">🥇 1st place on the product card!</div>
-              <div class="tg-msg-text">
-                A competitor lowered the price to 5,990 ₸.<br> KitSeller set <b>5,980 ₸</b> (your minimum: 5,200 ₸).<br> Position in the list: <b>Top 1</b>
-              </div>
-            </div>
-
-            <!-- Message 4: Evening Profit Report -->
-            <div class="tg-msg highlight">
-              <div class="tg-msg-head">
-                <span class="tg-msg-tag purple">📊 EVENING PROFIT SUMMARY</span> <span class="tg-time">22:00</span>
-              </div>
-              <div class="tg-msg-title">Today's result: +94,650 ₸ net</div>
-              <div class="tg-msg-text">
-                • Orders today: <b>18</b><br> • Turnover: <b>314,200 ₸</b><br> • Kaspi commission: 32,990 ₸<br> • Delivery: 7,120 ₸ (audit: no overcharges)<br> • <b>Net profit: +94,650 ₸</b> (margin 30.1%)
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================================================
-   33 BACKGROUND AUTOPILOTS SECTION
-   ========================================================================== -->
-<section class="autopilot-sec" id="autopilot">
-  <div class="container">
-    <div class="sec-head">
-      <div class="sec-tag">Automation 24/7</div>
-      <h2 class="sec-h2">Automation works while you run your store</h2>
-      <p class="sec-desc">You don't have to sit in the Kaspi cabinet around the clock: the system watches orders, prices and stock without a break.</p>
-    </div>
-
-    <div class="autopilot-grid">
-      <!-- 1 -->
-      <div class="auto-item">
-        <span class="auto-pulse"></span>
-        <div>
-          <div class="auto-name">Repricer with three speeds</div>
-          <div class="auto-cadence">Turbo every 10 seconds • Fast every 5 minutes • never below your minimum</div>
-        </div>
-      </div>
-
-      <!-- 2 -->
-      <div class="auto-item">
-        <span class="auto-pulse"></span>
-        <div>
-          <div class="auto-name">Audit of Kaspi Pay charges</div>
-          <div class="auto-cadence">Always on • Looks for delivery overcharges and hidden commissions</div>
-        </div>
-      </div>
-
-      <!-- 3 -->
-      <div class="auto-item">
-        <span class="auto-pulse"></span>
-        <div>
-          <div class="auto-name">Auto-accepting orders 24/7</div>
-          <div class="auto-cadence">Automatic • Confirms new orders according to your settings</div>
-        </div>
-      </div>
-
-      <!-- 4 -->
-      <div class="auto-item">
-        <span class="auto-pulse"></span>
-        <div>
-          <div class="auto-name">Low stock alerts</div>
-          <div class="auto-cadence">Every hour • A Telegram warning when a product is running low, so you can reorder from the supplier in time</div>
-        </div>
-      </div>
-
-      <!-- 5 -->
-      <div class="auto-item">
-        <span class="auto-pulse"></span>
-        <div>
-          <div class="auto-name">Order sync to Telegram</div>
-          <div class="auto-cadence">Every 3 minutes • Instant notifications with status, timer and address</div>
-        </div>
-      </div>
-
-      <!-- 6 -->
-      <div class="auto-item">
-        <span class="auto-pulse"></span>
-        <div>
-          <div class="auto-name">Kaspi Postomat control</div>
-          <div class="auto-cadence">Every hour • Finds stuck and uncollected parcels</div>
-        </div>
-      </div>
-
-      <!-- 7 -->
-      <div class="auto-item">
-        <span class="auto-pulse"></span>
-        <div>
-          <div class="auto-name">Morning warehouse check</div>
-          <div class="auto-cadence">Every day at 08:30 • Compares warehouse bins with the stock on Kaspi</div>
-        </div>
-      </div>
-
-      <!-- 8 -->
-      <div class="auto-item">
-        <span class="auto-pulse"></span>
-        <div>
-          <div class="auto-name">Evening net profit summary</div>
-          <div class="auto-cadence">Every day at 22:00 • The exact net result, margin and deductions for the day</div>
-        </div>
-      </div>
-
-      <!-- 9 -->
-      <div class="auto-item">
-        <span class="auto-pulse"></span>
-        <div>
-          <div class="auto-name">Control of competitors' dumping</div>
-          <div class="auto-cadence">In real time • An alert in the bot when dumping threatens your margin</div>
-        </div>
-      </div>
-
-      <!-- 10 -->
-      <div class="auto-item">
-        <span class="auto-pulse"></span>
-        <div>
-          <div class="auto-name">Printing right from the Telegram bot (thermal and A4)</div>
-          <div class="auto-cadence">In 1 click • Print from your phone: connect a mobile thermal printer and print waybills on the road or in the car</div>
-        </div>
-      </div>
-
-      <!-- 11 -->
-      <div class="auto-item">
-        <span class="auto-pulse"></span>
-        <div>
-          <div class="auto-name">Pre-order control and reminders</div>
-          <div class="auto-cadence">Every 30 minutes • Tracks orders with the “Предзаказ” (Pre-order) status: a Telegram notification with the days left until supply and shipping to the customer</div>
-        </div>
-      </div>
-
-      <!-- 12 -->
-      <div class="auto-item">
-        <span class="auto-pulse"></span>
-        <div>
-          <div class="auto-name">Reconciling Kaspi Pay statements and payouts</div>
-          <div class="auto-cadence">Daily • Automatically compares the payouts received with the orders actually shipped</div>
-        </div>
-      </div>
-    </div>
-
-    <div style="margin-top:24px;text-align:center;">
-      <span style="display:inline-flex;align-items:center;gap:8px;padding:8px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-full);font-size:13px;font-weight:600;color:var(--text-muted);box-shadow:var(--shadow-sm);">
-        <i data-lucide="cpu" style="width:15px;height:15px;color:var(--accent);"></i>
-        <span>+ 21 more background algorithms: checking Kaspi Delivery weight and size, sorting zones, auditing hidden deductions</span>
-      </span>
-    </div>
-  </div>
-</section>
-
-<section class="security-sec" id="ai">
-  <div class="container">
-    <div class="sec-head">
-      <div class="sec-tag">Your AI + your store</div>
-      <h2 class="sec-h2">Ask Claude or ChatGPT about your store</h2>
-      <p class="sec-desc">Connect KitSeller to the AI app you already use, and it answers from your own products, orders and money instead of giving general advice.</p>
-    </div>
-
-    <div class="security-grid">
-      <div class="sec-card">
-        <div class="sec-icon blue">
-          <i data-lucide="message-circle" style="width:22px;height:22px;"></i>
-        </div>
-        <h3 class="sec-card-title">Ask in plain words</h3>
-        <p class="sec-card-desc">
-          “What should I do today?”, “Which products will run out soon?”, “Why did sales drop?”, “Where in the warehouse is this hat?”
-        </p>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-icon purple">
-          <i data-lucide="wand-sparkles" style="width:22px;height:22px;"></i>
-        </div>
-        <h3 class="sec-card-title">Hand over the edits</h3>
-        <p class="sec-card-desc">
-          Price limits and the repricer, warehouse, purchase prices, card descriptions. You choose in the portal exactly what is allowed.
-        </p>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-icon green">
-          <i data-lucide="shield-check" style="width:22px;height:22px;"></i>
-        </div>
-        <h3 class="sec-card-title">You have the last word</h3>
-        <p class="sec-card-desc">
-          Before an edit the AI shows “was → will be” and waits for your consent. You get a Telegram message about every one. Money and advertising are closed to it, and it can raise stock only if you allowed that separately.
-        </p>
-      </div>
-    </div>
-    <p class="sec-desc" style="margin-top:20px;text-align:center;font-size:13px;">Included in Pro+. Connect it in the portal, in the “Connect AI” section. You use your own account in the AI app. <a href="/en/ai.html">How to connect</a></p>
-  </div>
-</section>
-
-<!-- ==========================================================================
-   PRICING SECTION (Real 490 ₸ and 9,490 ₸)
-   ========================================================================== -->
-<section class="pricing-sec" id="pricing">
-  <div class="container">
-    <div class="sec-head">
-      <div class="sec-tag">Honest pricing</div>
-      <h2 class="sec-h2">Clear prices with no hidden payments</h2>
-      <p class="sec-desc">Choose what your business needs today. No extra charge for each separate module.</p>
-    </div>
-
-    <div class="pricing-grid">
-      <div class="p-card">
-        <h3 class="p-name">Standard</h3>
-        <p class="p-desc">Ideal if you need quick waybill printing and basic order in your orders.</p>
-        
-        <div class="p-price-wrap">
-          <span class="p-price">490 ₸</span> <span class="p-period">/ month</span>
-        </div>
-
-        <div class="p-trial-tag">
-          <i data-lucide="check" style="width:14px;height:14px;"></i> First 10 days free
-        </div>
-
-        <ul class="p-features">
-          <li><i data-lucide="check"></i><span>Bulk waybill printing</span></li>
-          <li><i data-lucide="check"></i><span>Mobile printing from your phone in Telegram</span></li>
-          <li><i data-lucide="check"></i><span>Kaspi Pay statement analysis and basic statistics</span></li>
-          <li style="color:var(--text-light);"><i data-lucide="minus" style="color:var(--text-light);"></i><span>No repricer or dumping control</span></li>
-          <li style="color:var(--text-light);"><i data-lucide="minus" style="color:var(--text-light);"></i><span>No home warehouse or pre-orders</span></li>
-        </ul>
-
-        <a href="https://t.me/KitSeller_bot?start=std" class="btn-plan secondary" target="_blank" rel="noopener">
-          Start free (10 days)
-        </a>
-      </div>
-
-      <div class="p-card promo">
-        <div class="p-ribbon promo">10 DAYS FREE</div>
-        <h3 class="p-name">Free</h3>
-        <p class="p-desc">Try Pro+ on your own products without paying. After 10 days, regular pricing applies.</p>
-
-        <div class="p-price-wrap">
-          <span class="p-price">0 ₸</span> <span class="p-period">10 days</span>
-        </div>
-
-        <div class="p-trial-tag">
-          <i data-lucide="check" style="width:14px;height:14px;"></i> No payment, no card
-        </div>
-
-        <ul class="p-features">
-          <li><i data-lucide="check"></i><span><b>Everything in Pro+</b>: the same sections, features and reports</span></li>
-          <li><i data-lucide="check"></i><span><b>With limits:</b> repricer for 10 products, 10 AI credits a month</span></li>
-          <li><i data-lucide="check"></i><span><b>Excel analytics and waybill archive</b>: once a day each</span></li>
-          <li><i data-lucide="check"></i><span><b>Competitor research</b>: once a day, without copying the catalog</span></li>
-          <li style="color:var(--text-light);"><i data-lucide="minus" style="color:var(--text-light);"></i><span>The “Fast” and “Turbo” speeds and the full catalog scan are on Pro+ only</span></li>
-        </ul>
-
-        <p class="p-note">The free trial needs no card and no payment. What happens afterwards is explained in the questions below.</p>
-
-        <a href="https://t.me/KitSeller_bot?start=free" class="btn-plan free" target="_blank" rel="noopener">
-          Start free
-        </a>
-      </div>
-
-      <div class="p-card featured">
-        <div class="p-ribbon">FULL PLAN • EVERYTHING INCLUDED</div>
-        <h3 class="p-name">Pro+</h3>
-        <p class="p-desc">The complete operating system for Kaspi. Everything included instead of 50,000 ₸ for separate services.</p>
-        
-        <div class="p-price-wrap">
-          <span class="p-price" style="color:var(--accent);">4,990 ₸</span> <span class="p-period">/ month</span>
-        </div>
-
-        <div class="p-trial-tag">
-          <i data-lucide="check" style="width:14px;height:14px;"></i> Full plan
-        </div>
-
-        <ul class="p-features">
-          <li><i data-lucide="check"></i><span><b>Everything in Standard</b> (waybill printing, bot)</span></li>
-          <li><i data-lucide="check"></i><span><b>Portal on your computer:</b> orders and printing, notifications, chats with buyers</span></li>
-          <li><i data-lucide="check"></i><span><b>Three repricer speeds:</b> Turbo every 10 seconds, Fast every 5 minutes, Regular every 17 minutes</span></li>
-          <li><i data-lucide="check"></i><span><b>Repricer for up to 150 products:</b> 10 on Turbo, 50 on Fast, the other 90 on Regular. Not enough? <b>Packs from +50 to +500 products</b> from 1,990 ₸ a month, up to 650 products in total</span></li>
-          <li><i data-lucide="check"></i><span><b>Positions and new sellers on cards</b> across the whole catalog, not only repricer products</span></li>
-          <li><i data-lucide="check"></i><span><b>Smart warehouse:</b> bins and automatic checks against Kaspi stock</span></li>
-          <li><i data-lucide="check"></i><span><b>Kaspi pre-order:</b> deadline control and reminders</span></li>
-          <li><i data-lucide="check"></i><span><b>Excel Pro analytics:</b> cash flow and net profit</span></li>
-          <li><i data-lucide="check"></i><span><b>Real P&L and unit economics</b> for every SKU</span></li>
-          <li><i data-lucide="check"></i><span><b>Audit of Kaspi charges:</b> a check for logistics overcharges</span></li>
-          <li><i data-lucide="check"></i><span><b>Store quality, order geography</b> and the “Where to grow” radar</span></li>
-          <li><i data-lucide="check"></i><span><b>Kaspi advertising:</b> bids, bonuses, daily budget and alerts in Telegram</span></li>
-          <li><i data-lucide="check"></i><span><b>Dashboard:</b> comparison with the previous period, stock value, upcoming payouts</span></li>
-          <li><i data-lucide="check"></i><span><b>Competitor research</b> and copying their catalog without limits</span></li>
-          <li><i data-lucide="check"></i><span><b>Your own storefront</b> and smart QR labels for orders</span></li>
-          <li><i data-lucide="check"></i><span><b>Card by link:</b> from WB, 1688, Alibaba and other sites straight to Kaspi, with a choice of photos</span></li>
-          <li><i data-lucide="check"></i><span><b>Free cards</b> and NKT/NTIN</span></li>
-          <li><i data-lucide="check"></i><span><b>AI credits: 150 a month</b> for cards by link and NKT applications, extra packs from 790 ₸</span></li>
-        </ul>
-
-        <a href="https://t.me/KitSeller_bot?start=pro" class="btn-plan primary" target="_blank" rel="noopener">
-          Connect Pro+
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="security-sec" id="security">
-  <div class="container">
-    <div class="sec-head">
-      <div class="sec-tag">Security and privacy</div>
-      <h2 class="sec-h2">Your store and access are well protected</h2>
-      <p class="sec-desc">We know what a reputation on Kaspi is worth. Access and sales data are protected by technical and organizational measures.</p>
-    </div>
-
-    <div class="security-grid">
-      <div class="sec-card">
-        <div class="sec-icon green">
-          <i data-lucide="lock" style="width:22px;height:22px;"></i>
-        </div>
-        <h3 class="sec-card-title">Isolated encryption</h3>
-        <p class="sec-card-desc">
-          All your access details, passwords and sales figures are encrypted in a closed environment. No data is passed to third parties.
-        </p>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-icon blue">
-          <i data-lucide="shield-check" style="width:22px;height:22px;"></i>
-        </div>
-        <h3 class="sec-card-title">Official Kaspi API</h3>
-        <p class="sec-card-desc">
-          Orders, statuses and waybills are synced through Kaspi's official gateways using the marketplace's secure protocols.
-        </p>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-icon purple">
-          <i data-lucide="check-check" style="width:22px;height:22px;"></i>
-        </div>
-        <h3 class="sec-card-title">Working within Kaspi's rules</h3>
-        <p class="sec-card-desc">
-          Automation works within the limits set by the seller. The rules and final decisions about the store remain with Kaspi.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="faq-sec" id="faq">
-  <div class="container" style="max-width:860px;">
-    <div class="sec-head">
-      <div class="sec-tag">Questions and answers</div>
-      <h2 class="sec-h2">Frequently asked questions</h2>
-      <p class="sec-desc">Everything worth knowing about connection, pricing and security before you start.</p>
-    </div>
-
-    <div class="faq-list">
-      <details class="faq-item" open>
-        <summary class="faq-q">
-          <span>Is it safe to connect my store to KitSeller?</span>
-          <i data-lucide="chevron-down" class="faq-chevron"></i>
-        </summary>
-        <div class="faq-a">
-          Access details and sales figures are stored encrypted. Orders, statuses and waybills are synced through the official Kaspi API; for some features the service uses a connection that the seller sets up. Automation respects the limits you set, but the final decisions and the marketplace rules remain with Kaspi.
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">
-          <span>How long does it take to connect, and is it hard to set up?</span>
-          <i data-lucide="chevron-down" class="faq-chevron"></i>
-        </summary>
-        <div class="faq-a">
-          It takes 2 minutes: you sign in through the Telegram bot or with a QR code in the web portal, connect your store through Kaspi's official gateway, and the system automatically pulls in orders, stock and your Kaspi Pay financial history. The interface is available in Russian, Kazakh and English.
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">
-          <span>What happens when the free period ends?</span>
-          <i data-lucide="chevron-down" class="faq-chevron"></i>
-        </summary>
-        <div class="faq-a">
-          There are no automatic card charges: we don't ask for or link a bank card to start. New sellers get Pro+ with limits free for 10 days. After the trial you decide whether to pay for more. If you want a break, access is simply paused, with no penalties or obligations.
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">
-          <span>How do Standard (490 ₸) and Pro+ (4,990 ₸) differ? What is the free period?</span>
-          <i data-lucide="chevron-down" class="faq-chevron"></i>
-        </summary>
-        <div class="faq-a">
-          <b>The Standard plan (490 ₸/mo)</b> is for quick bulk waybill printing (on thermal labels and ordinary A4 paper), statement analysis and basic orders through the Telegram bot.<br><br> <b>The free 10-day trial</b> needs no payment: Pro+ with limits, a repricer for 10 products, 10 AI credits, Excel and the waybill archive once a day each. After 10 days access closes; to continue, choose a plan. More in the question below.<br><br> <b>The Pro+ plan (4,990 ₸/mo)</b> is a complete operating system for a seller: a repricer with three speeds (Turbo, Fast, Regular), a home warehouse with bins and automatic checks against Kaspi stock, pre-order control, separate Excel Pro analytics of money reports and statements, real P&L and unit economics from Kaspi Pay, a check for delivery overcharges and one-click card import.
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">
-          <span>What happens after the 10-day free trial?</span>
-          <i data-lucide="chevron-down" class="faq-chevron"></i>
-        </summary>
-        <div class="faq-a">
-          <p>The free trial needs no payment and no card. It opens Pro+ with limits: a repricer for 10 products, 10 AI credits a month, Excel analytics and the waybill archive once a day each, competitor research once a day.</p>
-          <p>After 10 days access closes: your products and settings are kept and the repricer is paused. To continue, choose a plan.</p>
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">
-          <span>What are AI credits and how many do I get?</span>
-          <i data-lucide="chevron-down" class="faq-chevron"></i>
-        </summary>
-        <div class="faq-a">
-          AI credits are an internal currency for smart features. An NKT application costs 1 credit per product. A card by link from WB and other sites costs 2 credits per link, from 1688 and Alibaba (with translation from Chinese) 3 credits per link. Colors and sizes within one link are free. The free period gives 10 credits a month, Pro+ gives 150. Subscription credits are valid during the subscription period; if they run out, you can buy a pack: 100 credits for 790 ₸, 300 for 1,990 ₸, 1,000 for 5,490 ₸ (purchased credits are valid for a year). Packs are sold on the “Pricing” page in the portal.
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">
-          <span>What if 150 products in the repricer is not enough?</span>
-          <i data-lucide="chevron-down" class="faq-chevron"></i>
-        </summary>
-        <div class="faq-a">
-          On Pro+ you can buy a product pack for a month: +50 for 1,990 ₸, +100 for 2,990 ₸, +300 for 5,990 ₸, +500 for 9,990 ₸. Packs add up to 500 products in total, that is, up to 650 in the repricer. Products from a pack are checked every 17 minutes; a pack does not raise the Turbo and Fast limits. A pack is bought on the “Pricing” page in the portal, is valid for 31 days and can be renewed there. Packs are not sold on other plans.
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">
-          <span>Does KitSeller work on a smartphone and tablet?</span>
-          <i data-lucide="chevron-down" class="faq-chevron"></i>
-        </summary>
-        <div class="faq-a">
-          Yes! Our official Telegram bot sends all the important notifications: new orders with the Kaspi Delivery timer, the repricer winning 1st place, stock warnings and the evening net profit summary at 22:00. And the web portal is fully adapted to a phone screen, so the warehouse can assemble orders quickly by QR code.
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">
-          <span>How does the system help if I keep products at home or in a garage?</span>
-          <i data-lucide="chevron-down" class="faq-chevron"></i>
-        </summary>
-        <div class="faq-a">
-          KitSeller is built for the reality of small warehouses. You divide shelves or boxes into bins (for example, “Shelf A-2”, “Box 5”). When an order comes in, the person assembling it immediately sees the exact bin. And as soon as a product runs out on the shelf, the bot warns you that it is still on sale on Kaspi, so you can set the stock to zero before an order has to be cancelled.
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">
-          <span>Can I connect another Kaspi store to the same Telegram account?</span>
-          <i data-lucide="chevron-down" class="faq-chevron"></i>
-        </summary>
-        <div class="faq-a">
-          No, for safety and reliability <b>one Telegram account connects to exactly one Kaspi store</b>. This guarantees that orders, warehouse bins and financial reports of different stores never mix. If you have 2 or more Kaspi stores, connect a separate Telegram account (or an extra profile in the Telegram app) for each one.
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">
-          <span>Do I need to install any software on my computer?</span>
-          <i data-lucide="chevron-down" class="faq-chevron"></i>
-        </summary>
-        <div class="faq-a">
-          No. KitSeller works in the cloud through any modern browser on a computer, tablet or phone, and through the Telegram bot. All you need is the internet and any printer: a thermal printer for self-adhesive labels or an ordinary office printer for A4.
-        </div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================================================
-   FINAL CTA BANNER
-   ========================================================================== -->
-<section class="final-cta-sec">
-  <div class="container">
-    <div class="final-cta-box">
-      <div class="final-cta-glow"></div>
-      <h2 class="final-cta-h2">Stop guessing how much you earn on Kaspi</h2>
-      <p class="final-cta-desc">Connect KitSeller in 2 minutes. Get a clear audit of your net profit, protection from penalties and a repricer that checks every 10 seconds, today.</p>
-      
-      <div class="final-cta-btns">
-        <a href="https://t.me/KitSeller_bot?start=cta_bottom" class="btn-cta-white" target="_blank" rel="noopener">
-          <i data-lucide="zap" style="width:16px;height:16px;"></i>Try it free </a> <a href="https://app.kitseller.kz/web" class="btn-cta-ghost" target="_blank" rel="noopener"> <i data-lucide="qr-code" style="width:16px;height:16px;"></i>QR sign-in
-        </a>
-      </div>
-
-      <div class="final-cta-trust">
-        <span><i data-lucide="shield-check" style="width:14px;height:14px;"></i> Secure encryption</span> <span><i data-lucide="check" style="width:14px;height:14px;"></i> No card linked</span> <span><i data-lucide="clock" style="width:14px;height:14px;"></i> 10 days free, no card</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Footer -->
+  <div class="n-free"><b>What is open during the 10 free days</b><p>Every Pro+ section, but with limits: the bot holds the price on 10 products and checks them every 17 minutes, 10 AI credits, Excel reports and the waybill archive once a day. Checks every 10 seconds and every 5 minutes work only on Pro+.</p></div>
+</div></section>
+<section class="faq-sec" id="faq"><div class="container" style="max-width:860px"><div class="sec-head"><h2 class="sec-h2">Frequently asked questions</h2></div><div class="faq-list"><details class="faq-item" open><summary class="faq-q"><span>Is it safe to connect my shop?</span><svg class="ic faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a">Access details are stored encrypted. The bot changes a price only between the limits you set. You can disconnect at any time, and the keys are deleted. KitSeller is an independent service; decisions about the shop remain with you and Kaspi.</div></details><details class="faq-item"><summary class="faq-q"><span>What happens after 10 days?</span><svg class="ic faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a">Access closes until you choose a plan. Your products and settings are kept, and the bot stops changing prices. Nothing is charged by itself, because we don't ask for a card.</div></details><details class="faq-item"><summary class="faq-q"><span>What if 150 products is not enough?</span><svg class="ic faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a">On Pro+ you can buy a product pack for a month: +50 for 1,990 ₸, +100 for 2,990 ₸, +300 for 5,990 ₸, +500 for 9,990 ₸. Packs add up to 500 products in total, that is, up to 650 in the repricer. Products from a pack are checked every 17 minutes; a pack does not raise the Turbo and Fast limits. A pack is bought on the “Pricing” page in the portal, is valid for 31 days and can be renewed there. Packs are not sold on other plans.</div></details><details class="faq-item"><summary class="faq-q"><span>What are AI credits?</span><svg class="ic faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a">AI credits are an internal currency for smart features. An NKT application costs 1 credit per product. A card by link from WB and other sites costs 2 credits per link, from 1688 and Alibaba (with translation from Chinese) 3 credits per link. Colors and sizes within one link are free. The free period gives 10 credits a month, Pro+ gives 150. Subscription credits are valid during the subscription period; if they run out, you can buy a pack: 100 credits for 790 ₸, 300 for 1,990 ₸, 1,000 for 5,490 ₸ (purchased credits are valid for a year). Packs are sold on the “Pricing” page in the portal.</div></details><details class="faq-item"><summary class="faq-q"><span>Can I work from my phone only?</span><svg class="ic faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a">Yes. New orders, warnings and the daily summary arrive in Telegram, and the portal opens on a phone too. You can also print waybills from your phone.</div></details><details class="faq-item"><summary class="faq-q"><span>Do I need a special printer?</span><svg class="ic faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a">No. A thermal label printer or an ordinary printer will do: up to four waybills fit on an A4 sheet.</div></details><details class="faq-item"><summary class="faq-q"><span>I have two shops. What should I do?</span><svg class="ic faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a">One Telegram account connects to one Kaspi shop. A second shop needs a second Telegram account. That way orders and money never mix.</div></details><details class="faq-item"><summary class="faq-q"><span>Can I ask ChatGPT or Claude about my shop?</span><svg class="ic faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a">Yes, on Pro+. You connect KitSeller to your own AI app and ask in plain words: “What will run out soon?”, “Why did sales drop?”. You decide what it may change, and it asks for your consent before every edit. <a href="/en/ai.html">How to connect</a></div></details></div></div></section>
+<section class="final-cta-sec"><div class="container"><div class="final-cta-box"><div class="final-cta-glow"></div>
+  <h2 class="final-cta-h2">Try it on your own shop</h2><p class="final-cta-desc">Connect Kaspi and see how much you made on your latest orders.</p>
+  <div class="final-cta-btns"><a href="https://t.me/KitSeller_bot?start=seo_glavnaya_niz" class="btn-cta-white" target="_blank" rel="noopener">Try 10 days free</a></div></div></div></section>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top-row">
       <div class="footer-desc">
         <img src="/logo-light.png" alt="KitSeller">
-        <p>The operating system and unit economics of a Kaspi seller. Waybills, an automatic repricer and a clear financial audit.</p>
+        <p>Profit, prices, orders and stock of a Kaspi seller in one portal.</p>
       </div>
       
       <div class="footer-links-col">
@@ -2654,7 +2013,8 @@ a {
           <a href="/en/" class="lang-link active">EN</a>
         </div>
         <a href="https://t.me/KitSeller_bot?start=help" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">
-          <i data-lucide="send" style="width:13px;height:13px;display:inline-block;vertical-align:middle;margin-right:4px;"></i>Telegram support </a> <a href="/en/stati.html">Articles</a> <a href="/offer.html">Public offer (in Russian)</a> <a href="/en/privacy.html">Privacy</a> <a href="https://app.kitseller.kz/web" target="_blank" rel="noopener">Sign in to the portal (QR)</a>
+          Telegram support </a> <a href="/en/o-kitseller.html">About KitSeller</a>
+        <a href="/en/stati.html">Articles</a> <a href="/offer.html">Public offer (in Russian)</a> <a href="/en/privacy.html">Privacy</a> <a href="https://app.kitseller.kz/web" target="_blank" rel="noopener">Sign in to the portal</a>
       </div>
     </div>
 
@@ -2664,10 +2024,5 @@ a {
     </div>
   </div>
 </footer>
-
-<script>
-// Initialize Lucide icons
-lucide.createIcons();
-</script>
 </body>
 </html>
