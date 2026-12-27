@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>KitSeller Privacy Policy</title>
-  <meta name="description" content="Privacy policy of the KitSeller service. Version of 26 December 2026. IE Path of Peaks.">
+  <meta name="description" content="Privacy policy of the KitSeller service. Version of 27 December 2026. IE Path of Peaks.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://kitseller.kz/en/privacy.html">
   <link rel="alternate" hreflang="ru" href="https://kitseller.kz/privacy.html">
@@ -331,7 +331,7 @@
     <div class="card">
       <div class="doc-header">
         <h1>KitSeller Privacy Policy</h1>
-        <div class="header-meta-row"><div class="meta-tag">Version of 26 December 2026</div></div>
+        <div class="header-meta-row"><div class="meta-tag">Version of 27 December 2026</div></div>
       </div>
 
       <h2>1. About this document</h2>
@@ -357,7 +357,10 @@
       <p>If the merchant connects the cabinet, the service stores the Kaspi Shop API token, the cabinet login and password (if password sign-in is chosen) and session cookies, all encrypted and used only for requests to Kaspi on that merchant’s behalf. They are deleted with the “disconnect cabinet” button.</p>
 
       <h2>5. Buyer data</h2>
-      <p>Orders received from Kaspi include the buyer’s name, order number, items, amount and delivery address or pickup point. They are used only to show the merchant their orders, remind about deadlines and build sales statistics. They are not shared with other merchants, used for advertising or sold. The service does not keep buyer chats. The merchant is responsible for lawful collection of their buyers’ data.</p>
+      <p>Orders received from Kaspi include the buyer’s name, order number, items, amount and delivery address or pickup point. They are used only to show the merchant their orders, remind about deadlines and build sales statistics. They are not shared with other merchants, used for advertising or sold.</p>
+      <p>To point out returning buyers to the merchant, the service keeps a fingerprint of the buyer’s name and address: a string from which neither can be read.</p>
+      <p>If the merchant turns on Kaspi chat messages (first reply, product instructions, review request, parcel locker reminder), the service opens the shop’s chats to show them to the merchant and to send these messages on the shop’s behalf. Buyers’ messages are not saved in the database: only the texts the service itself sent and delivery marks are kept. The exception is frequent questions the merchant collects from chats: phones, emails, card numbers and IINs are hidden in them.</p>
+      <p>The merchant is responsible for lawful collection of their buyers’ data.</p>
 
       <h2>6. Uploaded files</h2>
       <p>Kaspi reports and waybills (ZIP, XLSX, PDF) are parsed in memory and not saved as files; only the results (amounts, order counts, cost prices) are stored.</p>
@@ -373,7 +376,10 @@
 
       <h2>8. Who receives the data</h2>
       <p>The service does not sell data or share it with third parties for commercial purposes. Data passes through the infrastructure the service cannot work without: Telegram (messages), Kaspi (source of shop data), the hosting provider (server and database). Data may be disclosed to state authorities where the law of Kazakhstan requires.</p>
-      <p>If a merchant connects their own AI app (Claude, ChatGPT or another program) and clicks Allow, that app receives what the merchant asks it about: products, prices, stock, sales and orders (number, items, amount, deadline), payouts, warehouse, shop and advertising metrics. Buyers’ names, phones and addresses, and Kaspi passwords and keys, are not sent to it.</p>
+      <p>The service’s built-in helpers (shop assistant, card texts and photos) run on external AI models. The model receives the merchant’s question and information about products, sales and advertising. The service does not add buyers’ names, phones or addresses to these requests.</p>
+      <p>The exception is replies in the Kaspi chat: to suggest a reply to the merchant, or to reply itself if the merchant has turned this on, the model receives the buyer’s messages. Phones, emails, card numbers and IINs in them are replaced with placeholders; the rest of the text is passed as is.</p>
+      <p>If a merchant connects their own AI app (Claude, ChatGPT or another program) and clicks Allow, that app receives what the merchant asks it about: products, prices, stock, sales and orders (number, items, amount, deadline), payouts, warehouse, shop and advertising metrics. Buyers’ names, phones and addresses from orders, and Kaspi passwords and keys, are not sent to it.</p>
+      <p>Such an app sees Kaspi chat conversations with buyers only if the merchant has turned on the “Replies to customers” permission; it is off by default. The buyer’s name is hidden, and phones, emails, card numbers and IINs are replaced with placeholders. The rest of the text is passed as is: if a buyer writes an address in a message, the app will see it. It sends a reply to a buyer only after the merchant agrees in the chat with the AI.</p>
       <p>Such an app can change the shop only within permissions the merchant turns on in the portal and after the merchant’s approval in the chat. The service does not receive the conversation with the AI, only the app’s requests for shop data. How the app stores and uses what it receives is governed by its owner’s terms.</p>
 
       <h2>9. Retention and deletion</h2>
