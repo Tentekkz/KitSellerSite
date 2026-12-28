@@ -1916,7 +1916,7 @@ details[open]>summary .ic{transform:rotate(180deg)}
   const d=document.getElementById('live-dlg'),v=d.querySelector('video');
   // Большие видео идут с YouTube, но в нашем окне: кнопки YouTube обрезаны краем рамки и закрыты щитом, управление своё.
   // YouTube недоступен или молчит 10 секунд — то же видео с того же места идёт со своего сервера; ролики разделов — сразу оттуда, запас на самом сайте.
-  const own='https://app.kitseller.kz',ver='?v=1225',yt={'/video/obzor.mp4':'hXYxDK2w-dE','/video/kitseller.mp4':'rFqMue6L6-Q'};
+  const own='https://app.kitseller.kz',ver='?v=1228',yt={'/video/obzor.mp4':'hXYxDK2w-dE','/video/kitseller.mp4':'rFqMue6L6-Q'};
   const L={ru:['Смотреть','Пауза','Звук','Во весь экран','Перемотка'],kk:['Көру','Кідірту','Дыбыс','Толық экран','Айналдыру'],en:['Play','Pause','Sound','Full screen','Seek']}[document.documentElement.lang]||['Play','Pause','Sound','Full screen','Seek'];
   let cur='',want=0,wait=0,box=null,pl=null,tick=0,hide=0,api=null;
   const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
